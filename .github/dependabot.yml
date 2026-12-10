@@ -1,0 +1,36 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Matches minimumReleaseAge in pnpm-workspace.yaml.
+    cooldown:
+      default-days: 14
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Node types follow the oldest Node we support (engines.node).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # TypeScript 7 has no JavaScript API, which the build scripts and the client's code generator use.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # VS Code types must not be newer than the oldest VS Code the extension supports (engines.vscode).
+      - dependency-name: "@types/vscode"
+      # undici 8 needs Node 22.19 or later; we support every Node 22.
+      - dependency-name: "undici"
+        update-types: ["version-update:semver-major"]
+      # vscode-languageclient 11 needs a newer VS Code than the oldest we support.
+      - dependency-name: "vscode-languageclient"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    groups:
+      actions:
+        patterns: ["*"]

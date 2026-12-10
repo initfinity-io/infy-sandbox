@@ -1,0 +1,39 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_previews_keep_last_three",
+  "name": "previews-keep-last-three",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "p",
+      "type": "t.progress",
+      "version": 1,
+      "config": {
+        "previews": 6
+      }
+    },
+    {
+      "id": "after",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "p.in"
+    },
+    {
+      "from": "p.out",
+      "to": "after.in"
+    }
+  ]
+}

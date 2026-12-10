@@ -1,0 +1,31 @@
+{
+  "title": "After a restart the node polls the recorded job and never resubmits",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "remote": {
+      "jobId": "job-1",
+      "states": [
+        "running",
+        "succeeded"
+      ],
+      "result": {
+        "out": 7
+      }
+    },
+    "permissions": {
+      "hosts": [
+        "gpu.example.test"
+      ]
+    },
+    "crashAfterEffect": "remote.submit"
+  },
+  "expect": {
+    "status": "succeeded",
+    "submits": 1,
+    "polledJob": "job-1",
+    "outputs": {
+      "after.out": 7
+    }
+  }
+}

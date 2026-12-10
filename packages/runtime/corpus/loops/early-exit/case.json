@@ -1,0 +1,15 @@
+{
+  "title": "A loop whose gate stops on the first check runs the body once",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "order": [
+      "seed@0.0 completed",
+      "step@0.0 completed",
+      "gate@0.0 completed"
+    ],
+    "outputs": {
+      "gate.done": 6
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_raised_cap_ignored",
+  "name": "raised-cap-ignored",
+  "triggers": [
+    {
+      "id": "t1",
+      "kind": "event",
+      "config": {
+        "source": "host:tick"
+      },
+      "concurrency": {
+        "max": 50
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "h",
+      "type": "t.hang",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "h.in"
+    }
+  ]
+}

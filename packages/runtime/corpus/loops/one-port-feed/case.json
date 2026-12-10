@@ -1,0 +1,19 @@
+{
+  "title": "A scalar port takes a forward edge and a loop edge: forward value first, loop value after",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "order": [
+      "seed@0.0 completed",
+      "inc@0.0 completed",
+      "gate@0.0 completed",
+      "inc@0.1 completed",
+      "gate@0.1 completed",
+      "inc@0.2 completed",
+      "gate@0.2 completed"
+    ],
+    "outputs": {
+      "gate.done": 3
+    }
+  }
+}

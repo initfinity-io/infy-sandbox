@@ -1,0 +1,21 @@
+{
+  "title": "A changed output fails the test",
+  "flow": "flow.json",
+  "host": {
+    "command": "test",
+    "flowPatch": [
+      {
+        "op": "replace",
+        "path": "/nodes/1/config/by",
+        "value": 2
+      }
+    ],
+    "samePlan": true
+  },
+  "expect": {
+    "testResult": "fail",
+    "firstDifference": {
+      "kind": "output"
+    }
+  }
+}

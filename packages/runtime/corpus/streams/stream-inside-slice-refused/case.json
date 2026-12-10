@@ -1,0 +1,13 @@
+{
+  "title": "A stream node inside another stream node slice is IF1313",
+  "flow": "flow.json",
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1313",
+        "severity": "error"
+      }
+    ]
+  }
+}

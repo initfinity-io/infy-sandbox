@@ -1,0 +1,8 @@
+{
+  "title": "ctx.random values are recorded and served on replay",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "invariant": "replay returns the recorded values; RunStarted records the seed"
+  }
+}

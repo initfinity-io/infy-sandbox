@@ -1,0 +1,26 @@
+{
+  "title": "An answer outside the option list is IF4301 and the node stays suspended",
+  "flow": "flow.json",
+  "resume": [
+    {
+      "activation": "a@0.0",
+      "answer": "maybe",
+      "by": "user:1"
+    }
+  ],
+  "expect": {
+    "status": "suspended",
+    "exit": 11,
+    "awaiting": [
+      "a@0.0"
+    ],
+    "afterResume": {
+      "error": {
+        "code": "IF4301"
+      },
+      "awaiting": [
+        "a@0.0"
+      ]
+    }
+  }
+}

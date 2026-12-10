@@ -1,0 +1,13 @@
+{
+  "title": "A limit code other than timeout is never retried, even when listed in on",
+  "flow": "flow.json",
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1310",
+        "severity": "error"
+      }
+    ]
+  }
+}

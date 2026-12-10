@@ -1,0 +1,65 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_concurrent_activations_queued",
+  "name": "concurrent-activations-queued",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "a0",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 0
+      }
+    },
+    {
+      "id": "a1",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 1
+      }
+    },
+    {
+      "id": "a2",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 2
+      }
+    },
+    {
+      "id": "a3",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 3
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "a0.in"
+    },
+    {
+      "from": "seed.out",
+      "to": "a1.in"
+    },
+    {
+      "from": "seed.out",
+      "to": "a2.in"
+    },
+    {
+      "from": "seed.out",
+      "to": "a3.in"
+    }
+  ]
+}

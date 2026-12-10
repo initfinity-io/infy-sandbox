@@ -1,0 +1,15 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_now_not_cacheable",
+  "name": "now-not-cacheable",
+  "nodes": [
+    {
+      "id": "t",
+      "type": "t.now",
+      "version": 1,
+      "config": {},
+      "cache": true
+    }
+  ],
+  "edges": []
+}

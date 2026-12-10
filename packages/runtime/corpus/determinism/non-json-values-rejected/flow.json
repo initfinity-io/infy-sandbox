@@ -1,0 +1,16 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_non_json_values_rejected",
+  "name": "non-json-values-rejected",
+  "nodes": [
+    {
+      "id": "x",
+      "type": "t.leak",
+      "version": 1,
+      "config": {
+        "kind": "bigint"
+      }
+    }
+  ],
+  "edges": []
+}

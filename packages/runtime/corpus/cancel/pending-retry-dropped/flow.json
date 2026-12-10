@@ -1,0 +1,22 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_pending_retry_dropped",
+  "name": "pending-retry-dropped",
+  "nodes": [
+    {
+      "id": "f",
+      "type": "t.failn",
+      "version": 1,
+      "config": {
+        "code": "net-error",
+        "times": 5
+      },
+      "retry": {
+        "max": 3,
+        "backoff": "exponential",
+        "delayMs": 100
+      }
+    }
+  ],
+  "edges": []
+}

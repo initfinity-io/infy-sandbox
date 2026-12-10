@@ -1,0 +1,13 @@
+{
+  "title": "undefined-in-array, NaN and BigInt outputs fail",
+  "flow": "flow.json",
+  "expect": {
+    "status": "failed",
+    "exit": 10,
+    "error": {
+      "node": "x",
+      "slug": "non-serializable-output",
+      "code": "IF2002"
+    }
+  }
+}

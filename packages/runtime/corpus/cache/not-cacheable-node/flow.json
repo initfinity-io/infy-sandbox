@@ -1,0 +1,30 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_not_cacheable_node",
+  "name": "not-cacheable-node",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "a",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 1
+      },
+      "cache": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "a.in"
+    }
+  ]
+}

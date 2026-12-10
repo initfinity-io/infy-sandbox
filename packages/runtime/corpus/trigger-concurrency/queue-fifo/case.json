@@ -1,0 +1,40 @@
+{
+  "title": "Overflow queue starts waiting fires in FIFO order",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "fire": [
+      {
+        "trigger": "t1",
+        "payload": {
+          "i": 0
+        }
+      },
+      {
+        "trigger": "t1",
+        "payload": {
+          "i": 1
+        }
+      },
+      {
+        "trigger": "t1",
+        "payload": {
+          "i": 2
+        }
+      }
+    ]
+  },
+  "expect": {
+    "decisions": [
+      "started",
+      "queued",
+      "queued"
+    ],
+    "startOrder": [
+      0,
+      1,
+      2
+    ],
+    "completeEach": true
+  }
+}

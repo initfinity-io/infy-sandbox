@@ -1,0 +1,24 @@
+{
+  "title": "A join combines inputs from the same wave only",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "j.out": 36
+    },
+    "invariant": {
+      "concurrency": [
+        1,
+        4
+      ],
+      "sameLog": true,
+      "deliveries": {
+        "j.out": [
+          32,
+          34,
+          36
+        ]
+      }
+    }
+  }
+}

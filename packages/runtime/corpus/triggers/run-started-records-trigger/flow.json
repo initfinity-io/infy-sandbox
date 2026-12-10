@@ -1,0 +1,42 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_run_started_records_trigger",
+  "name": "run-started-records-trigger",
+  "triggers": [
+    {
+      "id": "t1",
+      "kind": "webhook",
+      "config": {
+        "method": "POST",
+        "path": "/in"
+      },
+      "input": {
+        "x": "$.n"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "add",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "add.in"
+    }
+  ]
+}

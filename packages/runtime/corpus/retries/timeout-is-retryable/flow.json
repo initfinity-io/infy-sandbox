@@ -1,0 +1,22 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_timeout_is_retryable",
+  "name": "timeout-is-retryable",
+  "nodes": [
+    {
+      "id": "h",
+      "type": "t.hang",
+      "version": 1,
+      "config": {
+        "completeOnAttempt": 2
+      },
+      "timeoutMs": 1000,
+      "retry": {
+        "max": 1,
+        "backoff": "fixed",
+        "delayMs": 10
+      }
+    }
+  ],
+  "edges": []
+}

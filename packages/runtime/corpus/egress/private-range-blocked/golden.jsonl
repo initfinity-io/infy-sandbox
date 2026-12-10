@@ -1,0 +1,4 @@
+{"planHash":"sha256:a2af45f81392587d3a974ec33720ce4b33efe48ed46cec6bcec96c5e8db9fc87","seed":1,"type":"RunStarted"}
+{"activation":"f@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"f@0.0","error":{"code":"IF3102","message":"api.example.test resolves to a private or reserved address.","slug":"egress-blocked"},"type":"NodeFailed"}
+{"error":{"code":"IF3102","message":"api.example.test resolves to a private or reserved address.","node":"f","slug":"egress-blocked"},"status":"failed","type":"RunFinished"}

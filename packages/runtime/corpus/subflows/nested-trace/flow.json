@@ -1,0 +1,71 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_nested_trace",
+  "name": "nested-trace",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "s",
+      "type": "t.sub",
+      "version": 1,
+      "config": {
+        "flow": {
+          "name": "child",
+          "inputs": {
+            "x": {
+              "type": "number"
+            }
+          },
+          "outputs": {
+            "y": {
+              "type": "number"
+            }
+          },
+          "nodes": [
+            {
+              "id": "inner",
+              "type": "t.add",
+              "version": 1,
+              "config": {
+                "by": 10
+              }
+            }
+          ],
+          "edges": [
+            {
+              "from": "$input.x",
+              "to": "inner.in"
+            },
+            {
+              "from": "inner.out",
+              "to": "$output.y"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "p",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "s.x"
+    },
+    {
+      "from": "s.y",
+      "to": "p.in"
+    }
+  ]
+}

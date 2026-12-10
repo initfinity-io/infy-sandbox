@@ -1,0 +1,14 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_module_state_lint",
+  "name": "module-state-lint",
+  "nodes": [
+    {
+      "id": "x",
+      "type": "t.modstate",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": []
+}

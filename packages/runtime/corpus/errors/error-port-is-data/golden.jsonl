@@ -1,0 +1,6 @@
+{"planHash":"sha256:fb91eca3a38208098898f1b656bd479979577b1ac480cea7115454b1b0a42e3b","seed":1,"type":"RunStarted"}
+{"activation":"w@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"w@0.0","outputs":{"error":"just data","out":1},"type":"NodeCompleted"}
+{"activation":"p@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"p@0.0","outputs":{"out":1},"type":"NodeCompleted"}
+{"status":"succeeded","type":"RunFinished"}

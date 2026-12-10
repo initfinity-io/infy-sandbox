@@ -1,0 +1,45 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_stream_inside_slice_refused",
+  "name": "stream-inside-slice-refused",
+  "nodes": [
+    {
+      "id": "s1",
+      "type": "t.stream",
+      "version": 1,
+      "config": {
+        "items": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "type": "t.stream",
+      "version": 1,
+      "config": {
+        "items": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "a",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "s1.out",
+      "to": "s2.in"
+    },
+    {
+      "from": "s2.out",
+      "to": "a.in"
+    }
+  ]
+}

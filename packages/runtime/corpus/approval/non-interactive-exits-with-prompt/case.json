@@ -1,0 +1,17 @@
+{
+  "title": "Without a TTY the run exits suspended with the prompt as JSON",
+  "flow": "flow.json",
+  "host": {
+    "interactive": false
+  },
+  "expect": {
+    "status": "suspended",
+    "exit": 11,
+    "stdoutJson": {
+      "runId": true,
+      "prompt": {
+        "kind": "approve"
+      }
+    }
+  }
+}

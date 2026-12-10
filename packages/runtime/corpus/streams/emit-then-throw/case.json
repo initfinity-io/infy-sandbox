@@ -1,0 +1,14 @@
+{
+  "title": "A stream that throws after two emits keeps its delivered waves and fails the run",
+  "flow": "flow.json",
+  "expect": {
+    "status": "failed",
+    "outputs": {
+      "p.out": 2
+    },
+    "error": {
+      "node": "s",
+      "slug": "node-error"
+    }
+  }
+}

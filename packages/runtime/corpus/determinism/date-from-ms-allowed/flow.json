@@ -1,0 +1,16 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_date_from_ms_allowed",
+  "name": "date-from-ms-allowed",
+  "nodes": [
+    {
+      "id": "x",
+      "type": "t.date",
+      "version": 1,
+      "config": {
+        "ms": 0
+      }
+    }
+  ],
+  "edges": []
+}

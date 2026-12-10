@@ -1,0 +1,13 @@
+{
+  "title": "Wiring a port the callee does not declare is IF1308",
+  "flow": "flow.json",
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1308",
+        "severity": "error"
+      }
+    ]
+  }
+}

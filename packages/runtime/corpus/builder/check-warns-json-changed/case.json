@@ -1,0 +1,17 @@
+{
+  "title": "check warns IF1401 when the JSON changed since the lock",
+  "flow": "flow.json",
+  "host": {
+    "command": "check",
+    "edit": "json"
+  },
+  "expect": {
+    "diagnostics": [
+      {
+        "code": "IF1401",
+        "severity": "warning"
+      }
+    ],
+    "builderExecuted": false
+  }
+}

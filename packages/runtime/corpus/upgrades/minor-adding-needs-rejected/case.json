@@ -1,0 +1,22 @@
+{
+  "title": "A minor release that adds needs is rejected by the registry with IF5401",
+  "flow": "flow.json",
+  "host": {
+    "command": "publish",
+    "packs": {
+      "t.add": {
+        "current": "1.0.0",
+        "candidate": "1.1.0",
+        "addsNeeds": [
+          "net"
+        ]
+      }
+    }
+  },
+  "expect": {
+    "publish": {
+      "accepted": false,
+      "code": "IF5401"
+    }
+  }
+}

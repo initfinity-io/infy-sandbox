@@ -1,0 +1,26 @@
+{
+  "title": "Widening an output schema needs a major bump",
+  "flow": "flow.json",
+  "host": {
+    "command": "check --against prev",
+    "previous": {
+      "version": "1.0.0",
+      "outputs": {
+        "y": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "expect": {
+    "check": {
+      "breaking": true,
+      "diagnostics": [
+        {
+          "code": "IF1402",
+          "severity": "error"
+        }
+      ]
+    }
+  }
+}

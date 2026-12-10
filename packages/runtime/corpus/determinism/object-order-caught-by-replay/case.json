@@ -1,0 +1,12 @@
+{
+  "title": "Residual nondeterminism is caught by replay-divergence",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "replay": {
+      "error": {
+        "code": "IF4101"
+      }
+    }
+  }
+}

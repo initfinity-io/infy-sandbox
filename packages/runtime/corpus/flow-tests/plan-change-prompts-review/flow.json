@@ -1,0 +1,35 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_plan_change_prompts_review",
+  "name": "plan-change-prompts-review",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "add",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 1
+      }
+    },
+    {
+      "id": "now",
+      "type": "t.now",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "add.in"
+    }
+  ]
+}

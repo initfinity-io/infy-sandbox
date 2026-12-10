@@ -1,0 +1,14 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_date_now_absent",
+  "name": "date-now-absent",
+  "nodes": [
+    {
+      "id": "x",
+      "type": "t.clock",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": []
+}

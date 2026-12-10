@@ -1,0 +1,68 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_ifelse",
+  "name": "ifelse",
+  "nodes": [
+    {
+      "id": "v",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 5
+      }
+    },
+    {
+      "id": "sel",
+      "type": "t.if",
+      "version": 1,
+      "config": {
+        "test": "gt",
+        "than": 3
+      }
+    },
+    {
+      "id": "hi",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 100
+      }
+    },
+    {
+      "id": "lo",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": -100
+      }
+    },
+    {
+      "id": "j",
+      "type": "t.merge",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "v.out",
+      "to": "sel.in"
+    },
+    {
+      "from": "sel.then",
+      "to": "hi.in"
+    },
+    {
+      "from": "sel.else",
+      "to": "lo.in"
+    },
+    {
+      "from": "hi.out",
+      "to": "j.items"
+    },
+    {
+      "from": "lo.out",
+      "to": "j.items"
+    }
+  ]
+}

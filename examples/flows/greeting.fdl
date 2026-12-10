@@ -1,0 +1,7 @@
+#fdl 1
+flow "Greeting"
+
+who(std.const) value=`{"name":"Ada"}`
+say(std.text.template) template="Hello, {{name}}!"
+
+who.out -> say.values

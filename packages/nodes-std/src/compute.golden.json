@@ -1,0 +1,1729 @@
+{
+ "json.path#0": {
+  "out": 5
+ },
+ "json.path#1": {
+  "out": [
+   1,
+   2
+  ]
+ },
+ "json.path#2": {
+  "out": 9
+ },
+ "json.path#3": {
+  "out": {
+   "a": 1
+  }
+ },
+ "json.path#4": {
+  "out": null
+ },
+ "json.path#5": {
+  "out": [
+   1,
+   2
+  ]
+ },
+ "json.path#6": {
+  "out": null
+ },
+ "object.wrap#0": {
+  "out": {
+   "value": 3
+  }
+ },
+ "object.wrap#1": {
+  "out": {
+   "k": "v"
+  }
+ },
+ "object.wrap#2": {
+  "out": {
+   "value": null
+  }
+ },
+ "array.join#0": {
+  "out": "1, a, , {\"n\":2}"
+ },
+ "array.join#1": {
+  "out": "1-2-{\"m\":3}"
+ },
+ "array.join#2": {
+  "out": ""
+ },
+ "array.join#3": {
+  "out": ""
+ },
+ "object.merge#0": {
+  "out": {
+   "x": 1,
+   "y": 2
+  }
+ },
+ "object.merge#1": {
+  "out": {
+   "x": 1,
+   "valueB": "plain"
+  }
+ },
+ "object.merge#2": {
+  "out": {
+   "y": 2
+  }
+ },
+ "object.merge#3": {
+  "out": {
+   "valueA": 5,
+   "valueB": 7
+  }
+ },
+ "object.merge#4": {
+  "out": {}
+ },
+ "compare#0": {
+  "result": true
+ },
+ "compare#1": {
+  "result": true
+ },
+ "compare#2": {
+  "result": true
+ },
+ "compare#3": {
+  "result": true
+ },
+ "compare#4": {
+  "result": false
+ },
+ "compare#5": {
+  "result": false
+ },
+ "compare#6": {
+  "result": true
+ },
+ "logic#0": {
+  "result": true
+ },
+ "logic#1": {
+  "result": true
+ },
+ "logic#2": {
+  "result": true
+ },
+ "logic#3": {
+  "result": false
+ },
+ "logic#4": {
+  "result": true
+ },
+ "logic#5": {
+  "result": true
+ },
+ "logic#6": {
+  "result": true
+ },
+ "csv.parse#0": {
+  "out": [
+   {
+    "a": "1",
+    "b": "2"
+   },
+   {
+    "a": "x,y",
+    "b": "3"
+   }
+  ],
+  "headers": [
+   "a",
+   "b"
+  ],
+  "count": 2
+ },
+ "csv.parse#1": {
+  "out": [
+   {
+    "col0": "a",
+    "col1": "b"
+   },
+   {
+    "col0": "1",
+    "col1": "2"
+   }
+  ],
+  "headers": [
+   "col0",
+   "col1"
+  ],
+  "count": 2
+ },
+ "csv.parse#2": {
+  "out": [],
+  "headers": [],
+  "count": 0
+ },
+ "csv.parse#3": {
+  "out": [
+   {
+    "a": "1",
+    "b": ""
+   },
+   {
+    "a": "2",
+    "b": "3"
+   }
+  ],
+  "headers": [
+   "a",
+   "b"
+  ],
+  "count": 2
+ },
+ "regex.match#0": {
+  "matches": [
+   "1",
+   "22",
+   "333"
+  ],
+  "matchDetails": [
+   {
+    "match": "1",
+    "groups": [],
+    "index": 1,
+    "named": {}
+   },
+   {
+    "match": "22",
+    "groups": [],
+    "index": 4,
+    "named": {}
+   },
+   {
+    "match": "333",
+    "groups": [],
+    "index": 8,
+    "named": {}
+   }
+  ],
+  "first": "1",
+  "count": 3,
+  "test": true
+ },
+ "regex.match#1": {
+  "matches": [],
+  "matchDetails": [],
+  "first": null,
+  "count": 0,
+  "test": false
+ },
+ "regex.match#2": {
+  "matches": [
+   "k=v",
+   "j=w"
+  ],
+  "matchDetails": [
+   {
+    "match": "k=v",
+    "groups": [
+     "k",
+     "v"
+    ],
+    "index": 0,
+    "named": {
+     "k": "k"
+    }
+   },
+   {
+    "match": "j=w",
+    "groups": [
+     "j",
+     "w"
+    ],
+    "index": 4,
+    "named": {
+     "k": "j"
+    }
+   }
+  ],
+  "first": "k=v",
+  "count": 2,
+  "test": true
+ },
+ "regex.match#3": {
+  "matches": [
+   "A"
+  ],
+  "matchDetails": [
+   {
+    "match": "A",
+    "groups": [],
+    "index": 0,
+    "named": {}
+   }
+  ],
+  "first": "A",
+  "count": 1,
+  "test": true
+ },
+ "regex.replace#0": {
+  "out": "a b c"
+ },
+ "regex.replace#1": {
+  "out": "a+b"
+ },
+ "regex.replace#2": {
+  "out": "abc"
+ },
+ "object.entries#0": {
+  "keys": [
+   "a",
+   "b"
+  ],
+  "values": [
+   1,
+   2
+  ],
+  "entries": [
+   {
+    "key": "a",
+    "value": 1
+   },
+   {
+    "key": "b",
+    "value": 2
+   }
+  ],
+  "size": 2
+ },
+ "object.entries#1": {
+  "keys": [
+   "z"
+  ],
+  "values": [
+   0
+  ],
+  "entries": [
+   {
+    "key": "z",
+    "value": 0
+   }
+  ],
+  "size": 1
+ },
+ "object.entries#2": {
+  "keys": [],
+  "values": [],
+  "entries": [],
+  "size": 0
+ },
+ "object.entries#3": {
+  "keys": [],
+  "values": [],
+  "entries": [],
+  "size": 0
+ },
+ "array.filter#0": {
+  "out": [
+   {
+    "active": true
+   }
+  ]
+ },
+ "array.filter#1": {
+  "out": [
+   {
+    "k": "b"
+   }
+  ]
+ },
+ "array.filter#2": {
+  "out": []
+ },
+ "array.edit#0": {
+  "out": [
+   1,
+   2,
+   3
+  ],
+  "removed": null,
+  "length": 3
+ },
+ "array.edit#1": {
+  "out": [
+   1
+  ],
+  "removed": 2,
+  "length": 1
+ },
+ "array.edit#2": {
+  "out": [
+   8,
+   9,
+   1,
+   2
+  ],
+  "removed": null,
+  "length": 4
+ },
+ "array.edit#3": {
+  "out": [
+   2
+  ],
+  "removed": 1,
+  "length": 1
+ },
+ "array.edit#4": {
+  "out": [],
+  "removed": null,
+  "length": 0
+ },
+ "array.edit#5": {
+  "out": [
+   1
+  ],
+  "removed": null,
+  "length": 1
+ },
+ "text.transform#0": {
+  "out": "  HÉLLO WÖRLD_FOOBAR 1  "
+ },
+ "text.transform#1": {
+  "out": "  héllo wörld_foobar 1  "
+ },
+ "text.transform#2": {
+  "out": "Héllo wörld_fooBar 1"
+ },
+ "text.transform#3": {
+  "out": 24
+ },
+ "text.transform#4": {
+  "out": "  Héllo wörld_fooBar 1  "
+ },
+ "text.transform#5": {
+  "out": "Héllo Wörld Foo Bar 1"
+ },
+ "text.transform#6": {
+  "out": "héllo-wörld-foo-bar-1"
+ },
+ "text.transform#7": {
+  "out": "héllo_wörld_foo_bar_1"
+ },
+ "text.transform#8": {
+  "out": "hélloWörldFooBar1"
+ },
+ "text.transform#9": {
+  "out": "hello-world-foo-bar-1"
+ },
+ "text.transform#10": {
+  "out": "  1 raBoof_dlröw olléH  "
+ },
+ "text.transform#11": {
+  "out": "%20%20H%C3%A9llo%20w%C3%B6rld_fooBar%201%20%20"
+ },
+ "text.transform#12": {
+  "out": "ICBIw6lsbG8gd8O2cmxkX2Zvb0JhciAxICA="
+ },
+ "text.transform#13": {
+  "out": "202048c3a96c6c6f2077c3b6726c645f666f6f42617220312020"
+ },
+ "text.transform#14": {
+  "out": "Hello"
+ },
+ "text.transform#15": {
+  "out": "Hello"
+ },
+ "text.transform#16": {
+  "out": "a b"
+ },
+ "text.transform#17": {
+  "out": "abc"
+ },
+ "text.transform#18": {
+  "out": "abcdef"
+ },
+ "text.transform#19": {
+  "out": [
+   "a",
+   "b"
+  ]
+ },
+ "text.transform#20": {
+  "out": [
+   "a",
+   "b"
+  ]
+ },
+ "text.transform#21": {
+  "out": "12"
+ },
+ "text.transform#22": {
+  "out": ""
+ },
+ "url.parse#0": {
+  "out": {
+   "a": "1",
+   "b": "2"
+  },
+  "params": {
+   "a": "1",
+   "b": "2"
+  },
+  "pathname": "/p/q",
+  "hash": "#h"
+ },
+ "url.parse#1": {
+  "out": "2",
+  "params": {
+   "a": "1",
+   "b": "2"
+  },
+  "pathname": "/p",
+  "hash": ""
+ },
+ "url.parse#2": {
+  "out": null,
+  "params": {
+   "a": "1"
+  },
+  "pathname": "/p",
+  "hash": ""
+ },
+ "df.from-json#0": {
+  "out": [
+   1,
+   2
+  ],
+  "count": 2
+ },
+ "df.from-json#1": {
+  "out": [
+   {
+    "a": 1
+   }
+  ],
+  "count": 1
+ },
+ "df.from-json#2": {
+  "out": [
+   {
+    "a": 1
+   }
+  ],
+  "count": 1
+ },
+ "df.from-json#3": {
+  "out": [
+   7
+  ],
+  "count": 1
+ },
+ "df.from-json#4": {
+  "out": [],
+  "count": 0
+ },
+ "df.filter#0": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5"
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7"
+   }
+  ],
+  "count": 2
+ },
+ "df.filter#1": {
+  "out": [
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7"
+   }
+  ],
+  "count": 1
+ },
+ "df.filter#2": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5"
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": ""
+   }
+  ],
+  "count": 2
+ },
+ "df.filter#3": {
+  "out": [
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x"
+   }
+  ],
+  "count": 1
+ },
+ "df.filter#4": {
+  "out": [
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": ""
+   }
+  ],
+  "count": 1
+ },
+ "df.filter#5": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5"
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x"
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": ""
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7"
+   }
+  ],
+  "count": 4
+ },
+ "df.filter#6": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5"
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": ""
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7"
+   }
+  ],
+  "count": 3
+ },
+ "df.sort#0": {
+  "out": [
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": ""
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x"
+   },
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5"
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7"
+   }
+  ]
+ },
+ "df.sort#1": {
+  "out": [
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7"
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": ""
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x"
+   },
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5"
+   }
+  ]
+ },
+ "df.sort#2": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5"
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x"
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": ""
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7"
+   }
+  ]
+ },
+ "df.slice#0": {
+  "out": [
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x"
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": ""
+   }
+  ],
+  "count": 2
+ },
+ "df.slice#1": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5"
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x"
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": ""
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7"
+   }
+  ],
+  "count": 4
+ },
+ "df.slice#2": {
+  "out": [
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": ""
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7"
+   }
+  ],
+  "count": 2
+ },
+ "df.select#0": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada"
+   },
+   {
+    "id": 2,
+    "name": "Bo"
+   },
+   {
+    "id": 3,
+    "name": "Cy"
+   },
+   {
+    "id": 4,
+    "name": "Di"
+   }
+  ]
+ },
+ "df.select#1": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "score": "4.5"
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "score": "x"
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "score": ""
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "score": "7"
+   }
+  ]
+ },
+ "df.select#2": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5"
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x"
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": ""
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7"
+   }
+  ]
+ },
+ "df.select#3": {
+  "out": [
+   1,
+   null,
+   {
+    "a": 1
+   }
+  ]
+ },
+ "df.unique#0": {
+  "out": [
+   {
+    "a": 1
+   },
+   {
+    "a": 2
+   }
+  ],
+  "count": 2
+ },
+ "df.unique#1": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5"
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x"
+   }
+  ],
+  "count": 2
+ },
+ "df.derive#0": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5",
+    "next": 37
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x",
+    "next": 30
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": "",
+    "next": 1
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7",
+    "next": 42
+   }
+  ]
+ },
+ "df.derive#1": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5",
+    "tag": "Ada!"
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x",
+    "tag": "Bo!"
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": "",
+    "tag": "Cy!"
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7",
+    "tag": "Di!"
+   }
+  ]
+ },
+ "df.derive#2": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5",
+    "r": null
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x",
+    "r": null
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": "",
+    "r": null
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7",
+    "r": null
+   }
+  ]
+ },
+ "df.derive#3": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5",
+    "m": 1
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x",
+    "m": 0
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": "",
+    "m": 1
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7",
+    "m": 0
+   }
+  ]
+ },
+ "df.derive#4": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5",
+    "p": 1
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x",
+    "p": 4
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": "",
+    "p": 9
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7",
+    "p": 16
+   }
+  ]
+ },
+ "df.derive#5": {
+  "out": [
+   1,
+   {
+    "a": 2,
+    "z": 1
+   }
+  ]
+ },
+ "df.rename#0": {
+  "out": [
+   {
+    "id": 1,
+    "who": "Ada",
+    "years": 36,
+    "team": "a",
+    "score": "4.5"
+   },
+   {
+    "id": 2,
+    "who": "Bo",
+    "years": 29,
+    "team": "b",
+    "score": "x"
+   },
+   {
+    "id": 3,
+    "who": "Cy",
+    "years": null,
+    "team": "a",
+    "score": ""
+   },
+   {
+    "id": 4,
+    "who": "Di",
+    "years": 41,
+    "team": "b",
+    "score": "7"
+   }
+  ]
+ },
+ "df.rename#1": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5"
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x"
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": ""
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7"
+   }
+  ]
+ },
+ "df.to-csv#0": {
+  "out": "a,b\n1,\"x,y\"\n2,\"q\"\"r\"\n3,"
+ },
+ "df.to-csv#1": {
+  "out": "1;2"
+ },
+ "df.to-csv#2": {
+  "out": ""
+ },
+ "df.concat#0": {
+  "out": [
+   {
+    "x": 1,
+    "y": null
+   },
+   {
+    "x": null,
+    "y": 2
+   }
+  ],
+  "count": 2
+ },
+ "df.concat#1": {
+  "out": [
+   {
+    "x": 1
+   },
+   {
+    "y": 2
+   }
+  ],
+  "count": 2
+ },
+ "df.concat#2": {
+  "out": [
+   {
+    "x": 1
+   }
+  ],
+  "count": 1
+ },
+ "df.describe#0": {
+  "out": [
+   {
+    "column": "id",
+    "type": "number",
+    "count": 4,
+    "nulls": 0,
+    "unique": 4,
+    "min": 1,
+    "max": 4,
+    "mean": 2.5
+   },
+   {
+    "column": "name",
+    "type": "string",
+    "count": 4,
+    "nulls": 0,
+    "unique": 4,
+    "min": null,
+    "max": null,
+    "mean": null
+   },
+   {
+    "column": "age",
+    "type": "number",
+    "count": 3,
+    "nulls": 1,
+    "unique": 3,
+    "min": 29,
+    "max": 41,
+    "mean": 35.333333333333336
+   },
+   {
+    "column": "team",
+    "type": "string",
+    "count": 4,
+    "nulls": 0,
+    "unique": 2,
+    "min": null,
+    "max": null,
+    "mean": null
+   },
+   {
+    "column": "score",
+    "type": "string",
+    "count": 3,
+    "nulls": 1,
+    "unique": 3,
+    "min": null,
+    "max": null,
+    "mean": null
+   }
+  ],
+  "rows": 4
+ },
+ "df.describe#1": {
+  "out": [
+   {
+    "column": "a",
+    "type": "mixed",
+    "count": 2,
+    "nulls": 1,
+    "unique": 2,
+    "min": null,
+    "max": null,
+    "mean": null
+   },
+   {
+    "column": "b",
+    "type": "empty",
+    "count": 0,
+    "nulls": 3,
+    "unique": 0,
+    "min": null,
+    "max": null,
+    "mean": null
+   }
+  ],
+  "rows": 3
+ },
+ "df.describe#2": {
+  "out": [],
+  "rows": 0
+ },
+ "df.cast#0": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": 4.5
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": null
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": null
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": 7
+   }
+  ],
+  "failed": 2
+ },
+ "df.cast#1": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": 4
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x"
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": null,
+    "team": "a",
+    "score": ""
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": 7
+   }
+  ],
+  "failed": 2
+ },
+ "df.cast#2": {
+  "out": [
+   {
+    "v": true
+   },
+   {
+    "v": false
+   },
+   {
+    "v": null
+   }
+  ],
+  "failed": 1
+ },
+ "df.cast#3": {
+  "out": [
+   {
+    "d": "2024-01-02T00:00:00.000Z"
+   },
+   {
+    "d": null
+   }
+  ],
+  "failed": 1
+ },
+ "df.cast#4": {
+  "out": [
+   {
+    "v": "1"
+   }
+  ],
+  "failed": 0
+ },
+ "df.fill-null#0": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5"
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x"
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": 0,
+    "team": "a",
+    "score": ""
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7"
+   }
+  ],
+  "filled": 1
+ },
+ "df.fill-null#1": {
+  "out": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "age": 36,
+    "team": "a",
+    "score": "4.5"
+   },
+   {
+    "id": 2,
+    "name": "Bo",
+    "age": 29,
+    "team": "b",
+    "score": "x"
+   },
+   {
+    "id": 3,
+    "name": "Cy",
+    "age": 35.333333333333336,
+    "team": "a",
+    "score": ""
+   },
+   {
+    "id": 4,
+    "name": "Di",
+    "age": 41,
+    "team": "b",
+    "score": "7"
+   }
+  ],
+  "filled": 1
+ },
+ "df.fill-null#2": {
+  "out": [
+   {
+    "a": 1
+   },
+   {
+    "a": 1
+   },
+   {
+    "a": 3
+   },
+   {
+    "a": 3
+   }
+  ],
+  "filled": 2
+ },
+ "df.fill-null#3": {
+  "out": [
+   {
+    "a": 3
+   },
+   {
+    "a": 3
+   }
+  ],
+  "filled": 1
+ },
+ "df.fill-null#4": {
+  "out": [
+   {
+    "a": true
+   }
+  ],
+  "filled": 1
+ },
+ "df.groupby#0": {
+  "out": [
+   {
+    "region": "N",
+    "count": 2
+   },
+   {
+    "region": "S",
+    "count": 2
+   }
+  ],
+  "groups": 2
+ },
+ "df.groupby#1": {
+  "out": [
+   {
+    "region": "N",
+    "sum": 30
+   },
+   {
+    "region": "S",
+    "sum": 12
+   }
+  ],
+  "groups": 2
+ },
+ "df.groupby#2": {
+  "out": [
+   {
+    "region": "N",
+    "mean": 15
+   },
+   {
+    "region": "S",
+    "mean": 6
+   }
+  ],
+  "groups": 2
+ },
+ "df.groupby#3": {
+  "out": [
+   {
+    "region": "N",
+    "q": "q1",
+    "count": 1,
+    "sum_amt": 10,
+    "max_amt": 10,
+    "median_amt": 10,
+    "distinct_q": 1,
+    "first_amt": 10,
+    "last_amt": 10
+   },
+   {
+    "region": "N",
+    "q": "q2",
+    "count": 1,
+    "sum_amt": 20,
+    "max_amt": 20,
+    "median_amt": 20,
+    "distinct_q": 1,
+    "first_amt": 20,
+    "last_amt": 20
+   },
+   {
+    "region": "S",
+    "q": "q1",
+    "count": 2,
+    "sum_amt": 12,
+    "max_amt": 7,
+    "median_amt": 6,
+    "distinct_q": 1,
+    "first_amt": 5,
+    "last_amt": 7
+   }
+  ],
+  "groups": 3
+ },
+ "df.groupby#4": {
+  "out": [],
+  "groups": 0
+ },
+ "df.join#0": {
+  "out": [
+   {
+    "id": 1,
+    "a": "x",
+    "b": "p"
+   }
+  ],
+  "count": 1
+ },
+ "df.join#1": {
+  "out": [
+   {
+    "id": 1,
+    "a": "x",
+    "b": "p"
+   },
+   {
+    "id": 2,
+    "a": "y",
+    "b": null
+   }
+  ],
+  "count": 2
+ },
+ "df.join#2": {
+  "out": [
+   {
+    "id": 1,
+    "a": "x",
+    "a_r": "p"
+   },
+   {
+    "id": 3,
+    "a": null,
+    "a_r": "q"
+   }
+  ],
+  "count": 2
+ },
+ "df.join#3": {
+  "out": [
+   {
+    "id": 1,
+    "k": 1,
+    "v": 2
+   }
+  ],
+  "count": 1
+ },
+ "df.pivot#0": {
+  "out": [
+   {
+    "region": "N",
+    "q1": 10,
+    "q2": 20
+   },
+   {
+    "region": "S",
+    "q1": 12,
+    "q2": null
+   }
+  ],
+  "count": 2
+ },
+ "df.pivot#1": {
+  "out": [
+   {
+    "region": "N",
+    "q1": 1,
+    "q2": 1
+   },
+   {
+    "region": "S",
+    "q1": 2,
+    "q2": null
+   }
+  ],
+  "count": 2
+ },
+ "df.pivot#2": {
+  "out": [
+   {
+    "region": "N",
+    "q1": 10,
+    "q2": 20
+   },
+   {
+    "region": "S",
+    "q1": 6,
+    "q2": null
+   }
+  ],
+  "count": 2
+ },
+ "df.unpivot#0": {
+  "out": [
+   {
+    "id": 1,
+    "variable": "a",
+    "value": 2
+   },
+   {
+    "id": 1,
+    "variable": "b",
+    "value": 3
+   },
+   {
+    "id": 2,
+    "variable": "a",
+    "value": 4
+   },
+   {
+    "id": 2,
+    "variable": "b",
+    "value": 5
+   }
+  ],
+  "count": 4
+ },
+ "df.unpivot#1": {
+  "out": [
+   {
+    "id": 1,
+    "k": "a",
+    "v": 2
+   }
+  ],
+  "count": 1
+ }
+}

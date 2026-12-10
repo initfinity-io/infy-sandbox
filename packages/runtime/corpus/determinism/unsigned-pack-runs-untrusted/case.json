@@ -1,0 +1,12 @@
+{
+  "title": "An unsigned pack never runs in the inline executor",
+  "flow": "flow.json",
+  "host": {
+    "packSigned": false,
+    "requestInline": true
+  },
+  "expect": {
+    "status": "succeeded",
+    "executor": "untrusted"
+  }
+}

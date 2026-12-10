@@ -1,0 +1,12 @@
+{
+  "title": "Equal bytes put twice are stored once",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "invariant": {
+      "blobStore": {
+        "count": 1
+      }
+    }
+  }
+}

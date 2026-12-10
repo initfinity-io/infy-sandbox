@@ -1,0 +1,52 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_stdio_requires_exec_and_prompts",
+  "name": "stdio-requires-exec-and-prompts",
+  "mcpServers": {
+    "docs": {
+      "transport": "stdio",
+      "command": "node",
+      "args": [
+        "srv.js"
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "m",
+      "type": "t.mcpcall",
+      "version": 1,
+      "config": {
+        "server": "docs",
+        "tool": "search",
+        "args": {
+          "q": "x"
+        }
+      }
+    },
+    {
+      "id": "after",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "m.in"
+    },
+    {
+      "from": "m.out",
+      "to": "after.in"
+    }
+  ]
+}

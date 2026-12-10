@@ -1,0 +1,64 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_retry_refused",
+  "name": "retry-refused",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "s",
+      "type": "t.sub",
+      "version": 1,
+      "config": {
+        "flow": {
+          "name": "child",
+          "inputs": {
+            "x": {
+              "type": "number"
+            }
+          },
+          "outputs": {
+            "y": {
+              "type": "number"
+            }
+          },
+          "nodes": [
+            {
+              "id": "p",
+              "type": "t.add",
+              "version": 1,
+              "config": {
+                "by": 1
+              }
+            }
+          ],
+          "edges": [
+            {
+              "from": "$input.x",
+              "to": "p.in"
+            },
+            {
+              "from": "p.out",
+              "to": "$output.y"
+            }
+          ]
+        }
+      },
+      "retry": {
+        "max": 2
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "s.x"
+    }
+  ]
+}

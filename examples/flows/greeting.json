@@ -1,0 +1,31 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "greeting",
+  "name": "Greeting",
+  "nodes": [
+    {
+      "id": "who",
+      "type": "std.const",
+      "version": 1,
+      "config": {
+        "value": {
+          "name": "Ada"
+        }
+      }
+    },
+    {
+      "id": "say",
+      "type": "std.text.template",
+      "version": 1,
+      "config": {
+        "template": "Hello, {{name}}!"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "who.out",
+      "to": "say.values"
+    }
+  ]
+}

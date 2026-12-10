@@ -1,0 +1,16 @@
+{
+  "title": "A subflow range with no lock entry is IF1311",
+  "flow": "flow.json",
+  "host": {
+    "lock": {}
+  },
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1311",
+        "severity": "error"
+      }
+    ]
+  }
+}

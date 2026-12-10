@@ -1,0 +1,52 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_array_port_skipped_item",
+  "name": "array-port-skipped-item",
+  "nodes": [
+    {
+      "id": "v",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "sel",
+      "type": "t.if",
+      "version": 1,
+      "config": {
+        "test": "gt",
+        "than": 3
+      }
+    },
+    {
+      "id": "k",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 10
+      }
+    },
+    {
+      "id": "m",
+      "type": "t.merge",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "v.out",
+      "to": "sel.in"
+    },
+    {
+      "from": "sel.then",
+      "to": "m.items"
+    },
+    {
+      "from": "k.out",
+      "to": "m.items"
+    }
+  ]
+}

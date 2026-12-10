@@ -1,0 +1,45 @@
+{
+  "title": "Replay reads the recorded mcp effect and contacts no server",
+  "flow": "flow.json",
+  "host": {
+    "mcp": {
+      "docs": {
+        "tools": {
+          "search": {
+            "description": "Search",
+            "inputSchema": {
+              "type": "object"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "hit"
+                }
+              ],
+              "isError": false
+            }
+          }
+        }
+      }
+    },
+    "permissions": {
+      "hosts": [
+        "mcp.example.test"
+      ],
+      "mcp": [
+        "docs"
+      ]
+    },
+    "replayServerReachable": false
+  },
+  "expect": {
+    "status": "succeeded",
+    "effects": [
+      {
+        "kind": "mcp"
+      }
+    ],
+    "invariant": "replay with the server unreachable produces the same events"
+  }
+}

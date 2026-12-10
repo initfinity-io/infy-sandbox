@@ -1,0 +1,16 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_grace_then_force",
+  "name": "grace-then-force",
+  "nodes": [
+    {
+      "id": "h",
+      "type": "t.hang",
+      "version": 1,
+      "config": {
+        "ignoreSignal": true
+      }
+    }
+  ],
+  "edges": []
+}

@@ -1,0 +1,4 @@
+{"planHash":"sha256:7c1d90a66f8902c5be900830662f863a2c79544a9ecdd9512316eef0a9f84d58","seed":1,"type":"RunStarted"}
+{"activation":"x@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"x@0.0","error":{"code":"IF2002","message":"The value at $.out is a bigint, which cannot cross a node boundary.","slug":"non-serializable-output"},"type":"NodeFailed"}
+{"error":{"code":"IF2002","message":"The value at $.out is a bigint, which cannot cross a node boundary.","node":"x","slug":"non-serializable-output"},"status":"failed","type":"RunFinished"}

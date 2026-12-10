@@ -1,0 +1,17 @@
+{
+  "title": "assertions add path checks on node outputs",
+  "flow": "flow.json",
+  "host": {
+    "command": "test",
+    "assertions": [
+      {
+        "path": "$.add.out",
+        "equals": 3
+      }
+    ]
+  },
+  "expect": {
+    "testResult": "fail",
+    "assertionFailed": "$.add.out == 3"
+  }
+}

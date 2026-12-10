@@ -1,0 +1,14 @@
+{
+  "title": "ctx.now is recorded in the log and replay returns the same value",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "invariant": {
+      "effects": [
+        "now"
+      ],
+      "replay": "identicalOutputs",
+      "replayWithoutClock": true
+    }
+  }
+}

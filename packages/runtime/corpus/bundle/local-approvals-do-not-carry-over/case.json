@@ -1,0 +1,14 @@
+{
+  "title": "Local approvals do not carry over to the hosted owner",
+  "flow": "flow.json",
+  "host": {
+    "command": "deploy",
+    "localApproved": true
+  },
+  "expect": {
+    "deploy": {
+      "awaitingOwnerApproval": true,
+      "approvalPinnedTo": "bundleHash"
+    }
+  }
+}

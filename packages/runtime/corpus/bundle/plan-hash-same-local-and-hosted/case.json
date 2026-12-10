@@ -1,0 +1,11 @@
+{
+  "title": "The same flow has the same plan hash locally and hosted",
+  "flow": "flow.json",
+  "host": {
+    "command": "run",
+    "hostKind": "hosted-sim"
+  },
+  "expect": {
+    "invariant": "planHash local == planHash hosted; a local log replays on hosted"
+  }
+}

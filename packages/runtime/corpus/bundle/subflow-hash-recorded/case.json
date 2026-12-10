@@ -1,0 +1,16 @@
+{
+  "title": "Subflow refs are recorded as hashes",
+  "flow": "flow.json",
+  "host": {
+    "command": "bundle"
+  },
+  "expect": {
+    "bundle": {
+      "subflows": [
+        {
+          "hashPresent": true
+        }
+      ]
+    }
+  }
+}

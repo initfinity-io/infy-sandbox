@@ -1,0 +1,36 @@
+{
+  "title": "Adding an output is not breaking",
+  "flow": "flow.json",
+  "host": {
+    "command": "check --against",
+    "previous": {
+      "version": "1.0.0",
+      "inputs": {
+        "x": {
+          "type": "number"
+        }
+      },
+      "outputs": {
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "patch": [
+      {
+        "op": "add",
+        "path": "/outputs/w",
+        "value": {
+          "type": "number"
+        }
+      }
+    ]
+  },
+  "expect": {
+    "check": {
+      "against": "prev",
+      "breaking": false,
+      "requiresMajor": false
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "title": "A subflow range resolves at build to a hash recorded in the bundle",
+  "flow": "flow.json",
+  "host": {
+    "command": "bundle"
+  },
+  "expect": {
+    "bundle": {
+      "subflowHashRecorded": true
+    },
+    "runResolvesRange": false
+  }
+}

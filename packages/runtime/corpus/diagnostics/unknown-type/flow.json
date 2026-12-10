@@ -1,0 +1,14 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_unknown_type",
+  "name": "unknown-type",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.nope",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": []
+}

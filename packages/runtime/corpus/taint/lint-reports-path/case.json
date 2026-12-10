@@ -1,0 +1,22 @@
+{
+  "title": "IF1403 names the static path from a tainted source to a gated sink",
+  "flow": "flow.json",
+  "host": {
+    "command": "check",
+    "permissions": {
+      "exec": true
+    }
+  },
+  "expect": {
+    "diagnostics": [
+      {
+        "code": "IF1403",
+        "severity": "warning",
+        "path": [
+          "m",
+          "x"
+        ]
+      }
+    ]
+  }
+}

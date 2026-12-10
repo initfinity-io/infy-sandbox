@@ -1,0 +1,13 @@
+{
+  "title": "Overlapping loop bodies, neither containing the other, is IF1103",
+  "flow": "flow.json",
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1103",
+        "severity": "error"
+      }
+    ]
+  }
+}

@@ -1,0 +1,3944 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Initfinity CLI API",
+    "version": "1.0.0",
+    "summary": "Read, edit, deploy and run your hosted flows with a personal access token.",
+    "description": "Authenticate with `Authorization: Bearer infy_...`. Tokens are created by `initfinity login` or in Settings, and each carries scopes; a route that needs a scope the token lacks returns 403 `scope_missing`. Every response has an `X-Request-Id` header. Every error is `{ \"error\": { \"code\", \"message\", \"details?\" } }` with a code from the `ErrorCode` enum. Requests are limited to 120 per minute per token (429 with `Retry-After`).",
+    "license": {
+      "name": "Apache-2.0",
+      "identifier": "Apache-2.0"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://initfinity.io",
+      "description": "Production"
+    }
+  ],
+  "tags": [
+    {
+      "name": "account",
+      "description": "Who the token belongs to and what it has used"
+    },
+    {
+      "name": "flows",
+      "description": "Hosted flows: read, write, deploy, run"
+    },
+    {
+      "name": "ai",
+      "description": "Model calls billed to the token's account"
+    },
+    {
+      "name": "auth",
+      "description": "Device login, used before a token exists"
+    }
+  ],
+  "paths": {
+    "/api/cli/v1/whoami": {
+      "get": {
+        "operationId": "whoami",
+        "summary": "Show the account and token behind this request",
+        "tags": [
+          "account"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "account:read"
+            ]
+          }
+        ],
+        "x-required-scope": "account:read",
+        "responses": {
+          "200": {
+            "description": "The caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Whoami"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/token/revoke": {
+      "post": {
+        "operationId": "revokeOwnToken",
+        "summary": "Revoke the token making this request",
+        "description": "A token can end only itself; it cannot revoke other tokens. Used when a client replaces its sign-in or signs out. The token stops working at once.",
+        "tags": [
+          "account"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "account:read"
+            ]
+          }
+        ],
+        "x-required-scope": "account:read",
+        "responses": {
+          "200": {
+            "description": "Revoked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "revoked": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "revoked"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/usage": {
+      "get": {
+        "operationId": "getUsage",
+        "summary": "Flow runs and outbound requests used this month",
+        "tags": [
+          "account"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "account:read"
+            ]
+          }
+        ],
+        "x-required-scope": "account:read",
+        "responses": {
+          "200": {
+            "description": "Usage against the plan limits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Usage"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/orgs": {
+      "get": {
+        "operationId": "listOrgs",
+        "summary": "List the organizations you belong to",
+        "description": "Names, your own role and the plan. `current` marks the organization this token is bound to, if any; a token's organization is fixed when it is issued, so nothing here changes it.",
+        "tags": [
+          "account"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "account:read"
+            ]
+          }
+        ],
+        "x-required-scope": "account:read",
+        "responses": {
+          "200": {
+            "description": "Organizations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "orgs": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Org"
+                      }
+                    }
+                  },
+                  "required": [
+                    "orgs"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/llm/chat/completions": {
+      "post": {
+        "operationId": "chatCompletions",
+        "summary": "Chat completion on your account's AI allowance",
+        "description": "OpenAI-compatible: send `messages` (and optionally `model`, `tools`, `temperature`, `max_tokens`) and read `choices`. The same service the editor uses, so the same guard, plan limits, fair-use cap and moderation apply, and the usage is billed to the token's account. `model` is a preference; the service picks a route. Refusals use the service's own error body, `{ error, code }`, with the HTTP status (429 `quota_exceeded` or `fair_use_reached`, 503 `ai_disabled`, 403 `ai_blocked`).",
+        "tags": [
+          "ai"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "ai:use"
+            ]
+          }
+        ],
+        "x-required-scope": "ai:use",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string"
+                  },
+                  "messages": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "required": [
+                  "messages"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The completion",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/flows": {
+      "get": {
+        "operationId": "listFlows",
+        "summary": "List your flows, newest first",
+        "description": "Pass `nextCursor` from one page as `cursor` for the next. A token limited to named flows sees only those.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "flows:read"
+            ]
+          }
+        ],
+        "x-required-scope": "flows:read",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One page of flows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "flows": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FlowSummary"
+                      }
+                    },
+                    "nextCursor": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "flows",
+                    "nextCursor"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createFlow",
+        "summary": "Create a flow (switched off)",
+        "description": "New flows are always created disabled; going live is a separate `deploy` call. Honors `Idempotency-Key`. Not available to tokens limited to named flows.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "flows:write"
+            ]
+          }
+        ],
+        "x-required-scope": "flows:write",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "definition": {
+                    "type": "string",
+                    "description": "The flow as a JSON string with a `nodes` list"
+                  }
+                },
+                "required": [
+                  "name",
+                  "definition"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "headers": {
+              "ETag": {
+                "description": "The current etag of the flow definition",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlowWriteResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "422": {
+            "$ref": "#/components/responses/IdempotencyReused"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/flows/{id}": {
+      "get": {
+        "operationId": "getFlow",
+        "summary": "Get one flow with its definition",
+        "description": "Sends an `ETag`; `If-None-Match` with it returns 304.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "flows:read"
+            ]
+          }
+        ],
+        "x-required-scope": "flows:read",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/FlowId"
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The flow",
+            "headers": {
+              "ETag": {
+                "description": "The current etag of the flow definition",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Flow"
+                }
+              }
+            }
+          },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateFlow",
+        "summary": "Replace a flow's definition or name",
+        "description": "`If-Match` is required and must be the etag you last read, so a newer change is not overwritten (412 with the current etag in `details.currentEtag`). Changing a live flow also needs the `flows:deploy` scope. `enabled` cannot be set here.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "flows:write"
+            ]
+          }
+        ],
+        "x-required-scope": "flows:write",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/FlowId"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "definition": {
+                    "type": "string"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated",
+            "headers": {
+              "ETag": {
+                "description": "The current etag of the flow definition",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlowWriteResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "412": {
+            "$ref": "#/components/responses/PreconditionFailed"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "428": {
+            "$ref": "#/components/responses/PreconditionRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/flows/{id}/versions": {
+      "get": {
+        "operationId": "listFlowVersions",
+        "summary": "List saved versions of a flow",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "flows:read"
+            ]
+          }
+        ],
+        "x-required-scope": "flows:read",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/FlowId"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versions, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "versions": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FlowVersionSummary"
+                      }
+                    }
+                  },
+                  "required": [
+                    "versions"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/flows/{id}/versions/{versionId}": {
+      "get": {
+        "operationId": "getFlowVersion",
+        "summary": "Get one saved version with its definition",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "flows:read"
+            ]
+          }
+        ],
+        "x-required-scope": "flows:read",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/FlowId"
+          },
+          {
+            "$ref": "#/components/parameters/VersionId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlowVersion"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/flows/{id}/versions/{versionId}/restore": {
+      "post": {
+        "operationId": "restoreFlowVersion",
+        "summary": "Put an earlier version back",
+        "description": "An ordinary edit: `If-Match` is required, a live flow also needs `flows:deploy`, the definition is revalidated against your current plan, and the version it replaces stays in the history, so a restore can be undone. `enabled` is unchanged.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "flows:write"
+            ]
+          }
+        ],
+        "x-required-scope": "flows:write",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/FlowId"
+          },
+          {
+            "$ref": "#/components/parameters/VersionId"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restored",
+            "headers": {
+              "ETag": {
+                "description": "The current etag of the flow definition",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlowWriteResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "412": {
+            "$ref": "#/components/responses/PreconditionFailed"
+          },
+          "428": {
+            "$ref": "#/components/responses/PreconditionRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/handoffs": {
+      "post": {
+        "operationId": "createHandoff",
+        "summary": "Park an encoded flow so the web app can open it",
+        "description": "Used by `initfinity open` for flows too large for a URL fragment. `payload` is the flow as base64url text; the server stores it opaquely for 5 minutes and the web app, signed in to the same account, reads it once at `#open=h.<id>` and asks before saving anything. At most 30 per account per 10 minutes.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "flows:write"
+            ]
+          }
+        ],
+        "x-required-scope": "flows:write",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "payload": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]+$",
+                    "maxLength": 900000
+                  }
+                },
+                "required": [
+                  "payload"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Stored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "expiresAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "expiresAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/handoffs/{id}": {
+      "get": {
+        "operationId": "takeHandoff",
+        "summary": "Collect a handoff (once)",
+        "description": "Meant for the web app, which calls it with the signed-in session. Returns the payload and deletes it. Another account's handoff is 403 and stays in place until it expires.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "flows:write"
+            ]
+          }
+        ],
+        "x-required-scope": "flows:write",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The stored payload",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "payload": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "payload"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/flows/{id}/deploy": {
+      "post": {
+        "operationId": "deployFlow",
+        "summary": "Switch a flow on",
+        "description": "With `If-Match`, only if the flow still has the definition you pushed (412 otherwise). 422 `deploy_blocked` when the flow cannot go live as it is (slot limit, missing credentials, unsafe code, cron interval).",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "flows:deploy"
+            ]
+          }
+        ],
+        "x-required-scope": "flows:deploy",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/FlowId"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchOptional"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The flow is live",
+            "headers": {
+              "ETag": {
+                "description": "The current etag of the flow definition",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlowWriteResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "412": {
+            "$ref": "#/components/responses/PreconditionFailed"
+          },
+          "422": {
+            "$ref": "#/components/responses/DeployBlocked"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/flows/{id}/undeploy": {
+      "post": {
+        "operationId": "undeployFlow",
+        "summary": "Switch a flow off",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "flows:deploy"
+            ]
+          }
+        ],
+        "x-required-scope": "flows:deploy",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/FlowId"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchOptional"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The flow is off",
+            "headers": {
+              "ETag": {
+                "description": "The current etag of the flow definition",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlowWriteResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "412": {
+            "$ref": "#/components/responses/PreconditionFailed"
+          },
+          "422": {
+            "$ref": "#/components/responses/DeployBlocked"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/flows/{id}/publish": {
+      "post": {
+        "operationId": "publishFlow",
+        "summary": "Put a snapshot of a flow on a public page",
+        "description": "Publishes the stored flow (the definition is read on the server) at `/f/<your-subdomain>/<slug>`. Anyone can then view and fork it. Publishing the same slug again replaces the page and sends it back to review. Refused with 422 `publish_blocked` for a flow with a plaintext secret, a flow owned by an organization, a missing subdomain or the published-page limit.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "flows:publish"
+            ]
+          }
+        ],
+        "x-required-scope": "flows:publish",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/FlowId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "slug": {
+                    "type": "string",
+                    "description": "3 to 30 lowercase letters, numbers or hyphens"
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "description": "Defaults to the flow name"
+                  },
+                  "description": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "slug"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Published",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "slug": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "Path of the public page"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "slug",
+                    "url",
+                    "title"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/PublishBlocked"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/plugins/terms": {
+      "get": {
+        "operationId": "getPluginTerms",
+        "summary": "The plugin developer terms and their current version",
+        "description": "Publishing needs the author to have accepted this version. Send it as `acceptTerms` with a publish to accept.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "plugins:publish"
+            ]
+          }
+        ],
+        "x-required-scope": "plugins:publish",
+        "responses": {
+          "200": {
+            "description": "The terms",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/plugins/{name}/versions": {
+      "post": {
+        "operationId": "publishPluginVersion",
+        "summary": "Upload a plugin package to the catalog",
+        "description": "The `.ifp` package (base64) is checked, scanned and stored. The response `status` is `approved` (scanned clean and signed), or `pending` (a person reviews it before it is signed). A version the scan blocks is 422 `publish_blocked` with `details.blocked`. 403 `terms_required` until the author has accepted the developer terms (`details.version`); 403 `plugin_not_allowed` for a reserved name or a plugin another account owns; 409 `version_exists`. At most 10 per account per hour.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "plugins:publish"
+            ]
+          }
+        ],
+        "x-required-scope": "plugins:publish",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{2,39}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "package": {
+                    "type": "string",
+                    "description": "The .ifp file, base64"
+                  },
+                  "acceptTerms": {
+                    "type": "string",
+                    "description": "The terms version the author accepts"
+                  }
+                },
+                "required": [
+                  "package"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Stored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "pending",
+                        "approved"
+                      ]
+                    },
+                    "scan": {
+                      "$ref": "#/components/schemas/PluginScan"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "version",
+                    "status",
+                    "scan"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/PluginConflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "422": {
+            "$ref": "#/components/responses/PublishBlocked"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/plugins/{name}/withdraw": {
+      "post": {
+        "operationId": "withdrawPlugin",
+        "summary": "Hide one of your plugins from the catalog",
+        "description": "Hides every version: the catalog stops offering the plugin and no updates ship. Users who installed it keep working copies. Publishing a new version makes the plugin visible again. Only the plugin's author; anyone else gets 404.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "plugins:publish"
+            ]
+          }
+        ],
+        "x-required-scope": "plugins:publish",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{2,39}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Hidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "hidden": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "hidden"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/plugins/{name}/versions/{version}": {
+      "get": {
+        "operationId": "getPluginVersionStatus",
+        "summary": "Review status of one of your plugin versions",
+        "description": "Only the plugin's author sees this; anyone else gets 404. Includes versions still waiting for review.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "plugins:publish"
+            ]
+          }
+        ],
+        "x-required-scope": "plugins:publish",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{2,39}$"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "pending",
+                        "approved",
+                        "rejected"
+                      ]
+                    },
+                    "scan": {
+                      "$ref": "#/components/schemas/PluginScan"
+                    },
+                    "reviewNote": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "version",
+                    "status",
+                    "scan",
+                    "reviewNote",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/credentials": {
+      "get": {
+        "operationId": "listCredentials",
+        "summary": "List your stored credentials (names and ids only)",
+        "description": "No route returns a credential value. A token limited to specific flows gets 403 `flow_not_allowed`.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "credentials:manage"
+            ]
+          }
+        ],
+        "x-required-scope": "credentials:manage",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Credentials, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "credentials": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Credential"
+                      }
+                    }
+                  },
+                  "required": [
+                    "credentials"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createCredential",
+        "summary": "Store a new credential",
+        "description": "The server mints the id; reference it from a flow's credential field. The value is encrypted at rest, up to 8 KB, and is never returned. Not retried automatically by the CLI. At most 200 per account (409 `credential_limit_reached`).",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "credentials:manage"
+            ]
+          }
+        ],
+        "x-required-scope": "credentials:manage",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 8192,
+                    "description": "The secret. Write-only."
+                  }
+                },
+                "required": [
+                  "name",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Stored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Credential"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/CredentialConflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/credentials/{id}": {
+      "put": {
+        "operationId": "replaceCredential",
+        "summary": "Replace a credential's value, name or provider",
+        "description": "The id stays the same, so flows that reference it keep working. Send at least one of `value`, `name`, `provider`.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "credentials:manage"
+            ]
+          }
+        ],
+        "x-required-scope": "credentials:manage",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CredentialId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 8192,
+                    "description": "The new secret. Write-only."
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Credential"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteCredential",
+        "summary": "Delete a credential",
+        "description": "Refused with 409 `credential_in_use` while a live flow references it; pass `force=true` to delete anyway.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "credentials:manage"
+            ]
+          }
+        ],
+        "x-required-scope": "credentials:manage",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CredentialId"
+          },
+          {
+            "name": "force",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "deleted": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "deleted"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/CredentialConflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/backups": {
+      "get": {
+        "operationId": "listBackups",
+        "summary": "List your cloud backups",
+        "description": "Newest first, with the space used and the allowance. Backups are zips of the web app file system; restoring one stays in the web app. Not available to a token limited to specific flows (`flow_not_allowed`) or bound to an organization (`org_not_supported`).",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "backups:manage"
+            ]
+          }
+        ],
+        "x-required-scope": "backups:manage",
+        "responses": {
+          "200": {
+            "description": "Backups",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "backups": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Backup"
+                      }
+                    },
+                    "usedBytes": {
+                      "type": "integer"
+                    },
+                    "quotaBytes": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "backups",
+                    "usedBytes",
+                    "quotaBytes"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      },
+      "post": {
+        "operationId": "registerBackup",
+        "summary": "Register an uploaded backup",
+        "description": "Step two of an upload. The size is read from storage. Needs a Pro or Team plan (`plan_required`).",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "backups:manage"
+            ]
+          }
+        ],
+        "x-required-scope": "backups:manage",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "key",
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Registered",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Backup"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/BackupConflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/backups/uploads": {
+      "post": {
+        "operationId": "startBackupUpload",
+        "summary": "Get a short-lived address to upload a backup to",
+        "description": "Step one of an upload: PUT the file to `uploadUrl` (no token on that request), then register it with `registerBackup`. The address works for `expiresIn` seconds. Needs a Pro or Team plan (`plan_required`).",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "backups:manage"
+            ]
+          }
+        ],
+        "x-required-scope": "backups:manage",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "name",
+                  "size"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Upload address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "uploadUrl": {
+                      "type": "string"
+                    },
+                    "key": {
+                      "type": "string"
+                    },
+                    "expiresIn": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "uploadUrl",
+                    "key",
+                    "expiresIn",
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/BackupConflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/published": {
+      "get": {
+        "operationId": "listPublished",
+        "summary": "List your published pages",
+        "description": "Newest edit first. A token limited to specific flows gets 403 `flow_not_allowed`, because a page is not tied to a flow. `reviewed` is true once an admin approved the page for search engines; `url` is null until a subdomain is set.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "flows:read"
+            ]
+          }
+        ],
+        "x-required-scope": "flows:read",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pages",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pages": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PublishedPage"
+                      }
+                    }
+                  },
+                  "required": [
+                    "pages"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/published/{slug}": {
+      "delete": {
+        "operationId": "unpublishFlow",
+        "summary": "Take a public page down",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "flows:publish"
+            ]
+          }
+        ],
+        "x-required-scope": "flows:publish",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PublishedSlug"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The page is gone",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "slug": {
+                      "type": "string"
+                    },
+                    "unpublished": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "slug",
+                    "unpublished"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/flows/{id}/run": {
+      "post": {
+        "operationId": "runFlow",
+        "summary": "Start a run of a flow (live, or switched off with draft)",
+        "description": "Returns 202 as soon as the run is queued; poll `getExecution`. Counts against the owner's monthly run quota. A repeat with the same `Idempotency-Key` replays the first response without starting another run (`Idempotent-Replayed: true`).",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "flows:run"
+            ]
+          }
+        ],
+        "x-required-scope": "flows:run",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/FlowId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "payload": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "Trigger input, up to 64 KB"
+                  },
+                  "target": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "A node id or label to start from"
+                  },
+                  "draft": {
+                    "type": "boolean",
+                    "description": "Run although the flow is switched off. Uses real credentials and counts against the quota; never enables the flow or creates schedules"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Queued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "executionId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "status": {
+                      "const": "queued"
+                    }
+                  },
+                  "required": [
+                    "executionId",
+                    "status"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/FlowNotLive"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "422": {
+            "$ref": "#/components/responses/IdempotencyReused"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/RunFailed"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/runs": {
+      "post": {
+        "operationId": "runInline",
+        "summary": "Run a flow definition that is not saved",
+        "description": "Runs the definition once as a draft: same checks, sandbox and quotas as `runFlow`, no flow is created in your list, nothing is enabled and no schedules are made. It uses your real hosted credentials and makes real outbound calls. The definition is kept in a hidden row so the run can be read back with `getExecution` under the returned `flowId`; both are deleted after 24 hours (`expiresAt`). At most 20 are kept at once (`scratch_limit_reached`). A token limited to specific flows is refused (`flow_not_allowed`). A repeat with the same `Idempotency-Key` replays the first response.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "flows:run"
+            ]
+          }
+        ],
+        "x-required-scope": "flows:run",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "definition": {
+                    "type": "string",
+                    "description": "The flow as a JSON string, up to 512 KB"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "payload": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "Trigger input, up to 64 KB"
+                  },
+                  "target": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "A node id or label to start from"
+                  }
+                },
+                "required": [
+                  "definition"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Queued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "flowId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "executionId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "status": {
+                      "const": "queued"
+                    },
+                    "expiresAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "flowId",
+                    "executionId",
+                    "status",
+                    "expiresAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "422": {
+            "$ref": "#/components/responses/IdempotencyReused"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/RunFailed"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/flows/{id}/executions": {
+      "get": {
+        "operationId": "listExecutions",
+        "summary": "List recent runs of a flow",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "executions:read"
+            ]
+          }
+        ],
+        "x-required-scope": "executions:read",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/FlowId"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Runs, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "executions": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ExecutionSummary"
+                      }
+                    }
+                  },
+                  "required": [
+                    "executions"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/flows/{id}/executions/{executionId}": {
+      "get": {
+        "operationId": "getExecution",
+        "summary": "Get one run with its result",
+        "description": "Statuses seen while a run progresses: `queued`, `running`, `waiting`, then `completed` or `failed`. `result` is clipped at 512 KB (`resultTruncated`).",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "executions:read"
+            ]
+          }
+        ],
+        "x-required-scope": "executions:read",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/FlowId"
+          },
+          {
+            "$ref": "#/components/parameters/ExecutionId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The run",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Execution"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/schedules": {
+      "get": {
+        "operationId": "listSchedules",
+        "summary": "List the schedules your live flows will run on",
+        "description": "These are the schedules the platform really fires, soonest first: one per interval node in a flow that is switched on. A flow that is off has none. Schedules cannot be edited here; change the interval node in the flow. Pass `flow` to see one flow's.",
+        "tags": [
+          "flows"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "flows:read"
+            ]
+          }
+        ],
+        "x-required-scope": "flows:read",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "flow",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Schedules, soonest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schedules": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Schedule"
+                      }
+                    }
+                  },
+                  "required": [
+                    "schedules"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/cli/v1/auth/device": {
+      "post": {
+        "operationId": "startDeviceLogin",
+        "summary": "Start a device login (RFC 8628)",
+        "description": "Needs no credential. Show `user_code` to the person, open `verification_uri_complete`, then poll `/auth/token`. Limited to 20 per 10 minutes per address.",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "client_name": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "hostname": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "scopes": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Scope"
+                    }
+                  },
+                  "organization": {
+                    "type": "string",
+                    "maxLength": 128
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "device_code": {
+                      "type": "string"
+                    },
+                    "user_code": {
+                      "type": "string"
+                    },
+                    "verification_uri": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "verification_uri_complete": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "expires_in": {
+                      "type": "integer"
+                    },
+                    "interval": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "device_code",
+                    "user_code",
+                    "verification_uri",
+                    "verification_uri_complete",
+                    "expires_in",
+                    "interval"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many attempts from this address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cli/v1/auth/token": {
+      "post": {
+        "operationId": "pollDeviceLogin",
+        "summary": "Exchange an approved device code for a token",
+        "description": "Poll no faster than `interval`. While waiting the answer is 400 `authorization_pending`; faster polling earns `slow_down` and a longer `interval`. The token is returned once. Other errors: `expired_token`, `access_denied`, `invalid_grant`, `invalid_request`.",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "grant_type": {
+                    "const": "urn:ietf:params:oauth:grant-type:device_code"
+                  },
+                  "device_code": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "grant_type",
+                  "device_code"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Approved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access_token": {
+                      "type": "string"
+                    },
+                    "token_type": {
+                      "const": "bearer"
+                    },
+                    "expires_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "scopes": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Scope"
+                      }
+                    },
+                    "organization_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "credential_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "access_token",
+                    "token_type",
+                    "expires_at",
+                    "scopes",
+                    "organization_id",
+                    "credential_ids"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Not ready or refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "A personal access token (`infy_...`). Scopes are listed per operation."
+      }
+    },
+    "parameters": {
+      "FlowId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "CredentialId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^cred_[0-9a-f-]{36}$"
+        }
+      },
+      "PublishedSlug": {
+        "name": "slug",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "VersionId": {
+        "name": "versionId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "ExecutionId": {
+        "name": "executionId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "IfMatch": {
+        "name": "If-Match",
+        "in": "header",
+        "required": true,
+        "description": "The etag you last read, quotes included",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "IfMatchOptional": {
+        "name": "If-Match",
+        "in": "header",
+        "required": false,
+        "description": "The etag you last read, quotes included. When sent, the call only succeeds if the flow still has it.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": false,
+        "description": "1 to 128 characters: letters, digits and . _ : - . Kept 24 hours; only successful responses are replayed.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+        }
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "Missing, invalid, expired or revoked token (`unauthorized`)",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "`scope_missing`, `route_not_permitted`, `flow_not_allowed`, `credential_not_allowed`, `terms_required` or `plugin_not_allowed`",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "`rate_limited`",
+        "headers": {
+          "Retry-After": {
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "BadRequest": {
+        "description": "`invalid_request`; `details.field` names the bad input",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "`not_found`. A flow that is not yours looks the same.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotModified": {
+        "description": "The etag matches `If-None-Match`"
+      },
+      "TooLarge": {
+        "description": "`too_large`",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "`flow_limit_reached` or `scratch_limit_reached`",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "FlowNotLive": {
+        "description": "`flow_not_live`: deploy the flow first",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "IdempotencyReused": {
+        "description": "`idempotency_key_reused`: the key belongs to a different request",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "DeployBlocked": {
+        "description": "`deploy_blocked`",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "BackupConflict": {
+        "description": "`backup_quota_exceeded`: the file would go over the backup allowance (`details.limit`)",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "CredentialConflict": {
+        "description": "`credential_in_use` (live flows use it; `details.flows` names up to 10; retry with `force=true`) or `credential_limit_reached`",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PluginConflict": {
+        "description": "`version_exists`: publish a new version number",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PublishBlocked": {
+        "description": "`publish_blocked`: the flow cannot be published as it is; `details.reason` says why",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PreconditionFailed": {
+        "description": "`precondition_failed`: the flow changed since your etag. The current one is in the `ETag` header and `details.currentEtag`.",
+        "headers": {
+          "ETag": {
+            "description": "The current etag of the flow definition",
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PreconditionRequired": {
+        "description": "`precondition_required`: send `If-Match`",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "RunFailed": {
+        "description": "`run_failed`: the run could not be started",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Unavailable": {
+        "description": "`unavailable`: hosted flows are off or the queue is down",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "PluginScan": {
+        "type": "object",
+        "properties": {
+          "blocked": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "review": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "blocked",
+          "review",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "ErrorCode": {
+        "type": "string",
+        "enum": [
+          "unauthorized",
+          "route_not_permitted",
+          "scope_missing",
+          "flow_not_allowed",
+          "credential_not_allowed",
+          "invalid_request",
+          "not_found",
+          "too_large",
+          "flow_limit_reached",
+          "scratch_limit_reached",
+          "precondition_required",
+          "precondition_failed",
+          "deploy_blocked",
+          "org_not_supported",
+          "publish_blocked",
+          "credential_in_use",
+          "credential_limit_reached",
+          "plan_required",
+          "backup_quota_exceeded",
+          "flow_not_live",
+          "idempotency_key_reused",
+          "idempotency_in_progress",
+          "rate_limited",
+          "run_failed",
+          "unavailable",
+          "terms_required",
+          "plugin_not_allowed",
+          "version_exists"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "$ref": "#/components/schemas/ErrorCode"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "OAuthError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "error_description": {
+            "type": "string"
+          },
+          "interval": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "Scope": {
+        "type": "string",
+        "enum": [
+          "account:read",
+          "ai:use",
+          "flows:read",
+          "flows:write",
+          "flows:deploy",
+          "flows:run",
+          "flows:publish",
+          "plugins:publish",
+          "executions:read",
+          "credentials:manage",
+          "credentials:use",
+          "backups:manage"
+        ]
+      },
+      "Whoami": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "plan": {
+            "type": "string",
+            "enum": [
+              "free",
+              "pro",
+              "team"
+            ]
+          },
+          "auth": {
+            "type": "string",
+            "enum": [
+              "token",
+              "session"
+            ]
+          },
+          "token": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "scopes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Scope"
+                }
+              },
+              "flowIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Empty means every flow"
+              },
+              "credentialIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Credentials credentials:use and credentials:manage cover; empty means every credential"
+              }
+            },
+            "required": [
+              "id",
+              "scopes",
+              "flowIds",
+              "credentialIds"
+            ],
+            "additionalProperties": false
+          },
+          "organizationId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "userId",
+          "email",
+          "plan",
+          "auth",
+          "organizationId"
+        ],
+        "additionalProperties": false
+      },
+      "Usage": {
+        "type": "object",
+        "properties": {
+          "used": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "description": "Null when the counter could not be read"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "plan": {
+            "type": "string",
+            "enum": [
+              "free",
+              "pro",
+              "team"
+            ]
+          },
+          "resetAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "outbound": {
+            "type": "object",
+            "properties": {
+              "used": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "limit": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "used",
+              "limit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "used",
+          "limit",
+          "plan",
+          "resetAt",
+          "outbound"
+        ],
+        "additionalProperties": false
+      },
+      "Credential": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The id flows reference, `cred_<uuid>`"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "provider",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "Org": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "role": {
+            "type": "string",
+            "description": "Your role in the organization (owner, admin, member)"
+          },
+          "plan": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "current": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "role",
+          "plan",
+          "current"
+        ],
+        "additionalProperties": false
+      },
+      "Backup": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "size",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      },
+      "PublishedPage": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Path of the public page"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "public",
+              "unlisted",
+              "admin_hidden"
+            ]
+          },
+          "reviewed": {
+            "type": "boolean"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "description",
+          "url",
+          "status",
+          "reviewed",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "Schedule": {
+        "type": "object",
+        "properties": {
+          "flowId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "flowName": {
+            "type": "string"
+          },
+          "nodeId": {
+            "type": "string",
+            "description": "The interval node the schedule belongs to"
+          },
+          "cron": {
+            "type": "string",
+            "description": "Five-field cron expression, evaluated in UTC"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "lastRunAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nextRunAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "flowId",
+          "flowName",
+          "nodeId",
+          "cron",
+          "enabled",
+          "lastRunAt",
+          "nextRunAt"
+        ],
+        "additionalProperties": false
+      },
+      "FlowSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "enabled",
+          "bytes",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "Flow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "definition": {
+            "type": "string",
+            "description": "JSON text"
+          },
+          "etag": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "enabled",
+          "definition",
+          "etag",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "FlowWriteResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "etag": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "enabled",
+          "etag",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "FlowVersionSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "etag": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "etag",
+          "bytes",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      },
+      "FlowVersion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "definition": {
+            "type": "string"
+          },
+          "etag": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "definition",
+          "etag",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      },
+      "ExecutionSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "First 500 characters"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "durationMs": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "draft": {
+            "type": "boolean",
+            "description": "A draft run (started with `draft: true`)"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "error",
+          "durationMs",
+          "draft",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "Execution": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "JSON text, clipped at 512 KB"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resultTruncated": {
+            "type": "boolean"
+          },
+          "durationMs": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "draft": {
+            "type": "boolean",
+            "description": "A draft run (started with `draft: true`)"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "error",
+          "result",
+          "resultTruncated",
+          "durationMs",
+          "draft",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

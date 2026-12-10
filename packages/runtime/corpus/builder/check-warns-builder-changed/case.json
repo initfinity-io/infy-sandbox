@@ -1,0 +1,17 @@
+{
+  "title": "check warns IF1401 when the builder source changed since the last build",
+  "flow": "flow.json",
+  "host": {
+    "command": "check",
+    "edit": "builder-source"
+  },
+  "expect": {
+    "diagnostics": [
+      {
+        "code": "IF1401",
+        "severity": "warning"
+      }
+    ],
+    "builderExecuted": false
+  }
+}

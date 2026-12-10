@@ -1,0 +1,25 @@
+{
+  "title": "Credentials never appear in the bundle",
+  "flow": "flow.json",
+  "host": {
+    "command": "bundle",
+    "permissions": {
+      "secrets": [
+        "API"
+      ],
+      "hosts": [
+        "api.example.test"
+      ]
+    },
+    "credentials": {
+      "API": "s3cr3t"
+    }
+  },
+  "expect": {
+    "bundle": {
+      "excludesValues": [
+        "s3cr3t"
+      ]
+    }
+  }
+}

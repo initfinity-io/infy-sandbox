@@ -1,0 +1,44 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_ungranted_host",
+  "name": "ungranted-host",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "r",
+      "type": "t.remote",
+      "version": 1,
+      "config": {
+        "adapter": "generic-rest",
+        "endpoint": "https://gpu.example.test/jobs",
+        "request": {
+          "p": 1
+        },
+        "timeoutSec": 60
+      }
+    },
+    {
+      "id": "after",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "r.in"
+    },
+    {
+      "from": "r.out",
+      "to": "after.in"
+    }
+  ]
+}

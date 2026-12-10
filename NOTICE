@@ -1,0 +1,10 @@
+Initfinity (cli package)
+Copyright 2026 Magos Holdings, LLC
+
+This product includes software developed for Initfinity (https://initfinity.io).
+Initfinity and the infy command name are trademarks of their owner; the Apache-2.0
+license does not grant any right to use them (Apache-2.0, section 6).
+
+The catalog data (the generated files under data/, also embedded in the Initfinity
+binaries and served by the Initfinity API) is not covered by the Apache-2.0 license. It is
+licensed separately under the Initfinity Catalog Data License; see DATA-LICENSE.

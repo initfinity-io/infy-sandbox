@@ -1,0 +1,23 @@
+{
+  "title": "Canceling during a retry backoff drops the pending retry",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "cancel": {
+      "after": "f@0.0 retried",
+      "graceMs": 5000
+    }
+  },
+  "expect": {
+    "status": "canceled",
+    "exit": 12,
+    "canceled": [
+      "f@0.0"
+    ],
+    "invariant": {
+      "noEventsAfterCancel": [
+        "NodeStarted"
+      ]
+    }
+  }
+}

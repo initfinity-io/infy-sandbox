@@ -1,0 +1,25 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_now_recorded_for_replay",
+  "name": "now-recorded-for-replay",
+  "nodes": [
+    {
+      "id": "t",
+      "type": "t.now",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "p",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "t.out",
+      "to": "p.in"
+    }
+  ]
+}

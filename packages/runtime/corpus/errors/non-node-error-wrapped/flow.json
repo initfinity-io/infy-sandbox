@@ -1,0 +1,16 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_non_node_error_wrapped",
+  "name": "non-node-error-wrapped",
+  "nodes": [
+    {
+      "id": "f",
+      "type": "t.fail",
+      "version": 1,
+      "config": {
+        "throwPlain": "boom"
+      }
+    }
+  ],
+  "edges": []
+}

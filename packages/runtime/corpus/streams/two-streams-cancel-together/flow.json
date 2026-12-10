@@ -1,0 +1,30 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_two_streams_cancel_together",
+  "name": "two-streams-cancel-together",
+  "nodes": [
+    {
+      "id": "s1",
+      "type": "t.stream",
+      "version": 1,
+      "config": {
+        "items": [
+          1
+        ],
+        "hold": true
+      }
+    },
+    {
+      "id": "s2",
+      "type": "t.stream",
+      "version": 1,
+      "config": {
+        "items": [
+          1
+        ],
+        "hold": true
+      }
+    }
+  ],
+  "edges": []
+}

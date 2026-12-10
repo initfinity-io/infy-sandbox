@@ -1,0 +1,8 @@
+{
+  "title": "Flow, MCP tool and bundle manifest share one declaration",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "invariant": "inputSchema of the MCP tool and bundle manifest inputs equal flow.inputs"
+  }
+}

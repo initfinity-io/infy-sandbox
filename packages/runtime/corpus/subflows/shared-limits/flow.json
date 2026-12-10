@@ -1,0 +1,43 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_shared_limits",
+  "name": "shared-limits",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.blob",
+      "version": 1,
+      "config": {
+        "bytes": 600,
+        "fill": 1,
+        "mime": "text/plain"
+      }
+    },
+    {
+      "id": "s",
+      "type": "t.sub",
+      "version": 1,
+      "config": {
+        "flow": {
+          "name": "bigchild",
+          "inputs": {},
+          "outputs": {},
+          "nodes": [
+            {
+              "id": "b",
+              "type": "t.blob",
+              "version": 1,
+              "config": {
+                "bytes": 600,
+                "fill": 3,
+                "mime": "text/plain"
+              }
+            }
+          ],
+          "edges": []
+        }
+      }
+    }
+  ],
+  "edges": []
+}

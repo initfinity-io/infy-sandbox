@@ -1,0 +1,81 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_inner_limit_per_outer_iteration",
+  "name": "inner-limit-per-outer-iteration",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 0
+      }
+    },
+    {
+      "id": "m",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "i1",
+      "type": "t.inc",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "g1",
+      "type": "t.lt",
+      "version": 1,
+      "config": {
+        "n": 2
+      }
+    },
+    {
+      "id": "o",
+      "type": "t.inc",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "g2",
+      "type": "t.lt",
+      "version": 1,
+      "config": {
+        "n": 4
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "m.in"
+    },
+    {
+      "from": "m.out",
+      "to": "i1.in"
+    },
+    {
+      "from": "i1.out",
+      "to": "g1.in"
+    },
+    {
+      "from": "g1.again",
+      "to": "i1.in",
+      "kind": "loop"
+    },
+    {
+      "from": "g1.done",
+      "to": "o.in"
+    },
+    {
+      "from": "o.out",
+      "to": "g2.in"
+    },
+    {
+      "from": "g2.again",
+      "to": "m.in",
+      "kind": "loop"
+    }
+  ]
+}

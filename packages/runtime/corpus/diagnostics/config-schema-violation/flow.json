@@ -1,0 +1,16 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_config_schema_violation",
+  "name": "config-schema-violation",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": "one"
+      }
+    }
+  ],
+  "edges": []
+}

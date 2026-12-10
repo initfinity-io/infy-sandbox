@@ -1,0 +1,34 @@
+{
+  "title": "After the ttl the same key starts a new run",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "fire": [
+      {
+        "trigger": "t1",
+        "payload": {
+          "id": "a"
+        }
+      },
+      {
+        "trigger": "t1",
+        "payload": {
+          "id": "a"
+        },
+        "afterMs": 61000
+      }
+    ]
+  },
+  "expect": {
+    "status": "succeeded",
+    "fires": [
+      {
+        "started": true
+      },
+      {
+        "started": true
+      }
+    ],
+    "runsStarted": 2
+  }
+}

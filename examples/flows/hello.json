@@ -1,0 +1,16 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "hello",
+  "name": "Hello",
+  "nodes": [
+    {
+      "id": "greeting",
+      "type": "std.const",
+      "version": 1,
+      "config": {
+        "value": "hello"
+      }
+    }
+  ],
+  "edges": []
+}

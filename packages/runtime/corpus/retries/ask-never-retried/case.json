@@ -1,0 +1,11 @@
+{
+  "title": "std.ask is never retried even with a retry setting",
+  "flow": "flow.json",
+  "expect": {
+    "status": "suspended",
+    "exit": 11,
+    "attempts": {
+      "ask@0.0": 1
+    }
+  }
+}

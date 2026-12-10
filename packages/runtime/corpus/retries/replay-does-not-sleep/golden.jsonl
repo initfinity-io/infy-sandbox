@@ -1,0 +1,12 @@
+{"planHash":"sha256:aa93bdc905741ba03e864fb46629530106f704a6bd04b06fd7c145cabe7fe774","seed":1,"type":"RunStarted"}
+{"activation":"f@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"f@0.0","error":{"code":"IF2005","message":"failed","slug":"net-error"},"type":"NodeFailed"}
+{"activation":"f@0.0","attempt":1,"code":"net-error","delayMs":60000,"type":"NodeRetried"}
+{"activation":"f@0.0","type":"TimerFired"}
+{"activation":"f@0.0","attempt":2,"type":"NodeStarted"}
+{"activation":"f@0.0","error":{"code":"IF2005","message":"failed","slug":"net-error"},"type":"NodeFailed"}
+{"activation":"f@0.0","attempt":2,"code":"net-error","delayMs":60000,"type":"NodeRetried"}
+{"activation":"f@0.0","type":"TimerFired"}
+{"activation":"f@0.0","attempt":3,"type":"NodeStarted"}
+{"activation":"f@0.0","outputs":{"out":1},"type":"NodeCompleted"}
+{"status":"succeeded","type":"RunFinished"}

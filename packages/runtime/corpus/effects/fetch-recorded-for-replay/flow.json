@@ -1,0 +1,21 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_fetch_recorded_for_replay",
+  "name": "fetch-recorded-for-replay",
+  "nodes": [
+    {
+      "id": "f",
+      "type": "t.fetch",
+      "version": 1,
+      "config": {
+        "url": "https://api.example.test/data"
+      },
+      "needs": {
+        "net": [
+          "api.example.test"
+        ]
+      }
+    }
+  ],
+  "edges": []
+}

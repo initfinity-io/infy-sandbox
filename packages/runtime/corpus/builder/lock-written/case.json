@@ -1,0 +1,15 @@
+{
+  "title": "build writes the JSON and a lock with both hashes",
+  "flow": "flow.json",
+  "host": {
+    "command": "build"
+  },
+  "expect": {
+    "build": {
+      "lockHolds": [
+        "builderSourceHash",
+        "outputJsonHash"
+      ]
+    }
+  }
+}

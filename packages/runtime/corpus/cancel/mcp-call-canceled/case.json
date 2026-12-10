@@ -1,0 +1,40 @@
+{
+  "title": "Run cancel sends an MCP cancellation and does not wait past the grace period",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "mcp": {
+      "docs": {
+        "tools": {
+          "slow": {
+            "description": "Slow",
+            "inputSchema": {
+              "type": "object"
+            },
+            "hangs": true
+          }
+        }
+      }
+    },
+    "permissions": {
+      "hosts": [
+        "mcp.example.test"
+      ],
+      "mcp": [
+        "docs"
+      ]
+    },
+    "cancel": {
+      "after": "m@0.0 started",
+      "graceMs": 5000
+    }
+  },
+  "expect": {
+    "status": "canceled",
+    "exit": 12,
+    "canceled": [
+      "m@0.0"
+    ],
+    "mcpCancelSent": true
+  }
+}

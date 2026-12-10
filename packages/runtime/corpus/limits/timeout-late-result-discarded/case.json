@@ -1,0 +1,20 @@
+{
+  "title": "A result that arrives during the grace period after a timeout is discarded",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "cancel": {
+      "graceMs": 5000
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "exit": 10,
+    "error": {
+      "node": "h",
+      "slug": "timeout",
+      "code": "IF3005"
+    },
+    "outputs": {}
+  }
+}

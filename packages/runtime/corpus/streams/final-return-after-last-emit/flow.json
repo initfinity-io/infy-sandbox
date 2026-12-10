@@ -1,0 +1,31 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_final_return_after_last_emit",
+  "name": "final-return-after-last-emit",
+  "nodes": [
+    {
+      "id": "s",
+      "type": "t.stream",
+      "version": 1,
+      "config": {
+        "items": [
+          1,
+          2
+        ],
+        "final": 9
+      }
+    },
+    {
+      "id": "p",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "s.out",
+      "to": "p.in"
+    }
+  ]
+}

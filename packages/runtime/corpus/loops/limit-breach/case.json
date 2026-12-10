@@ -1,0 +1,17 @@
+{
+  "title": "Reaching the iteration limit fails the loop source with loop-limit, never silently",
+  "flow": "flow.json",
+  "host": {
+    "limits": {
+      "loopIterations": 3
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "error": {
+      "node": "gate",
+      "slug": "loop-limit",
+      "code": "IF3002"
+    }
+  }
+}

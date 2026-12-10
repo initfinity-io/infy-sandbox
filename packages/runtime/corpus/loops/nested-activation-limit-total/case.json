@@ -1,0 +1,18 @@
+{
+  "title": "The per-node activation limit counts across outer iterations",
+  "flow": "flow.json",
+  "host": {
+    "limits": {
+      "activationsPerNode": 2
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "exit": 10,
+    "error": {
+      "node": "i1",
+      "slug": "activation-limit",
+      "code": "IF3001"
+    }
+  }
+}

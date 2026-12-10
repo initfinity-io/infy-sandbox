@@ -1,0 +1,32 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_emit_then_throw",
+  "name": "emit-then-throw",
+  "nodes": [
+    {
+      "id": "s",
+      "type": "t.stream",
+      "version": 1,
+      "config": {
+        "items": [
+          1,
+          2,
+          3
+        ],
+        "failAfter": 2
+      }
+    },
+    {
+      "id": "p",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "s.out",
+      "to": "p.in"
+    }
+  ]
+}

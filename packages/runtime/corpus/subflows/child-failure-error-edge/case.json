@@ -1,0 +1,17 @@
+{
+  "title": "An unhandled child failure fails the subflow node with IF2004 and reaches its error edge",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "h.out": {
+        "code": "subflow-failed",
+        "nodeId": "s",
+        "data": {
+          "node": "boom",
+          "code": "bad-input"
+        }
+      }
+    }
+  }
+}

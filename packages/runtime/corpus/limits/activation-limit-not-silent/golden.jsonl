@@ -1,0 +1,17 @@
+{"planHash":"sha256:5170466959f32943114410346e523b406f975b7f565fe50a7265a8fa987c353e","seed":1,"type":"RunStarted"}
+{"activation":"s@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"s@0.0","outputs":{"out":1},"type":"NodeEmitted"}
+{"activation":"p@1.0","attempt":1,"type":"NodeStarted"}
+{"activation":"s@0.0","outputs":{"out":2},"type":"NodeEmitted"}
+{"activation":"p@2.0","attempt":1,"type":"NodeStarted"}
+{"activation":"s@0.0","outputs":{"out":3},"type":"NodeEmitted"}
+{"activation":"p@3.0","attempt":1,"type":"NodeStarted"}
+{"activation":"s@0.0","outputs":{"out":4},"type":"NodeEmitted"}
+{"activation":"p@4.0","error":{"code":"IF3001","message":"Node p reached the limit of 3 activations.","slug":"activation-limit"},"type":"NodeFailed"}
+{"activation":"s@0.0","outputs":{"out":5},"type":"NodeEmitted"}
+{"activation":"p@5.0","error":{"code":"IF3001","message":"Node p reached the limit of 3 activations.","slug":"activation-limit"},"type":"NodeFailed"}
+{"activation":"p@1.0","outputs":{"out":1},"type":"NodeCompleted"}
+{"activation":"p@2.0","outputs":{"out":2},"type":"NodeCompleted"}
+{"activation":"p@3.0","outputs":{"out":3},"type":"NodeCompleted"}
+{"activation":"s@0.0","outputs":{},"type":"NodeCompleted"}
+{"error":{"code":"IF3001","message":"Node p reached the limit of 3 activations.","node":"p","slug":"activation-limit"},"status":"failed","type":"RunFinished"}

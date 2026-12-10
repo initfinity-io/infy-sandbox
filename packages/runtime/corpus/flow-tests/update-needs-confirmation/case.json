@@ -1,0 +1,20 @@
+{
+  "title": "test --update re-records only after the user confirms the diff",
+  "flow": "flow.json",
+  "host": {
+    "command": "test",
+    "update": true,
+    "confirm": false,
+    "flowPatch": [
+      {
+        "op": "replace",
+        "path": "/nodes/1/config/by",
+        "value": 2
+      }
+    ]
+  },
+  "expect": {
+    "updated": false,
+    "prompted": true
+  }
+}

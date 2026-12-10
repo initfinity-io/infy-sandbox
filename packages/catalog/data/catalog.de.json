@@ -1,0 +1,5531 @@
+{
+  "catalogSchema": 1,
+  "license": "Initfinity Catalog Data License 1.0, see DATA-LICENSE or https://initfinity.io/terms",
+  "catalogRevision": "b05d33f70f3424fe",
+  "appVersion": "1.7.1",
+  "generatedAt": "2026-12-11T00:46:36.119Z",
+  "lang": "de",
+  "nodes": [
+    {
+      "typeKey": "std.approve",
+      "label": "Bestätigung",
+      "description": "Pausiert den Flow und stellt dem Benutzer eine Ja/Nein-Frage.",
+      "icon": "✅",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "approve"
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "label": "Titel",
+          "type": "string"
+        },
+        {
+          "key": "body",
+          "label": "Nachricht",
+          "type": "string"
+        },
+        {
+          "key": "timeoutSec",
+          "label": "Zeitlimit (Sekunden)",
+          "type": "number",
+          "description": "Sekunden, die auf eine Antwort gewartet wird. Läuft die Zeit ab, geht der Ablauf bei \"Zeitüberschreitung\" weiter. Leer lassen, um ohne Limit zu warten."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingang",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "approved",
+          "label": "Genehmigt",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "rejected",
+          "label": "Abgelehnt",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "timeout",
+          "label": "Zeitüberschreitung",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.array.edit",
+      "label": "Array Push/Pop",
+      "description": "Baut Arrays dynamisch auf oder reduziert sie. Operationen: push, pop, shift, unshift.",
+      "icon": "🗒️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "array",
+        "edit"
+      ],
+      "fields": [
+        {
+          "key": "operation",
+          "label": "Operation",
+          "type": "select",
+          "defaultValue": "push",
+          "options": [
+            {
+              "value": "push",
+              "label": "Push"
+            },
+            {
+              "value": "pop",
+              "label": "Pop"
+            },
+            {
+              "value": "unshift",
+              "label": "Unshift"
+            },
+            {
+              "value": "shift",
+              "label": "Shift"
+            }
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Array",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "item",
+          "label": "Element",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Array",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "removed",
+          "label": "Entfernt",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "length",
+          "label": "Länge",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.array.filter",
+      "label": "Array Filter",
+      "description": "Filtert ein Array nach Eigenschaftswerten",
+      "icon": "🧹",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "array",
+        "filter"
+      ],
+      "fields": [
+        {
+          "key": "property",
+          "label": "Eigenschaft",
+          "type": "string",
+          "defaultValue": "active",
+          "description": "Die Eigenschaft jedes Eintrags, die geprüft wird. Einträge ohne sie fallen weg."
+        },
+        {
+          "key": "value",
+          "label": "Wert",
+          "type": "string",
+          "defaultValue": "true",
+          "description": "Behält die Einträge, deren Eigenschaft, als Text gelesen, diesem Wert entspricht."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Array",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Gefiltert",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.array.item",
+      "label": "Für Jedes",
+      "description": "Gibt das Element an einem bestimmten Index aus einem Array aus. Verbinden Sie einen Zähler mit dem Index zum Iterieren.",
+      "icon": "🔁",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "array",
+        "item"
+      ],
+      "fields": [
+        {
+          "key": "index",
+          "label": "Index",
+          "type": "number",
+          "defaultValue": 0
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Array",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "index",
+          "label": "Index",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "item",
+          "label": "Element",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "idx",
+          "label": "Index",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "count",
+          "label": "Anzahl",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "done",
+          "label": "Fertig",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "boolean"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.array.join",
+      "label": "Array Join",
+      "description": "Fügt ein Array zu einem einzelnen String mit einem benutzerdefinierten Trennzeichen zusammen.",
+      "icon": "⛓️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "array",
+        "join"
+      ],
+      "fields": [
+        {
+          "key": "delimiter",
+          "label": "Trennzeichen",
+          "type": "string",
+          "defaultValue": ", "
+        },
+        {
+          "key": "property",
+          "label": "Eigenschaft (für Objekte)",
+          "type": "string",
+          "description": "Wenn Elemente Objekte sind, verbinde diese spezifische Eigenschaft."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Array",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "String",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.ask",
+      "label": "Zahleneingabe",
+      "description": "Pausiert den Flow und fordert den Benutzer zur Eingabe eines Werts auf.",
+      "icon": "🙋",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "ask"
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "label": "Titel",
+          "type": "string",
+          "defaultValue": "Enter a value:"
+        },
+        {
+          "key": "body",
+          "label": "Nachricht",
+          "type": "string"
+        },
+        {
+          "key": "schema",
+          "label": "Antwortschema",
+          "type": "json",
+          "description": "Optionales JSON-Schema für die Antwort. Ein Schema mit einer Aufzählung (enum) beschränkt die Antwort auf diese Werte."
+        },
+        {
+          "key": "default",
+          "label": "Standardantwort",
+          "type": "json",
+          "description": "Die Antwort, die standardmäßig vorgeschlagen wird, wenn die Person gefragt wird."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingang",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "message",
+          "label": "Nachricht",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Zahl",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.choose",
+      "label": "Auswahleingabe",
+      "description": "Pausiert den Flow und fordert den Benutzer auf, aus einer Liste von Optionen auszuwählen.",
+      "icon": "🗳️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "choose"
+      ],
+      "fields": [
+        {
+          "key": "message",
+          "label": "Nachricht",
+          "type": "string",
+          "defaultValue": "Choose an option:",
+          "description": "Text, der die Auswahl beschreibt."
+        },
+        {
+          "key": "options",
+          "label": "Optionen",
+          "type": "string",
+          "defaultValue": "Option A\nOption B\nOption C",
+          "description": "Eine Option pro Zeile. Eine angeschlossene Eingabe \"Optionen\" ersetzt sie."
+        },
+        {
+          "key": "defaultValue",
+          "label": "Standardindex/-wert",
+          "type": "string",
+          "defaultValue": "1",
+          "description": "Die standardmäßig vorgeschlagene Option: ihre Nummer (1 ist die erste Zeile) oder ihr genauer Text."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingang",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "message",
+          "label": "Nachricht",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "options",
+          "label": "Optionen",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Wert",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.code",
+      "label": "Code",
+      "description": "Führt ein JavaScript-Snippet in einer Sandbox aus.",
+      "icon": "💻",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "code"
+      ],
+      "fields": [
+        {
+          "key": "source",
+          "label": "Code",
+          "type": "string",
+          "defaultValue": "return inputs.in;",
+          "description": "JavaScript, das in einer Sandbox läuft. Lies Werte aus inputs, zum Beispiel inputs.x, und gib einen Wert zurück oder ein Objekt mit den Namen aus \"Ausgänge\"."
+        },
+        {
+          "key": "inputs",
+          "label": "Eingänge",
+          "type": "json",
+          "description": "Zusätzliche Eingänge als Liste aus name:typ, zum Beispiel [\"x:number\"]. Typen: any, string, number, boolean, object, array und json. in und out sind vergeben."
+        },
+        {
+          "key": "outputs",
+          "label": "Ausgänge",
+          "type": "json",
+          "description": "Ausgänge als Liste aus name:typ, zum Beispiel [\"y:number\"]. Typen: any, string, number, boolean, object, array und json. in und out sind vergeben."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingang",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.compare",
+      "label": "Vergleich",
+      "description": "Zwei Werte vergleichen",
+      "icon": "⚖️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "compare"
+      ],
+      "fields": [
+        {
+          "key": "operator",
+          "label": "Operator",
+          "type": "select",
+          "defaultValue": "==",
+          "options": [
+            {
+              "value": "==",
+              "label": "Gleich (==)"
+            },
+            {
+              "value": "!=",
+              "label": "Ungleich (!=)"
+            },
+            {
+              "value": ">",
+              "label": "Größer als (>)"
+            },
+            {
+              "value": "<",
+              "label": "Kleiner als (<)"
+            },
+            {
+              "value": ">=",
+              "label": "Größer gleich (>=)"
+            },
+            {
+              "value": "<=",
+              "label": "Kleiner gleich (<=)"
+            }
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "id": "a",
+          "label": "A",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "result",
+          "label": "Ergebnis",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "boolean"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.const",
+      "label": "Konstante",
+      "description": "Gibt einen festen Wert aus: Text, Zahl, wahr oder falsch oder JSON.",
+      "icon": "📝",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "const"
+      ],
+      "fields": [
+        {
+          "key": "value",
+          "label": "Wert",
+          "type": "json",
+          "description": "Der Wert, der ausgegeben wird. Ein am Eingang angeschlossener Wert ersetzt ihn."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingang",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.counter",
+      "label": "Zähler",
+      "description": "Erhöht einen In-Memory-Zähler bei jeder Ausführung. Verwenden Sie einen eindeutigen Namen pro Zähler.",
+      "icon": "🔟",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "counter"
+      ],
+      "fields": [
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "string",
+          "defaultValue": "counter1",
+          "description": "Name des Zählers. Zähler mit demselben Namen teilen sich während eines Laufs einen Stand, und er beginnt in jedem Lauf bei null."
+        },
+        {
+          "key": "step",
+          "label": "Schritt",
+          "type": "number",
+          "defaultValue": 1
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingang",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "reset",
+          "label": "Zurücksetzen",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "count",
+          "label": "Zählerstand",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.crypto.aes.decrypt",
+      "label": "AES Entschlüsseln",
+      "description": "AES-256-GCM-Chiffretext entschlüsseln",
+      "icon": "🔓",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "crypto",
+        "aes",
+        "decrypt"
+      ],
+      "fields": [
+        {
+          "key": "encoding",
+          "label": "Kodierung",
+          "type": "select",
+          "defaultValue": "base64",
+          "options": [
+            {
+              "value": "hex",
+              "label": "Hex"
+            },
+            {
+              "value": "base64",
+              "label": "Base64"
+            },
+            {
+              "value": "base64url",
+              "label": "Base64-URL"
+            }
+          ]
+        },
+        {
+          "key": "key",
+          "label": "Schlüssel",
+          "type": "credential",
+          "description": "Ein gespeicherter Zugang mit dem Schlüssel. Ohne ihn wird eine angeschlossene Eingabe \"Schlüssel\" genutzt."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Chiffretext",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "iv",
+          "label": "IV",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "salt",
+          "label": "Salt",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "key",
+          "label": "Schlüssel",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "out",
+          "label": "Klartext",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        }
+      ],
+      "credentials": [
+        "key"
+      ]
+    },
+    {
+      "typeKey": "std.crypto.aes.encrypt",
+      "label": "AES Verschlüsseln",
+      "description": "Klartext mit AES-256-GCM verschlüsseln",
+      "icon": "🔒",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "crypto",
+        "aes",
+        "encrypt"
+      ],
+      "fields": [
+        {
+          "key": "encoding",
+          "label": "Ausgabekodierung",
+          "type": "select",
+          "defaultValue": "base64",
+          "options": [
+            {
+              "value": "hex",
+              "label": "Hex"
+            },
+            {
+              "value": "base64",
+              "label": "Base64"
+            },
+            {
+              "value": "base64url",
+              "label": "Base64-URL"
+            }
+          ]
+        },
+        {
+          "key": "key",
+          "label": "Schlüssel",
+          "type": "credential",
+          "description": "Ein gespeicherter Zugang mit dem Schlüssel. Ohne ihn wird eine angeschlossene Eingabe \"Schlüssel\" genutzt."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Klartext",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "key",
+          "label": "Schlüssel",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "ciphertext",
+          "label": "Chiffretext",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "iv",
+          "label": "IV",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "salt",
+          "label": "Salt",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        }
+      ],
+      "credentials": [
+        "key"
+      ]
+    },
+    {
+      "typeKey": "std.crypto.hash",
+      "label": "Hash",
+      "description": "Kryptografischen Hash der Eingabe berechnen",
+      "icon": "#️⃣",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "crypto",
+        "hash"
+      ],
+      "fields": [
+        {
+          "key": "algorithm",
+          "label": "Algorithmus",
+          "type": "select",
+          "defaultValue": "sha-256",
+          "options": [
+            {
+              "value": "sha-256",
+              "label": "SHA-256"
+            },
+            {
+              "value": "sha-384",
+              "label": "SHA-384"
+            },
+            {
+              "value": "sha-512",
+              "label": "SHA-512"
+            },
+            {
+              "value": "md5",
+              "label": "MD5"
+            }
+          ]
+        },
+        {
+          "key": "encoding",
+          "label": "Ausgabekodierung",
+          "type": "select",
+          "defaultValue": "hex",
+          "options": [
+            {
+              "value": "hex",
+              "label": "Hex"
+            },
+            {
+              "value": "base64",
+              "label": "Base64"
+            },
+            {
+              "value": "base64url",
+              "label": "Base64-URL"
+            }
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingabe",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.crypto.hmac.sign",
+      "label": "HMAC Signieren",
+      "description": "Nachricht mit einem geheimen Schlüssel per HMAC signieren",
+      "icon": "✍️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "crypto",
+        "hmac",
+        "sign"
+      ],
+      "fields": [
+        {
+          "key": "algorithm",
+          "label": "Algorithmus",
+          "type": "select",
+          "defaultValue": "SHA-256",
+          "options": [
+            {
+              "value": "SHA-256",
+              "label": "SHA-256"
+            },
+            {
+              "value": "SHA-384",
+              "label": "SHA-384"
+            },
+            {
+              "value": "SHA-512",
+              "label": "SHA-512"
+            }
+          ]
+        },
+        {
+          "key": "encoding",
+          "label": "Ausgabekodierung",
+          "type": "select",
+          "defaultValue": "hex",
+          "options": [
+            {
+              "value": "hex",
+              "label": "Hex"
+            },
+            {
+              "value": "base64",
+              "label": "Base64"
+            },
+            {
+              "value": "base64url",
+              "label": "Base64-URL"
+            }
+          ]
+        },
+        {
+          "key": "key",
+          "label": "Schlüssel",
+          "type": "credential",
+          "description": "Ein gespeicherter Zugang mit dem geheimen Schlüssel. Ohne ihn wird eine angeschlossene Eingabe \"Schlüssel\" genutzt."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Nachricht",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "key",
+          "label": "Schlüssel",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "signature",
+          "label": "Signatur",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        }
+      ],
+      "credentials": [
+        "key"
+      ]
+    },
+    {
+      "typeKey": "std.crypto.hmac.verify",
+      "label": "HMAC Verifizieren",
+      "description": "HMAC-Signatur gegen Nachricht und Schlüssel prüfen",
+      "icon": "🔏",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "crypto",
+        "hmac",
+        "verify"
+      ],
+      "fields": [
+        {
+          "key": "algorithm",
+          "label": "Algorithmus",
+          "type": "select",
+          "defaultValue": "SHA-256",
+          "options": [
+            {
+              "value": "SHA-256",
+              "label": "SHA-256"
+            },
+            {
+              "value": "SHA-384",
+              "label": "SHA-384"
+            },
+            {
+              "value": "SHA-512",
+              "label": "SHA-512"
+            }
+          ]
+        },
+        {
+          "key": "signatureEncoding",
+          "label": "Signaturkodierung",
+          "type": "select",
+          "defaultValue": "hex",
+          "options": [
+            {
+              "value": "hex",
+              "label": "Hex"
+            },
+            {
+              "value": "base64",
+              "label": "Base64"
+            },
+            {
+              "value": "base64url",
+              "label": "Base64-URL"
+            }
+          ],
+          "description": "Wie die zu prüfende Signatur geschrieben ist: hex, base64 oder base64url."
+        },
+        {
+          "key": "key",
+          "label": "Schlüssel",
+          "type": "credential",
+          "description": "Ein gespeicherter Zugang mit dem geheimen Schlüssel. Ohne ihn wird eine angeschlossene Eingabe \"Schlüssel\" genutzt."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Nachricht",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "signature",
+          "label": "Erwartete Signatur",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "key",
+          "label": "Schlüssel",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "valid",
+          "label": "Gültig",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "boolean"
+        }
+      ],
+      "credentials": [
+        "key"
+      ]
+    },
+    {
+      "typeKey": "std.crypto.jwt.decode",
+      "label": "JWT dekodieren",
+      "description": "Liest Header und Nutzlast eines JWT, ohne die Signatur zu prüfen",
+      "icon": "📖",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "crypto",
+        "jwt",
+        "decode"
+      ],
+      "fields": [],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Token",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "header",
+          "label": "Header",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "object"
+        },
+        {
+          "id": "payload",
+          "label": "Nutzlast",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "object"
+        },
+        {
+          "id": "expired",
+          "label": "Abgelaufen",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.crypto.jwt.sign",
+      "label": "JWT signieren",
+      "description": "Erstellt ein signiertes JSON Web Token (HS256, HS384 oder HS512) aus einer Nutzlast",
+      "icon": "🎟️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "crypto",
+        "jwt",
+        "sign"
+      ],
+      "fields": [
+        {
+          "key": "algorithm",
+          "label": "Algorithmus",
+          "type": "select",
+          "defaultValue": "HS256",
+          "options": [
+            {
+              "value": "HS256",
+              "label": "HS256"
+            },
+            {
+              "value": "HS384",
+              "label": "HS384"
+            },
+            {
+              "value": "HS512",
+              "label": "HS512"
+            }
+          ]
+        },
+        {
+          "key": "expiresIn",
+          "label": "Läuft ab in (Sekunden)",
+          "type": "number",
+          "defaultValue": 3600,
+          "description": "Sekunden bis zum Ablauf des Tokens, ab dem Erstellen gezählt. 0 bedeutet kein Ablauf. Ein Payload mit eigenem exp behält es."
+        },
+        {
+          "key": "key",
+          "label": "Schlüssel",
+          "type": "credential",
+          "description": "Ein gespeicherter Zugang mit dem Signaturgeheimnis. Ohne ihn wird eine angeschlossene Eingabe \"Schlüssel\" genutzt."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Nutzlast",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "key",
+          "label": "Schlüssel",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "token",
+          "label": "Token",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        }
+      ],
+      "credentials": [
+        "key"
+      ]
+    },
+    {
+      "typeKey": "std.crypto.jwt.verify",
+      "label": "JWT prüfen",
+      "description": "Prüft Signatur, Ablauf und Gültigkeitsbeginn eines JWT und liest die Nutzlast",
+      "icon": "🛂",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "crypto",
+        "jwt",
+        "verify"
+      ],
+      "fields": [
+        {
+          "key": "algorithm",
+          "label": "Algorithmus",
+          "type": "select",
+          "defaultValue": "HS256",
+          "options": [
+            {
+              "value": "HS256",
+              "label": "HS256"
+            },
+            {
+              "value": "HS384",
+              "label": "HS384"
+            },
+            {
+              "value": "HS512",
+              "label": "HS512"
+            }
+          ]
+        },
+        {
+          "key": "leeway",
+          "label": "Zeittoleranz (Sekunden)",
+          "type": "number",
+          "defaultValue": 0,
+          "description": "Sekunden Zeitabweichung, die bei der Prüfung der Claims exp und nbf erlaubt sind. Standard ist 0."
+        },
+        {
+          "key": "key",
+          "label": "Schlüssel",
+          "type": "credential",
+          "description": "Ein gespeicherter Zugang mit dem gemeinsamen Geheimnis. Ohne ihn wird eine angeschlossene Eingabe \"Schlüssel\" genutzt."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Token",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "key",
+          "label": "Schlüssel",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "valid",
+          "label": "Gültig",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "boolean"
+        },
+        {
+          "id": "payload",
+          "label": "Nutzlast",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "reason",
+          "label": "Grund",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        }
+      ],
+      "credentials": [
+        "key"
+      ]
+    },
+    {
+      "typeKey": "std.crypto.uuid",
+      "label": "Eindeutige ID",
+      "description": "Erzeugt eine UUID v4, eine zeitlich geordnete UUID v7 oder eine NanoID",
+      "icon": "🆔",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "crypto",
+        "uuid"
+      ],
+      "fields": [
+        {
+          "key": "format",
+          "label": "Format",
+          "type": "select",
+          "defaultValue": "v4",
+          "options": [
+            {
+              "value": "v4",
+              "label": "UUID v4 (zufällig)"
+            },
+            {
+              "value": "v7",
+              "label": "UUID v7 (zeitlich geordnet)"
+            },
+            {
+              "value": "nanoid",
+              "label": "NanoID"
+            }
+          ],
+          "description": "v4 ist zufällig, v7 beginnt mit der aktuellen Zeit, sodass Kennungen nach Erstellung sortieren, und nanoid ist eine kurze URL-sichere Kennung."
+        },
+        {
+          "key": "length",
+          "label": "Länge",
+          "type": "number",
+          "defaultValue": 21,
+          "description": "Länge einer nanoid, von 4 bis 64 Zeichen. v4 und v7 ignorieren sie."
+        }
+      ],
+      "ports": [
+        {
+          "id": "after",
+          "label": "Danach",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "ID",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.csv.parse",
+      "label": "CSV-Parser",
+      "description": "Konvertiert rohen CSV-Text in ein Array von Objekten.",
+      "icon": "📑",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "csv",
+        "parse"
+      ],
+      "fields": [
+        {
+          "key": "delimiter",
+          "label": "Trennzeichen",
+          "type": "string",
+          "defaultValue": ","
+        },
+        {
+          "key": "header",
+          "label": "Erste Zeile ist Kopfzeile",
+          "type": "boolean",
+          "defaultValue": true
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "CSV-Text",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "out",
+          "label": "Zeilen",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "headers",
+          "label": "Kopfzeilen",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "count",
+          "label": "Anzahl",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.currency.rates",
+      "label": "Wechselkurse",
+      "description": "Rechnet einen Betrag zwischen Währungen um und liefert die Kurstabelle. Kostenlose Tageskurse, kein Schlüssel.",
+      "icon": "💱",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "currency",
+        "rates"
+      ],
+      "fields": [
+        {
+          "key": "amount",
+          "label": "Betrag",
+          "type": "number",
+          "defaultValue": 1
+        },
+        {
+          "key": "from",
+          "label": "Von",
+          "type": "string",
+          "defaultValue": "USD"
+        },
+        {
+          "key": "to",
+          "label": "Nach",
+          "type": "string",
+          "defaultValue": "EUR"
+        },
+        {
+          "key": "date",
+          "label": "Datum",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Datum der Kurse als JJJJ-MM-TT (YYYY-MM-DD). Leer verwendet die neuesten Kurse."
+        },
+        {
+          "key": "quotes",
+          "label": "Währungen der Kurstabelle",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Währungscodes für \"Kurse\", durch Kommas getrennt, zum Beispiel USD,GBP. Die Zielwährung ist immer dabei. Leer liefert alle Währungen."
+        }
+      ],
+      "ports": [
+        {
+          "id": "amount",
+          "label": "Betrag",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "from",
+          "label": "Von",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "to",
+          "label": "Nach",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "date",
+          "label": "Datum",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "converted",
+          "label": "Umgerechnet",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "rate",
+          "label": "Kurs",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "rateDate",
+          "label": "Kursdatum",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "rates",
+          "label": "Kurse",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "object"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.date.format",
+      "label": "Datumsformat",
+      "description": "Konvertiert einen Zeitstempel oder einen ISO-String in ein lesbares Format.",
+      "icon": "📅",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "date",
+        "format"
+      ],
+      "fields": [
+        {
+          "key": "format",
+          "label": "Format",
+          "type": "select",
+          "defaultValue": "locale",
+          "options": [
+            {
+              "value": "locale",
+              "label": "Regionale Standardform"
+            },
+            {
+              "value": "iso",
+              "label": "ISO"
+            },
+            {
+              "value": "date",
+              "label": "Nur Datum"
+            },
+            {
+              "value": "time",
+              "label": "Nur Uhrzeit"
+            },
+            {
+              "value": "relative",
+              "label": "Relativ"
+            }
+          ]
+        },
+        {
+          "key": "locale",
+          "label": "Gebietsschema",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Sprache und Region für den Text, zum Beispiel de-DE. Leer bedeutet en-US. ISO und Relativ ignorieren sie."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Zeitstempel / ISO",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "format",
+          "label": "Format",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "locale",
+          "label": "Locale",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "out",
+          "label": "Formatiert",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.delay",
+      "label": "Verzögerung",
+      "description": "Wartet eine Anzahl Millisekunden und gibt den Wert dann weiter.",
+      "icon": "⏳",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "delay"
+      ],
+      "fields": [
+        {
+          "key": "ms",
+          "label": "Verzögerung (ms)",
+          "type": "number",
+          "defaultValue": 1000
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingang",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.df.cast",
+      "label": "DataFrame Typ umwandeln",
+      "description": "Wandelt Spalten in Zahl, Ganzzahl, Text, Wahr/Falsch oder Datum um.",
+      "icon": "🧬",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "df",
+        "cast"
+      ],
+      "fields": [
+        {
+          "key": "column",
+          "label": "Spalten",
+          "type": "string",
+          "defaultValue": ""
+        },
+        {
+          "key": "type",
+          "label": "Umwandeln in",
+          "type": "select",
+          "defaultValue": "number",
+          "options": [
+            {
+              "value": "number",
+              "label": "Zahl"
+            },
+            {
+              "value": "integer",
+              "label": "Ganzzahl"
+            },
+            {
+              "value": "string",
+              "label": "Text"
+            },
+            {
+              "value": "boolean",
+              "label": "Wahr/Falsch"
+            },
+            {
+              "value": "date",
+              "label": "Datum (ISO)"
+            }
+          ]
+        },
+        {
+          "key": "onError",
+          "label": "Bei Fehler",
+          "type": "select",
+          "defaultValue": "null",
+          "options": [
+            {
+              "value": "null",
+              "label": "Leer setzen"
+            },
+            {
+              "value": "keep",
+              "label": "Original behalten"
+            }
+          ],
+          "description": "Was mit einem Wert geschieht, der sich nicht umwandeln lässt: auf null setzen oder das Original behalten."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Daten",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Umgewandelt",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "failed",
+          "label": "Fehlgeschlagen (Anzahl)",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.df.concat",
+      "label": "DataFrame anfügen",
+      "description": "Hängt die Zeilen zweier Tabellen aneinander und füllt fehlende Spalten.",
+      "icon": "➕",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "df",
+        "concat"
+      ],
+      "fields": [
+        {
+          "key": "fill",
+          "label": "Fehlende Spalten füllen",
+          "type": "boolean",
+          "defaultValue": true,
+          "description": "Gibt jeder Zeile alle Spalten aus beiden Listen und füllt fehlende mit null."
+        }
+      ],
+      "ports": [
+        {
+          "id": "a",
+          "label": "Erste",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "b",
+          "label": "Zweite",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Kombiniert",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "count",
+          "label": "Anzahl",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.df.derive",
+      "label": "DataFrame Derive",
+      "description": "Add a computed column using two operands and an operator.",
+      "icon": "🧪",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "df",
+        "derive"
+      ],
+      "fields": [
+        {
+          "key": "column",
+          "label": "New Column",
+          "type": "string",
+          "defaultValue": "derived"
+        },
+        {
+          "key": "left",
+          "label": "Left",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Ein Spaltenname zum Lesen. Gibt es keine Spalte mit diesem Namen, wird der Text als Zahl oder als normaler Text verwendet."
+        },
+        {
+          "key": "operator",
+          "label": "Operator",
+          "type": "select",
+          "defaultValue": "+",
+          "options": [
+            {
+              "value": "+",
+              "label": "+ (addieren)"
+            },
+            {
+              "value": "-",
+              "label": "- (subtrahieren)"
+            },
+            {
+              "value": "*",
+              "label": "* (multiplizieren)"
+            },
+            {
+              "value": "/",
+              "label": "/ (dividieren)"
+            },
+            {
+              "value": "%",
+              "label": "% (Modulo)"
+            },
+            {
+              "value": "concat",
+              "label": "Concat (string)"
+            }
+          ]
+        },
+        {
+          "key": "right",
+          "label": "Right",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Ein Spaltenname zum Lesen. Gibt es keine Spalte mit diesem Namen, wird der Text als Zahl oder als normaler Text verwendet."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Data",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Result",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.df.describe",
+      "label": "DataFrame beschreiben",
+      "description": "Erstellt ein Profil je Spalte: Typ, Anzahlen, eindeutige Werte, Minimum, Maximum und Mittelwert.",
+      "icon": "🧾",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "df",
+        "describe"
+      ],
+      "fields": [],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Daten",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Profil",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "rows",
+          "label": "Zeilenanzahl",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.df.fill-null",
+      "label": "DataFrame Leere füllen",
+      "description": "Füllt leere Zellen mit einem Wert, dem vorherigen oder nächsten Wert oder dem Spaltenmittel.",
+      "icon": "🩹",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "df",
+        "fill",
+        "null"
+      ],
+      "fields": [
+        {
+          "key": "column",
+          "label": "Spalten",
+          "type": "string",
+          "defaultValue": ""
+        },
+        {
+          "key": "mode",
+          "label": "Füllen mit",
+          "type": "select",
+          "defaultValue": "value",
+          "options": [
+            {
+              "value": "value",
+              "label": "Wert"
+            },
+            {
+              "value": "previous",
+              "label": "Vorheriger Wert"
+            },
+            {
+              "value": "next",
+              "label": "Nächster Wert"
+            },
+            {
+              "value": "mean",
+              "label": "Spaltenmittel"
+            }
+          ],
+          "description": "\"Wert\" nutzt die Einstellung \"Wert\". \"Vorheriger Wert\" und \"Nächster Wert\" kopieren aus der nächsten gefüllten Zeile, \"Spaltenmittel\" füllt mit dem Durchschnitt der Spalte."
+        },
+        {
+          "key": "value",
+          "label": "Wert",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Für den Modus Wert. Zahlen und true/false werden umgewandelt; alles andere bleibt Text."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Daten",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Gefüllt",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "filled",
+          "label": "Gefüllt (Anzahl)",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.df.filter",
+      "label": "DataFrame Filter",
+      "description": "Filter rows where a column matches a condition.",
+      "icon": "🔦",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "df",
+        "filter"
+      ],
+      "fields": [
+        {
+          "key": "column",
+          "label": "Column",
+          "type": "string",
+          "defaultValue": ""
+        },
+        {
+          "key": "operator",
+          "label": "Operator",
+          "type": "select",
+          "defaultValue": "==",
+          "options": [
+            {
+              "value": "==",
+              "label": "== (gleich)"
+            },
+            {
+              "value": "!=",
+              "label": "!= (ungleich)"
+            },
+            {
+              "value": ">",
+              "label": "> (größer als)"
+            },
+            {
+              "value": "<",
+              "label": "< (kleiner als)"
+            },
+            {
+              "value": ">=",
+              "label": ">= (größer gleich)"
+            },
+            {
+              "value": "<=",
+              "label": "<= (kleiner gleich)"
+            },
+            {
+              "value": "contains",
+              "label": "Contains"
+            },
+            {
+              "value": "starts_with",
+              "label": "Starts with"
+            },
+            {
+              "value": "ends_with",
+              "label": "Ends with"
+            }
+          ]
+        },
+        {
+          "key": "value",
+          "label": "Value",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Der Wert, mit dem die Spalte verglichen wird. Sind beide Seiten Zahlen, wird als Zahl verglichen, sonst als Text."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Data",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Filtered",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "count",
+          "label": "Count",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.df.from-json",
+      "label": "DataFrame from JSON",
+      "description": "Converts any input (array, JSON string, or object) into a DataFrame array.",
+      "icon": "🛬",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "df",
+        "from",
+        "json"
+      ],
+      "fields": [],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Input",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Rows",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "count",
+          "label": "Count",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.df.groupby",
+      "label": "DataFrame Group By",
+      "description": "Gruppiert Zeilen nach einer oder mehreren Spalten und aggregiert Werte.",
+      "icon": "🗃️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "df",
+        "groupby"
+      ],
+      "fields": [
+        {
+          "key": "by",
+          "label": "Group By",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Die Spalte oder Spalten, nach denen gruppiert wird, durch Kommas getrennt."
+        },
+        {
+          "key": "aggregate",
+          "label": "Aggregate",
+          "type": "select",
+          "defaultValue": "count",
+          "options": [
+            {
+              "value": "count",
+              "label": "Anzahl"
+            },
+            {
+              "value": "sum",
+              "label": "Summe"
+            },
+            {
+              "value": "mean",
+              "label": "Mittelwert"
+            },
+            {
+              "value": "min",
+              "label": "Minimum"
+            },
+            {
+              "value": "max",
+              "label": "Maximum"
+            }
+          ]
+        },
+        {
+          "key": "value",
+          "label": "Wertspalte",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Die Spalte, die summiert oder gemittelt wird. Summe, Mittelwert, Minimum und Maximum brauchen sie; Anzahl nicht."
+        },
+        {
+          "key": "aggregates",
+          "label": "Aggregationen",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Mehrere gleichzeitig, z. B. count, sum:amount, mean:price. Ersetzt Aggregation und Wert. Funktionen: count, sum, mean, min, max, median, first, last, distinct. Spalten heißen z. B. sum_amount."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Data",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Groups",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "groups",
+          "label": "Group Count",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.df.join",
+      "label": "DataFrame verbinden",
+      "description": "Verbindet zwei Tabellen über eine passende Spalte (inner, left, right oder outer).",
+      "icon": "🪢",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "df",
+        "join"
+      ],
+      "fields": [
+        {
+          "key": "leftKey",
+          "label": "Linker Schlüssel",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Die Spalte, nach der abgeglichen wird. Der rechte Schlüssel ist standardmäßig derselbe Name."
+        },
+        {
+          "key": "rightKey",
+          "label": "Rechter Schlüssel",
+          "type": "string",
+          "defaultValue": ""
+        },
+        {
+          "key": "how",
+          "label": "Verbindungsart",
+          "type": "select",
+          "defaultValue": "inner",
+          "options": [
+            {
+              "value": "inner",
+              "label": "Inner (nur Treffer)"
+            },
+            {
+              "value": "left",
+              "label": "Left (alle linken)"
+            },
+            {
+              "value": "right",
+              "label": "Right (alle rechten)"
+            },
+            {
+              "value": "outer",
+              "label": "Outer (alle)"
+            }
+          ],
+          "description": "\"Inner\" behält nur Zeilen, die in beiden Listen passen. \"Left\" behält jede linke Zeile, \"Right\" jede rechte und \"Outer\" alle."
+        },
+        {
+          "key": "suffix",
+          "label": "Suffix bei Duplikaten",
+          "type": "string",
+          "defaultValue": "_right",
+          "description": "Wird rechten Spalten angehängt, deren Name links schon existiert."
+        }
+      ],
+      "ports": [
+        {
+          "id": "left",
+          "label": "Links",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "right",
+          "label": "Rechts",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Verbunden",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "count",
+          "label": "Anzahl",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.df.pivot",
+      "label": "DataFrame Pivot",
+      "description": "Verteilt die Werte einer Spalte auf neue Spalten und aggregiert.",
+      "icon": "🔃",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "df",
+        "pivot"
+      ],
+      "fields": [
+        {
+          "key": "index",
+          "label": "Zeilenspalte",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Die Spalte, deren Werte zu den Zeilen werden."
+        },
+        {
+          "key": "columns",
+          "label": "Spalte zum Verteilen",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Die Spalte, deren Werte zu neuen Spalten werden, bis zu 200 verschiedene Werte."
+        },
+        {
+          "key": "values",
+          "label": "Wertspalte",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Die Spalte, die in jeder Zelle zusammengefasst wird. Anzahl braucht sie nicht."
+        },
+        {
+          "key": "aggregate",
+          "label": "Aggregation",
+          "type": "select",
+          "defaultValue": "sum",
+          "options": [
+            {
+              "value": "sum",
+              "label": "Summe"
+            },
+            {
+              "value": "mean",
+              "label": "Mittelwert"
+            },
+            {
+              "value": "min",
+              "label": "Minimum"
+            },
+            {
+              "value": "max",
+              "label": "Maximum"
+            },
+            {
+              "value": "count",
+              "label": "Anzahl"
+            },
+            {
+              "value": "first",
+              "label": "Erster"
+            }
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Daten",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Pivotiert",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "count",
+          "label": "Anzahl",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.df.rename",
+      "label": "DataFrame umbenennen",
+      "description": "Benennt Spalten mit alt:neu-Paaren um.",
+      "icon": "🪧",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "df",
+        "rename"
+      ],
+      "fields": [
+        {
+          "key": "mapping",
+          "label": "Umbenennungen",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Paare in der Form alt:neu, durch Kommas getrennt, zum Beispiel first:firstName,last:lastName."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Daten",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Umbenannt",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.df.select",
+      "label": "DataFrame Select",
+      "description": "Pick or drop specific columns from each row.",
+      "icon": "👆",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "df",
+        "select"
+      ],
+      "fields": [
+        {
+          "key": "columns",
+          "label": "Columns",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Spaltennamen, durch Kommas getrennt. Leer behält alle Spalten."
+        },
+        {
+          "key": "mode",
+          "label": "Mode",
+          "type": "select",
+          "defaultValue": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Behalten"
+            },
+            {
+              "value": "drop",
+              "label": "Entfernen"
+            }
+          ],
+          "description": "Behalten behält nur die aufgeführten Spalten. Entfernen löscht sie."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Data",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Result",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.df.slice",
+      "label": "DataFrame Slice",
+      "description": "Take a subset of rows by start and end index.",
+      "icon": "🍕",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "df",
+        "slice"
+      ],
+      "fields": [
+        {
+          "key": "start",
+          "label": "Start",
+          "type": "number",
+          "defaultValue": 0
+        },
+        {
+          "key": "end",
+          "label": "End",
+          "type": "number",
+          "defaultValue": 100
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Data",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "start",
+          "label": "Start",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "out",
+          "label": "Slice",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "count",
+          "label": "Count",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.df.sort",
+      "label": "DataFrame Sort",
+      "description": "Sort rows by a column, ascending or descending.",
+      "icon": "🔽",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "df",
+        "sort"
+      ],
+      "fields": [
+        {
+          "key": "column",
+          "label": "Column",
+          "type": "string",
+          "defaultValue": ""
+        },
+        {
+          "key": "direction",
+          "label": "Direction",
+          "type": "select",
+          "defaultValue": "asc",
+          "options": [
+            {
+              "value": "asc",
+              "label": "Ascending"
+            },
+            {
+              "value": "desc",
+              "label": "Descending"
+            }
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Data",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Sorted",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.df.to-csv",
+      "label": "DataFrame to CSV",
+      "description": "Serialize an array of objects to a CSV string.",
+      "icon": "📼",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "df",
+        "to",
+        "csv"
+      ],
+      "fields": [
+        {
+          "key": "delimiter",
+          "label": "Delimiter",
+          "type": "string",
+          "defaultValue": ","
+        },
+        {
+          "key": "header",
+          "label": "Include Header Row",
+          "type": "boolean",
+          "defaultValue": true
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Data",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "CSV",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.df.unique",
+      "label": "DataFrame Unique",
+      "description": "Remove duplicate rows, optionally keyed by a column.",
+      "icon": "🎫",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "df",
+        "unique"
+      ],
+      "fields": [
+        {
+          "key": "column",
+          "label": "Column",
+          "type": "string",
+          "defaultValue": ""
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Data",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Unique",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "count",
+          "label": "Count",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.df.unpivot",
+      "label": "DataFrame Unpivot",
+      "description": "Wandelt Spalten in Zeilen um (breit zu lang).",
+      "icon": "↕️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "df",
+        "unpivot"
+      ],
+      "fields": [
+        {
+          "key": "idColumns",
+          "label": "Spalten behalten",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Spalten, die in jeder Ausgabezeile wiederholt werden, durch Kommas getrennt."
+        },
+        {
+          "key": "valueColumns",
+          "label": "Spalten stapeln",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Spalten, die zu Zeilen gestapelt werden, durch Kommas getrennt. Leer stapelt jede Spalte, die nicht zum Behalten aufgeführt ist."
+        },
+        {
+          "key": "variableName",
+          "label": "Namensspalte",
+          "type": "string",
+          "defaultValue": "variable"
+        },
+        {
+          "key": "valueName",
+          "label": "Wertspalte",
+          "type": "string",
+          "defaultValue": "value"
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Daten",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Lang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "count",
+          "label": "Anzahl",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.dns.lookup",
+      "label": "DNS-Abfrage",
+      "description": "Fragt DNS-Einträge (A, AAAA, MX, TXT, CNAME, NS) für einen Hostnamen ab.",
+      "icon": "🔎",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "dns",
+        "lookup"
+      ],
+      "fields": [
+        {
+          "key": "hostname",
+          "label": "Hostname",
+          "type": "string",
+          "defaultValue": ""
+        },
+        {
+          "key": "recordType",
+          "label": "Eintragstyp",
+          "type": "select",
+          "defaultValue": "A",
+          "options": [
+            {
+              "value": "A",
+              "label": "A"
+            },
+            {
+              "value": "AAAA",
+              "label": "AAAA"
+            },
+            {
+              "value": "MX",
+              "label": "MX"
+            },
+            {
+              "value": "TXT",
+              "label": "TXT"
+            },
+            {
+              "value": "CNAME",
+              "label": "CNAME"
+            },
+            {
+              "value": "NS",
+              "label": "NS"
+            }
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "id": "hostname",
+          "label": "Hostname",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "answers",
+          "label": "Antworten",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "first",
+          "label": "Erste Antwort",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "ttl",
+          "label": "TTL (Sekunden)",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "status",
+          "label": "Status",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.first",
+      "label": "Erster",
+      "description": "Gibt den ersten eintreffenden Wert weiter.",
+      "icon": "🥇",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "first"
+      ],
+      "fields": [],
+      "ports": [
+        {
+          "id": "items",
+          "label": "Einträge",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.fs",
+      "label": "Dateisystem",
+      "description": "Liest, schreibt, listet oder löscht Dateien, auf die der Flow zugreifen darf.",
+      "icon": "📁",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "device"
+      ],
+      "keywords": [
+        "fs"
+      ],
+      "fields": [
+        {
+          "key": "operation",
+          "label": "Operation",
+          "type": "select",
+          "defaultValue": "read",
+          "options": [
+            {
+              "value": "read",
+              "label": "Lesen"
+            },
+            {
+              "value": "write",
+              "label": "Schreiben"
+            },
+            {
+              "value": "list",
+              "label": "Verzeichnis auflisten"
+            },
+            {
+              "value": "delete",
+              "label": "Löschen"
+            }
+          ]
+        },
+        {
+          "key": "path",
+          "label": "Pfad",
+          "type": "string",
+          "defaultValue": "/data/file.txt",
+          "description": "Datei- oder Ordnerpfad, zum Beispiel /data/file.txt. Eine angeschlossene Eingabe \"Pfad\" ersetzt ihn. Es funktionieren nur Pfade, die der Host erlaubt."
+        }
+      ],
+      "ports": [
+        {
+          "id": "path",
+          "label": "Pfad",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "content",
+          "label": "Inhalt",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.gate",
+      "label": "Tor",
+      "description": "Lässt die Eingabe durch, wenn offen, blockiert sie, wenn geschlossen.",
+      "icon": "🚦",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "gate"
+      ],
+      "fields": [
+        {
+          "key": "isOpen",
+          "label": "Offen",
+          "type": "boolean",
+          "defaultValue": false,
+          "description": "Ob das Tor offen ist. Eine angeschlossene Eingabe \"Offen\" überschreibt es. Solange es geschlossen ist, gehen Werte an \"Blockiert\"."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingang",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "open",
+          "label": "Offen",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "boolean"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "blocked",
+          "label": "Blockiert",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.http",
+      "label": "HTTP",
+      "description": "Sendet eine Netzwerkanfrage. Hosts müssen erlaubt sein.",
+      "icon": "🕸️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "http"
+      ],
+      "fields": [
+        {
+          "key": "url",
+          "label": "URL",
+          "type": "string"
+        },
+        {
+          "key": "urlSecret",
+          "label": "URL-Geheimnis",
+          "type": "credential",
+          "description": "Ein gespeicherter Zugang, der die ganze URL enthält, für Adressen, die selbst geheim sind, etwa ein Chat-Webhook. Lass die URL leer, wenn du ihn nutzt."
+        },
+        {
+          "key": "method",
+          "label": "Methode",
+          "type": "select",
+          "defaultValue": "GET",
+          "options": [
+            {
+              "value": "GET",
+              "label": "GET"
+            },
+            {
+              "value": "POST",
+              "label": "POST"
+            },
+            {
+              "value": "PUT",
+              "label": "PUT"
+            },
+            {
+              "value": "PATCH",
+              "label": "PATCH"
+            },
+            {
+              "value": "DELETE",
+              "label": "DELETE"
+            }
+          ]
+        },
+        {
+          "key": "headers",
+          "label": "Header (JSON)",
+          "type": "json",
+          "description": "Anfrage-Header als JSON-Objekt, zum Beispiel {\"Accept\": \"application/json\"}."
+        },
+        {
+          "key": "auth",
+          "label": "Authentifizierung",
+          "type": "credential",
+          "description": "Ein gespeicherter Zugang zur Autorisierung der Anfrage. Der Ablauf speichert nur seinen Namen, nie das Geheimnis."
+        }
+      ],
+      "ports": [
+        {
+          "id": "body",
+          "label": "Inhalt",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "status",
+          "label": "Status",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "body",
+          "label": "Inhalt",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "json",
+          "label": "JSON",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": [
+        "urlSecret",
+        "auth"
+      ]
+    },
+    {
+      "typeKey": "std.if",
+      "label": "Wenn",
+      "description": "Leitet den Wert je nach Test an Dann oder Sonst weiter.",
+      "icon": "🔀",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "if"
+      ],
+      "fields": [
+        {
+          "key": "op",
+          "label": "Test",
+          "type": "select",
+          "defaultValue": "truthy",
+          "options": [
+            {
+              "value": "truthy",
+              "label": "Ist wahr"
+            },
+            {
+              "value": "falsy",
+              "label": "Ist falsch"
+            },
+            {
+              "value": "nullish",
+              "label": "Ist leer (null oder undefined)"
+            },
+            {
+              "value": "eq",
+              "label": "Gleich (==)"
+            },
+            {
+              "value": "neq",
+              "label": "Ungleich (!=)"
+            },
+            {
+              "value": "gt",
+              "label": "Größer als (>)"
+            },
+            {
+              "value": "gte",
+              "label": "Größer gleich (>=)"
+            },
+            {
+              "value": "lt",
+              "label": "Kleiner als (<)"
+            },
+            {
+              "value": "lte",
+              "label": "Kleiner gleich (<=)"
+            }
+          ],
+          "description": "Wie die Eingabe geprüft wird. Die ersten drei Prüfungen brauchen keinen Vergleichswert; die übrigen vergleichen mit \"Vergleichen mit\"."
+        },
+        {
+          "key": "than",
+          "label": "Vergleichen mit",
+          "type": "json",
+          "description": "Der Wert, mit dem die Eingabe verglichen wird. Gleich und ungleich vergleichen das JSON; die Größenvergleiche arbeiten mit Zahlen."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingang",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "then",
+          "label": "Dann",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "else",
+          "label": "Sonst",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.interval",
+      "label": "Intervall",
+      "description": "Gibt eine festgelegte Anzahl von Ticks mit einer Pause dazwischen aus.",
+      "icon": "🔄",
+      "category": "source",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "interval"
+      ],
+      "fields": [
+        {
+          "key": "interval",
+          "label": "Intervall (ms)",
+          "type": "number",
+          "defaultValue": 1000
+        },
+        {
+          "key": "count",
+          "label": "Anzahl",
+          "type": "number",
+          "defaultValue": 5,
+          "description": "Wie viele Takte gesendet werden, bevor es endet. Standard ist 5."
+        }
+      ],
+      "ports": [
+        {
+          "id": "out",
+          "label": "Tick",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "boolean"
+        },
+        {
+          "id": "ticks",
+          "label": "Ticks",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "index",
+          "label": "Letzter Index",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.json",
+      "label": "JSON",
+      "description": "Liest, schreibt oder durchsucht JSON.",
+      "icon": "🧱",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "json"
+      ],
+      "fields": [
+        {
+          "key": "op",
+          "label": "Operation",
+          "type": "select",
+          "defaultValue": "get",
+          "options": [
+            {
+              "value": "parse",
+              "label": "Parsen"
+            },
+            {
+              "value": "stringify",
+              "label": "In Text umwandeln"
+            },
+            {
+              "value": "get",
+              "label": "Wert lesen"
+            }
+          ]
+        },
+        {
+          "key": "path",
+          "label": "Pfad",
+          "type": "string",
+          "description": "Der Pfad, der mit \"Wert lesen\" gelesen wird, zum Beispiel user.name. \"Parsen\" und \"In Text umwandeln\" ignorieren ihn."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingang",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.json.path",
+      "label": "JSON Pfad",
+      "description": "Wert aus JSON extrahieren",
+      "icon": "🔍",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "json",
+        "path"
+      ],
+      "fields": [
+        {
+          "key": "path",
+          "label": "Pfad",
+          "type": "string",
+          "defaultValue": "id",
+          "description": "Pfad mit Punkten, zum Beispiel user.name. Ein Schritt über eine Liste liest den Schlüssel aus jedem Eintrag, [*] nimmt die Liste selbst. Text wird als JSON gelesen, wenn es geht."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingang",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.kv",
+      "label": "KV Store",
+      "description": "Persistente Key-Value-Map innerhalb der Flow-Ausführungssitzung.",
+      "icon": "🗄️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "kv"
+      ],
+      "fields": [
+        {
+          "key": "operation",
+          "label": "Operation",
+          "type": "select",
+          "defaultValue": "get",
+          "options": [
+            {
+              "value": "get",
+              "label": "Holen"
+            },
+            {
+              "value": "set",
+              "label": "Setzen"
+            },
+            {
+              "value": "delete",
+              "label": "Löschen"
+            },
+            {
+              "value": "clear",
+              "label": "Leeren"
+            }
+          ]
+        },
+        {
+          "key": "key",
+          "label": "Schlüssel",
+          "type": "string",
+          "defaultValue": "myKey",
+          "description": "Name des Werts. Eine angeschlossene Eingabe \"Schlüssel\" ersetzt ihn. Werte gehören zum Lauf und sind in jedem Lauf zunächst leer."
+        }
+      ],
+      "ports": [
+        {
+          "id": "value",
+          "label": "Wert",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "key",
+          "label": "Schlüssel",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "has",
+          "label": "Hat Schlüssel",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "boolean"
+        },
+        {
+          "id": "keys",
+          "label": "Schlüssel",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "size",
+          "label": "Größe",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.link-preview",
+      "label": "Link-Vorschau",
+      "description": "Liest Titel, Beschreibung, Bild und Symbol einer Webseite aus ihren Open-Graph-Tags.",
+      "icon": "🔖",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "link",
+        "preview"
+      ],
+      "fields": [
+        {
+          "key": "url",
+          "label": "Seiten-URL",
+          "type": "string"
+        }
+      ],
+      "ports": [
+        {
+          "id": "url",
+          "label": "Seiten-URL",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "url",
+          "label": "Seiten-URL",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "title",
+          "label": "Titel",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "description",
+          "label": "Beschreibung",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "image",
+          "label": "Bild",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "siteName",
+          "label": "Seitenname",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "favicon",
+          "label": "Favicon",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.llm",
+      "label": "LLM",
+      "description": "Fragt ein Sprachmodell. Nutzt den Plattform-Anbieter, solange du keinen Schlüssel oder keine Basis-URL festlegst.",
+      "icon": "💬",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "llm"
+      ],
+      "fields": [
+        {
+          "key": "model",
+          "label": "Modell",
+          "type": "string",
+          "description": "Leer lassen, um das Plattform-Modell zu nutzen. Mit eigenem API-Schlüssel oder eigener Basis-URL erforderlich."
+        },
+        {
+          "key": "systemPrompt",
+          "label": "System-Prompt",
+          "type": "string"
+        },
+        {
+          "key": "userPrompt",
+          "label": "Benutzer-Prompt",
+          "type": "string"
+        },
+        {
+          "key": "json",
+          "label": "JSON-Modus",
+          "type": "boolean",
+          "description": "Das Modell bittet, mit JSON zu antworten. Das geparste Ergebnis kommt am Ausgang \"JSON\"."
+        },
+        {
+          "key": "apiKey",
+          "label": "API-Schlüssel",
+          "type": "credential",
+          "description": "Dein eigener Anbieter-Schlüssel, als Zugang gespeichert. Ohne ihn wird der Modelldienst des Hosts genutzt."
+        },
+        {
+          "key": "baseUrl",
+          "label": "Basis-URL",
+          "type": "string",
+          "description": "Adresse einer OpenAI-kompatiblen API, zum Beispiel https://api.openai.com/v1. Wird mit deinem eigenen Schlüssel genutzt; leer bedeutet OpenAI."
+        },
+        {
+          "key": "temperature",
+          "label": "Temperatur",
+          "type": "number",
+          "description": "Wie zufällig die Antwort ist. Niedriger ist fokussierter. Leer lassen für den Standard des Modells."
+        },
+        {
+          "key": "maxTokens",
+          "label": "Max. Tokens",
+          "type": "number",
+          "description": "Die meisten Tokens, die die Antwort nutzen darf. Leer lassen für den Standard des Modells."
+        },
+        {
+          "key": "tools",
+          "label": "Werkzeuge",
+          "type": "json",
+          "placeholder": "[{\"name\": \"get_weather\", \"description\": \"Wetter für eine Stadt abrufen\", \"inputSchema\": {\"type\": \"object\"}}]",
+          "description": "Die Werkzeuge, die das Modell aufrufen darf, als Liste mit name, description und inputSchema. Aufrufe kommen auf toolCalls heraus."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingang",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "prompt",
+          "label": "Prompt",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "system",
+          "label": "System-Prompt",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "messages",
+          "label": "Nachrichten",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "text",
+          "label": "Text",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "usage",
+          "label": "Nutzung",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "toolCalls",
+          "label": "Werkzeugaufrufe",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "message",
+          "label": "Nachricht",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "tokens",
+          "label": "Tokens",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "json",
+          "label": "JSON",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": [
+        "apiKey"
+      ]
+    },
+    {
+      "typeKey": "std.log",
+      "label": "Logger",
+      "description": "Schreibt den Wert ins Laufprotokoll und gibt ihn weiter.",
+      "icon": "🪵",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "log"
+      ],
+      "fields": [
+        {
+          "key": "level",
+          "label": "Level",
+          "type": "select",
+          "defaultValue": "info",
+          "options": [
+            {
+              "value": "info",
+              "label": "Info"
+            },
+            {
+              "value": "warn",
+              "label": "Warnung"
+            },
+            {
+              "value": "error",
+              "label": "Fehler"
+            }
+          ]
+        },
+        {
+          "key": "prefix",
+          "label": "Präfix",
+          "type": "string",
+          "defaultValue": "LOG:"
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingang",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.logic",
+      "label": "Logik",
+      "description": "Logische Operationen (AND, OR, NOT, NAND, NOR, XOR, XNOR)",
+      "icon": "🎛️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "logic"
+      ],
+      "fields": [
+        {
+          "key": "operator",
+          "label": "Operator",
+          "type": "select",
+          "defaultValue": "and",
+          "options": [
+            {
+              "value": "and",
+              "label": "UND"
+            },
+            {
+              "value": "or",
+              "label": "ODER"
+            },
+            {
+              "value": "not",
+              "label": "NICHT"
+            },
+            {
+              "value": "nand",
+              "label": "NAND"
+            },
+            {
+              "value": "nor",
+              "label": "NOR"
+            },
+            {
+              "value": "xor",
+              "label": "XOR"
+            },
+            {
+              "value": "xnor",
+              "label": "XNOR"
+            }
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "id": "a",
+          "label": "A",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "result",
+          "label": "Ergebnis",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "boolean"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.math",
+      "label": "Mathe",
+      "description": "Rechnet mit zwei Zahlen.",
+      "icon": "🧮",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "math"
+      ],
+      "fields": [
+        {
+          "key": "op",
+          "label": "Operation",
+          "type": "select",
+          "defaultValue": "add",
+          "options": [
+            {
+              "value": "add",
+              "label": "Addieren"
+            },
+            {
+              "value": "sub",
+              "label": "Subtrahieren"
+            },
+            {
+              "value": "mul",
+              "label": "Multiplizieren"
+            },
+            {
+              "value": "div",
+              "label": "Dividieren"
+            },
+            {
+              "value": "mod",
+              "label": "Modulo"
+            },
+            {
+              "value": "min",
+              "label": "Minimum"
+            },
+            {
+              "value": "max",
+              "label": "Maximum"
+            },
+            {
+              "value": "pow",
+              "label": "Potenz"
+            }
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "id": "a",
+          "label": "A",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.math.expr",
+      "label": "Mathematik",
+      "description": "Berechnungen durchführen",
+      "icon": "➗",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "math",
+        "expr"
+      ],
+      "fields": [
+        {
+          "key": "formula",
+          "label": "Formel",
+          "type": "string",
+          "defaultValue": "a + b + c + d",
+          "description": "Unterstützt mathjs-Ausdrücke. Nutze a und b für elementweise Berechnung oder indizierte Referenzen wie a[0] * b[1] + a[2]."
+        }
+      ],
+      "ports": [
+        {
+          "id": "a",
+          "label": "A",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "d",
+          "label": "D",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.mcp.call",
+      "label": "MCP-Aufruf",
+      "description": "Ruft ein Tool auf einem MCP-Server auf.",
+      "icon": "🛠️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "mcp",
+        "call"
+      ],
+      "fields": [
+        {
+          "key": "server",
+          "label": "Server",
+          "type": "string",
+          "description": "Name eines MCP-Servers, den der Ablauf in seinen mcpServers festlegt."
+        },
+        {
+          "key": "tool",
+          "label": "Werkzeug",
+          "type": "string"
+        },
+        {
+          "key": "args",
+          "label": "Argumente",
+          "type": "json",
+          "description": "Argumente für das Werkzeug als JSON. Eine angeschlossene Eingabe \"Argumente\" ersetzt sie."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingang",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "args",
+          "label": "Argumente",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "error",
+          "label": "Fehler",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.merge",
+      "label": "Zusammenführen",
+      "description": "Sammelt Werte aus mehreren Zweigen in einer Liste.",
+      "icon": "🧷",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "merge"
+      ],
+      "fields": [],
+      "ports": [
+        {
+          "id": "items",
+          "label": "Einträge",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.object.entries",
+      "label": "Objekt Schlüssel/Werte",
+      "description": "Teilt ein Objekt in Arrays aus seinen Schlüsseln, Werten und Einträgen auf.",
+      "icon": "🗝️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "object",
+        "entries"
+      ],
+      "fields": [],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Objekt",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "keys",
+          "label": "Schlüssel",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "values",
+          "label": "Werte",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "entries",
+          "label": "Einträge",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "size",
+          "label": "Größe",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.object.merge",
+      "label": "Objekt Zusammenführung",
+      "description": "Zwei JSON-Objekte zusammenführen",
+      "icon": "🤝",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "object",
+        "merge"
+      ],
+      "fields": [],
+      "ports": [
+        {
+          "id": "a",
+          "label": "Objekt A",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "b",
+          "label": "Objekt B",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Zusammengeführt",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "object"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.object.wrap",
+      "label": "In Objekt",
+      "description": "Verpackt einen beliebigen Wert in ein Objekt, damit er sicher in einen Code-Knoten fließen kann.",
+      "icon": "📦",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "object",
+        "wrap"
+      ],
+      "fields": [
+        {
+          "key": "key",
+          "label": "Schlüssel",
+          "type": "string",
+          "defaultValue": "value"
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Wert",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Objekt",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "object"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.random",
+      "label": "Zufall",
+      "description": "Zufallszahl generieren",
+      "icon": "🎲",
+      "category": "source",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "random"
+      ],
+      "fields": [
+        {
+          "key": "min",
+          "label": "Min",
+          "type": "number",
+          "defaultValue": 0
+        },
+        {
+          "key": "max",
+          "label": "Max",
+          "type": "number",
+          "defaultValue": 100
+        },
+        {
+          "key": "integer",
+          "label": "Ganzzahl",
+          "type": "boolean",
+          "defaultValue": true
+        }
+      ],
+      "ports": [
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.regex.match",
+      "label": "Regex Treffer",
+      "description": "Testet einen String gegen ein Regex-Muster und extrahiert alle Treffer.",
+      "icon": "🎯",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "regex",
+        "match"
+      ],
+      "fields": [
+        {
+          "key": "pattern",
+          "label": "Muster",
+          "type": "string",
+          "defaultValue": "\\d+"
+        },
+        {
+          "key": "flags",
+          "label": "Flags",
+          "type": "string",
+          "defaultValue": "g",
+          "description": "Flags des regulären Ausdrucks, zum Beispiel i, um die Groß-/Kleinschreibung zu ignorieren. Das Flag g ist immer an."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "String",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "matches",
+          "label": "Treffer",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "matchDetails",
+          "label": "Trefferdetails",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "first",
+          "label": "Erster Treffer",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "count",
+          "label": "Anzahl",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "test",
+          "label": "Test (bool)",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "boolean"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.regex.replace",
+      "label": "Regex Ersetzen",
+      "description": "Suchen und Ersetzen in einem String mittels regulärem Ausdruck.",
+      "icon": "✂️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "regex",
+        "replace"
+      ],
+      "fields": [
+        {
+          "key": "pattern",
+          "label": "Muster",
+          "type": "string",
+          "defaultValue": "\\s+"
+        },
+        {
+          "key": "replacement",
+          "label": "Ersatz",
+          "type": "string",
+          "defaultValue": " ",
+          "description": "Der Text, der jeden Treffer ersetzt. $1 steht für eine erfasste Gruppe und $& für den ganzen Treffer."
+        },
+        {
+          "key": "flags",
+          "label": "Flags",
+          "type": "string",
+          "defaultValue": "g",
+          "description": "Flags des regulären Ausdrucks. g ersetzt jeden Treffer; ohne g wird nur der erste ersetzt. i ignoriert die Groß-/Kleinschreibung."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "String",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "out",
+          "label": "Ergebnis",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.remote.call",
+      "label": "Remote-Aufruf",
+      "description": "Ruft einen Remote-Dienst über einen Adapter auf.",
+      "icon": "☎️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "remote",
+        "call"
+      ],
+      "fields": [
+        {
+          "key": "adapter",
+          "label": "Adapter",
+          "type": "string",
+          "description": "Name des Adapters, der den Auftrag auf externer Rechenleistung ausführt."
+        },
+        {
+          "key": "endpoint",
+          "label": "Endpunkt",
+          "type": "string",
+          "description": "Der Endpunkt des Adapters, der aufgerufen wird."
+        },
+        {
+          "key": "request",
+          "label": "Anfrage",
+          "type": "json",
+          "description": "Die Anfrage als JSON. Leer sendet ein leeres Objekt."
+        },
+        {
+          "key": "timeoutSec",
+          "label": "Zeitlimit (Sekunden)",
+          "type": "number",
+          "defaultValue": 600,
+          "description": "Sekunden, die auf das Ende des Auftrags gewartet wird. Standard ist 600."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingang",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.rss",
+      "label": "RSS-Reader",
+      "description": "Liest die neuesten Einträge eines RSS- oder Atom-Feeds.",
+      "icon": "📰",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "rss"
+      ],
+      "fields": [
+        {
+          "key": "url",
+          "label": "Feed-URL",
+          "type": "string"
+        },
+        {
+          "key": "limit",
+          "label": "Max. Einträge",
+          "type": "number",
+          "defaultValue": 20,
+          "description": "Die höchste Zahl an Einträgen, die zurückgegeben werden. Standard ist 20."
+        }
+      ],
+      "ports": [
+        {
+          "id": "url",
+          "label": "Feed-URL",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "limit",
+          "label": "Max. Einträge",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "title",
+          "label": "Titel",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "items",
+          "label": "Einträge",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "count",
+          "label": "Anzahl",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "titles",
+          "label": "Titel",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "links",
+          "label": "Links",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "array"
+        },
+        {
+          "id": "latestTitle",
+          "label": "Neuester Titel",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "latestLink",
+          "label": "Neuester Link",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.state.get",
+      "label": "Zustand lesen",
+      "description": "Liest einen Wert, der für den Lauf gespeichert ist.",
+      "icon": "📬",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "state",
+        "get"
+      ],
+      "fields": [
+        {
+          "key": "key",
+          "label": "Schlüssel",
+          "type": "string",
+          "description": "Name des Werts im gemeinsamen Zustand des Laufs. Mit demselben Namen in \"Zustand setzen\" wird er gespeichert."
+        }
+      ],
+      "ports": [
+        {
+          "id": "after",
+          "label": "Danach",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.state.set",
+      "label": "Zustand setzen",
+      "description": "Speichert einen Wert für den Lauf.",
+      "icon": "📮",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "state",
+        "set"
+      ],
+      "fields": [
+        {
+          "key": "key",
+          "label": "Schlüssel",
+          "type": "string",
+          "description": "Name, unter dem der Wert im gemeinsamen Zustand des Laufs gespeichert wird. \"Zustand lesen\" liest ihn mit demselben Namen."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingang",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.subflow",
+      "label": "Subflow",
+      "description": "Führt einen anderen Flow als einen Knoten aus, mit einem Port für jeden Wert.",
+      "icon": "🪆",
+      "category": "annotation",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "subflow"
+      ],
+      "fields": [
+        {
+          "key": "flow",
+          "label": "Flow",
+          "type": "json",
+          "description": "Der Flow, den dieser Knoten ausführt, als JSON. Enthält alles darin, der Knoten ist also eigenständig."
+        },
+        {
+          "key": "ref",
+          "label": "Flow-Datei",
+          "type": "json"
+        }
+      ],
+      "ports": [],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.text.template",
+      "label": "Textvorlage",
+      "description": "Füllt eine Textvorlage mit Werten.",
+      "icon": "🖋️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "text",
+        "template"
+      ],
+      "fields": [
+        {
+          "key": "template",
+          "label": "Vorlage",
+          "type": "string",
+          "description": "Text mit Platzhaltern, die als Pfad in doppelten geschweiften Klammern stehen. Sie werden aus der Eingabe \"Werte\" gefüllt; ein fehlender Pfad wird zu leerem Text."
+        }
+      ],
+      "ports": [
+        {
+          "id": "values",
+          "label": "Werte",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.text.transform",
+      "label": "Text-Werkzeuge",
+      "description": "Gängige String-Transformationen",
+      "icon": "🔤",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "text",
+        "transform"
+      ],
+      "fields": [
+        {
+          "key": "op",
+          "label": "Operation",
+          "type": "select",
+          "defaultValue": "upper",
+          "options": [
+            {
+              "value": "upper",
+              "label": "Großbuchstaben"
+            },
+            {
+              "value": "lower",
+              "label": "Kleinbuchstaben"
+            },
+            {
+              "value": "trim",
+              "label": "Trimmen"
+            },
+            {
+              "value": "len",
+              "label": "Länge"
+            },
+            {
+              "value": "capitalize",
+              "label": "Erster Buchstabe groß"
+            },
+            {
+              "value": "title-case",
+              "label": "Titelschreibweise"
+            },
+            {
+              "value": "kebab-case",
+              "label": "kebab-case"
+            },
+            {
+              "value": "snake-case",
+              "label": "snake_case"
+            },
+            {
+              "value": "camel-case",
+              "label": "camelCase"
+            },
+            {
+              "value": "slugify",
+              "label": "Slug erzeugen"
+            },
+            {
+              "value": "reverse",
+              "label": "Umkehren"
+            },
+            {
+              "value": "truncate",
+              "label": "Kürzen"
+            },
+            {
+              "value": "split",
+              "label": "Teilen"
+            },
+            {
+              "value": "base64-encode",
+              "label": "Base64 Kodieren"
+            },
+            {
+              "value": "base64-decode",
+              "label": "Base64 Dekodieren"
+            },
+            {
+              "value": "url-encode",
+              "label": "URL kodieren"
+            },
+            {
+              "value": "url-decode",
+              "label": "URL dekodieren"
+            },
+            {
+              "value": "hex-encode",
+              "label": "Hex kodieren"
+            },
+            {
+              "value": "hex-decode",
+              "label": "Hex dekodieren"
+            }
+          ]
+        },
+        {
+          "key": "arg",
+          "label": "Argument",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Wird von Kürzen (maximale Zeichenzahl) und Teilen (Trennzeichen, Standard Komma) verwendet."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Eingang",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.time.elapsed",
+      "label": "Verstrichene Zeit",
+      "description": "Misst die verstrichene Zeit zwischen einer \"Markierung\" und einer \"Messung\".",
+      "icon": "⏱️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "time",
+        "elapsed"
+      ],
+      "fields": [
+        {
+          "key": "mode",
+          "label": "Modus",
+          "type": "select",
+          "defaultValue": "mark",
+          "options": [
+            {
+              "value": "mark",
+              "label": "Markieren"
+            },
+            {
+              "value": "measure",
+              "label": "Messen"
+            }
+          ],
+          "description": "Markieren hält die Startzeit fest. Messen nimmt eine am Eingang angeschlossene Startzeit und gibt die Zeit seitdem aus."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Startzeit",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "startTime",
+          "label": "Startzeit",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "elapsed",
+          "label": "Verstrichen (ms)",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "seconds",
+          "label": "Sekunden",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "marked",
+          "label": "Markiert",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "boolean"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.time.now",
+      "label": "Uhr",
+      "description": "Gibt den aktuellen Zeitstempel und einzelne Datums-/Zeitkomponenten aus.",
+      "icon": "🕙",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "time",
+        "now"
+      ],
+      "fields": [
+        {
+          "key": "timeZone",
+          "label": "Zeitzone",
+          "type": "string",
+          "defaultValue": "UTC",
+          "description": "Name der IANA-Zeitzone, zum Beispiel Europe/Berlin, für die Datums- und Zeitteile. Leer bedeutet UTC."
+        }
+      ],
+      "ports": [
+        {
+          "id": "after",
+          "label": "Danach",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "ms",
+          "label": "Unix (ms)",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "iso",
+          "label": "ISO-Zeit",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "unix",
+          "label": "Unix (s)",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "year",
+          "label": "Jahr",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "month",
+          "label": "Monat",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "day",
+          "label": "Tag",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "hour",
+          "label": "Stunde",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "minute",
+          "label": "Minute",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "second",
+          "label": "Sekunde",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.time.sun",
+      "label": "Sonnenzeiten",
+      "description": "Sonnenaufgang, Sonnenuntergang, Sonnenhöchststand und Tageslänge für Ort und Datum. Auf dem Gerät berechnet; kein Netzwerk.",
+      "icon": "🌅",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "time",
+        "sun"
+      ],
+      "fields": [
+        {
+          "key": "date",
+          "label": "Datum",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Der Tag als JJJJ-MM-TT (YYYY-MM-DD). Leer verwendet heute."
+        },
+        {
+          "key": "timezone",
+          "label": "Zeitzone",
+          "type": "string",
+          "defaultValue": ""
+        }
+      ],
+      "ports": [
+        {
+          "id": "latitude",
+          "label": "Breitengrad",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "longitude",
+          "label": "Längengrad",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "date",
+          "label": "Datum",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "timezone",
+          "label": "Zeitzone",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "sunrise",
+          "label": "Sonnenaufgang (UTC)",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "sunset",
+          "label": "Sonnenuntergang (UTC)",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "solarNoon",
+          "label": "Sonnenhöchststand (UTC)",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "sunriseLocal",
+          "label": "Sonnenaufgang (lokal)",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "sunsetLocal",
+          "label": "Sonnenuntergang (lokal)",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "solarNoonLocal",
+          "label": "Sonnenhöchststand (lokal)",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "dayLength",
+          "label": "Tageslänge (s)",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "state",
+          "label": "Zustand",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.time.zone",
+      "label": "Zeitzone",
+      "description": "Rechnet eine Zeit zwischen IANA-Zeitzonen um, mit Offset, Kürzel und Sommerzeit. Wird auf dem Gerät berechnet; kein Netzwerk.",
+      "icon": "🌍",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "time",
+        "zone"
+      ],
+      "fields": [
+        {
+          "key": "time",
+          "label": "Zeit",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Die Zeit, die umgerechnet wird, zum Beispiel 2026-03-01 09:00. Sie wird in der Zone gelesen, die bei \"Zeitzone der Zeit\" steht. Leer bedeutet jetzt."
+        },
+        {
+          "key": "fromZone",
+          "label": "Zeitzone der Zeit",
+          "type": "string",
+          "defaultValue": "",
+          "description": "IANA-Zeitzone, in der die Zeit geschrieben ist, zum Beispiel Europe/Berlin. Leer bedeutet UTC."
+        },
+        {
+          "key": "toZone",
+          "label": "Umrechnen in",
+          "type": "string",
+          "defaultValue": ""
+        }
+      ],
+      "ports": [
+        {
+          "id": "time",
+          "label": "Zeit",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "fromZone",
+          "label": "Zeitzone der Zeit",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "toZone",
+          "label": "Umrechnen in",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "iso",
+          "label": "Ortszeit (ISO)",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "date",
+          "label": "Datum",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "localTime",
+          "label": "Uhrzeit",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "utc",
+          "label": "UTC",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "epoch",
+          "label": "Epoche (s)",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "offset",
+          "label": "UTC-Offset",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "offsetMinutes",
+          "label": "Offset (Min.)",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "number"
+        },
+        {
+          "id": "abbreviation",
+          "label": "Kürzel",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "isDst",
+          "label": "Sommerzeit",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "boolean"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.url.parse",
+      "label": "URL Parameter",
+      "description": "Zerlegt eine URL in Abfrageparameter, Pfad und Hash.",
+      "icon": "🔭",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "url",
+        "parse"
+      ],
+      "fields": [
+        {
+          "key": "key",
+          "label": "Param-Schlüssel",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Name eines Abfrageparameters, der zurückgegeben wird. Leer lassen, um alle Parameter als Objekt zu erhalten."
+        }
+      ],
+      "ports": [
+        {
+          "id": "url",
+          "label": "URL (optional)",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "out",
+          "label": "Wert / Alle Parameter",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "params",
+          "label": "Alle Parameter",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "object"
+        },
+        {
+          "id": "pathname",
+          "label": "Pathname",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        },
+        {
+          "id": "hash",
+          "label": "Hash",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.validate",
+      "label": "Validierung",
+      "description": "Prüft, ob Daten einem Format entsprechen: E-Mail, UUID, URL, Nummer, JSON, Telefon, Datum.",
+      "icon": "🛡️",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "validate"
+      ],
+      "fields": [
+        {
+          "key": "format",
+          "label": "Format",
+          "type": "select",
+          "defaultValue": "email",
+          "options": [
+            {
+              "value": "email",
+              "label": "E-Mail"
+            },
+            {
+              "value": "uuid",
+              "label": "UUID"
+            },
+            {
+              "value": "url",
+              "label": "URL"
+            },
+            {
+              "value": "number",
+              "label": "Nummer"
+            },
+            {
+              "value": "json",
+              "label": "JSON"
+            },
+            {
+              "value": "phone",
+              "label": "Telefon"
+            },
+            {
+              "value": "date",
+              "label": "Datum"
+            },
+            {
+              "value": "required",
+              "label": "Pflichtfeld"
+            }
+          ],
+          "description": "Wie die Eingabe aussehen muss. \"Pflichtfeld\" prüft nur, dass sie nicht leer ist."
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "label": "Wert",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "valid",
+          "label": "Gültig",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "boolean"
+        },
+        {
+          "id": "invalid",
+          "label": "Ungültig",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "boolean"
+        },
+        {
+          "id": "message",
+          "label": "Nachricht",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "string"
+        }
+      ],
+      "credentials": []
+    },
+    {
+      "typeKey": "std.variable",
+      "label": "Variable",
+      "description": "Holt oder setzt eine benannte Flow-Variable. Bleibt über Nodes hinweg in derselben Sitzung bestehen.",
+      "icon": "📌",
+      "category": "processor",
+      "runtimeKind": "compute",
+      "runsIn": [
+        "browser",
+        "cloud"
+      ],
+      "keywords": [
+        "variable"
+      ],
+      "fields": [
+        {
+          "key": "name",
+          "label": "Variablenname",
+          "type": "string",
+          "defaultValue": "myVar",
+          "description": "Name des gemeinsamen Werts. Variablen mit demselben Namen lesen und schreiben während eines Laufs denselben Wert."
+        },
+        {
+          "key": "mode",
+          "label": "Modus",
+          "type": "select",
+          "defaultValue": "get",
+          "options": [
+            {
+              "value": "get",
+              "label": "Holen"
+            },
+            {
+              "value": "set",
+              "label": "Setzen"
+            }
+          ],
+          "description": "Setzen speichert den angeschlossenen Wert und gibt ihn aus. Holen liest nur, was gespeichert ist."
+        },
+        {
+          "key": "defaultValue",
+          "label": "Standardwert",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Was ausgegeben wird, solange noch nichts gespeichert ist."
+        }
+      ],
+      "ports": [
+        {
+          "id": "value",
+          "label": "Wert (Setzen)",
+          "direction": "input",
+          "kind": "data",
+          "dataType": "any"
+        },
+        {
+          "id": "out",
+          "label": "Ausgang",
+          "direction": "output",
+          "kind": "data",
+          "dataType": "any"
+        }
+      ],
+      "credentials": []
+    }
+  ]
+}

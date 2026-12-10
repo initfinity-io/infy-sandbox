@@ -1,0 +1,22 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "fetch",
+  "name": "Fetch",
+  "nodes": [
+    {
+      "id": "get",
+      "type": "std.http",
+      "version": 1,
+      "config": {
+        "url": "https://api.example.test/status",
+        "method": "GET"
+      },
+      "needs": {
+        "net": [
+          "api.example.test"
+        ]
+      }
+    }
+  ],
+  "edges": []
+}

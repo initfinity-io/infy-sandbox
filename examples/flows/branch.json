@@ -1,0 +1,54 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "branch",
+  "name": "Branch",
+  "nodes": [
+    {
+      "id": "score",
+      "type": "std.const",
+      "version": 1,
+      "config": {
+        "value": 72
+      }
+    },
+    {
+      "id": "passing",
+      "type": "std.if",
+      "version": 1,
+      "config": {
+        "op": "gte",
+        "than": 60
+      }
+    },
+    {
+      "id": "high",
+      "type": "std.math",
+      "version": 1,
+      "config": {
+        "op": "add"
+      }
+    },
+    {
+      "id": "low",
+      "type": "std.math",
+      "version": 1,
+      "config": {
+        "op": "sub"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "passing.else",
+      "to": "low.a"
+    },
+    {
+      "from": "passing.then",
+      "to": "high.a"
+    },
+    {
+      "from": "score.out",
+      "to": "passing.in"
+    }
+  ]
+}

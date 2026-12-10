@@ -1,0 +1,20 @@
+{
+  "title": "A failing node sends its error on the error edge and skips its other outputs",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "order": [
+      "a@0.0 completed",
+      "boom@0.0 failed",
+      "handler@0.0 completed",
+      "ok@0.0 skipped"
+    ],
+    "outputs": {
+      "handler.out": {
+        "code": "bad-input",
+        "message": "nope",
+        "nodeId": "boom"
+      }
+    }
+  }
+}

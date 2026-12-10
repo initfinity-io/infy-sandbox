@@ -1,0 +1,22 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_non_retryable_code",
+  "name": "non-retryable-code",
+  "nodes": [
+    {
+      "id": "f",
+      "type": "t.failn",
+      "version": 1,
+      "config": {
+        "code": "bad-input",
+        "times": 1
+      },
+      "retry": {
+        "max": 3,
+        "backoff": "exponential",
+        "delayMs": 100
+      }
+    }
+  ],
+  "edges": []
+}

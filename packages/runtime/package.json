@@ -1,0 +1,26 @@
+{
+  "name": "@initfinity/runtime",
+  "version": "0.1.0",
+  "license": "FSL-1.1-ALv2",
+  "description": "Initfinity flow runtime: compile, reducer, driver and traces.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/initfinity-io/infy.git",
+    "directory": "packages/runtime"
+  },
+  "homepage": "https://initfinity.io",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "LICENSE", "NOTICE"],
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "scripts": { "build": "tsc -p tsconfig.build.json && node ../../scripts/release/strip-comments.mjs dist", "test": "vitest run --passWithNoTests", "check-types": "tsc --noEmit" },
+  "dependencies": { "@initfinity/flow-schema": "workspace:*", "@initfinity/node-api": "workspace:*" },
+  "devDependencies": { "@types/node": "^22.20.7", "typescript": "^5.9.3", "vitest": "^5.1.2" }
+}

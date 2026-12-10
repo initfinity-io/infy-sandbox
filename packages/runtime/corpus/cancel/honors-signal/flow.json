@@ -1,0 +1,14 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_honors_signal",
+  "name": "honors-signal",
+  "nodes": [
+    {
+      "id": "h",
+      "type": "t.hang",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": []
+}

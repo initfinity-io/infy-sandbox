@@ -1,0 +1,19 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_canonical_json_number_format",
+  "name": "canonical-json-number-format",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": {
+          "b": 2,
+          "a": 1.0
+        }
+      }
+    }
+  ],
+  "edges": []
+}

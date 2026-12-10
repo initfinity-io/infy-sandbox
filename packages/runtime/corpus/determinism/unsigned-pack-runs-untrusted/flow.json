@@ -1,0 +1,14 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_unsigned_pack_runs_untrusted",
+  "name": "unsigned-pack-runs-untrusted",
+  "nodes": [
+    {
+      "id": "x",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": []
+}

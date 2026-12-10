@@ -1,0 +1,35 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_run_output_limit",
+  "name": "run-output-limit",
+  "nodes": [
+    {
+      "id": "b0",
+      "type": "t.big",
+      "version": 1,
+      "config": {
+        "bytes": 1500000,
+        "fill": "0"
+      }
+    },
+    {
+      "id": "b1",
+      "type": "t.big",
+      "version": 1,
+      "config": {
+        "bytes": 1500000,
+        "fill": "1"
+      }
+    },
+    {
+      "id": "b2",
+      "type": "t.big",
+      "version": 1,
+      "config": {
+        "bytes": 1500000,
+        "fill": "2"
+      }
+    }
+  ],
+  "edges": []
+}

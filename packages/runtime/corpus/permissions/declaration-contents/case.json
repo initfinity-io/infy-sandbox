@@ -1,0 +1,34 @@
+{
+  "title": "plan.declaration is the sorted union of needs, hosts, credentials",
+  "flow": "flow.json",
+  "host": {
+    "permissions": {
+      "exec": true,
+      "net": [
+        "api.example.com"
+      ],
+      "credentials": {
+        "api": "s3cr3t"
+      }
+    }
+  },
+  "expect": {
+    "status": "succeeded",
+    "declaration": {
+      "needs": [
+        "exec",
+        "net",
+        "secrets"
+      ],
+      "hosts": [
+        "api.example.com"
+      ],
+      "credentials": [
+        "api"
+      ],
+      "executors": [
+        "quickjs"
+      ]
+    }
+  }
+}

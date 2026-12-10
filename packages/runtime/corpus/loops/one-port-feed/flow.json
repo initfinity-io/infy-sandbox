@@ -1,0 +1,44 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_one_port_feed",
+  "name": "one-port-feed",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 0
+      }
+    },
+    {
+      "id": "inc",
+      "type": "t.inc",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "gate",
+      "type": "t.lt",
+      "version": 1,
+      "config": {
+        "n": 3
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "inc.in"
+    },
+    {
+      "from": "inc.out",
+      "to": "gate.in"
+    },
+    {
+      "from": "gate.again",
+      "to": "inc.in",
+      "kind": "loop"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "A node that returns a different result on replay fails the run with IF4101",
+  "flow": "flow.json",
+  "host": {
+    "replay": true
+  },
+  "expect": {
+    "status": "failed",
+    "error": {
+      "node": "flaky",
+      "slug": "replay-divergence",
+      "code": "IF4101"
+    },
+    "exit": 10
+  }
+}

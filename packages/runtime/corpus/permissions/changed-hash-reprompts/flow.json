@@ -1,0 +1,21 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_changed_hash_reprompts",
+  "name": "changed-hash-reprompts",
+  "nodes": [
+    {
+      "id": "f",
+      "type": "t.fetch",
+      "version": 1,
+      "config": {
+        "url": "https://api.example.com/v1"
+      },
+      "needs": {
+        "net": [
+          "api.example.com"
+        ]
+      }
+    }
+  ],
+  "edges": []
+}

@@ -1,0 +1,61 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_two_loop_edges_in_cycle",
+  "name": "two-loop-edges-in-cycle",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 0
+      }
+    },
+    {
+      "id": "a",
+      "type": "t.inc",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "b",
+      "type": "t.lt",
+      "version": 1,
+      "config": {
+        "n": 3
+      }
+    },
+    {
+      "id": "c",
+      "type": "t.lt",
+      "version": 1,
+      "config": {
+        "n": 3
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "a.in"
+    },
+    {
+      "from": "a.out",
+      "to": "b.in"
+    },
+    {
+      "from": "b.done",
+      "to": "c.in"
+    },
+    {
+      "from": "b.again",
+      "to": "a.in",
+      "kind": "loop"
+    },
+    {
+      "from": "c.again",
+      "to": "a.in",
+      "kind": "loop"
+    }
+  ]
+}

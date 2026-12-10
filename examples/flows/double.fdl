@@ -1,0 +1,7 @@
+#fdl 1
+flow "Double"
+
+n(std.const) value=21
+twice(std.code) inputs=`["n:number"]` outputs=`["result:number"]` source="return { result: inputs.n * 2 };"
+
+n.out -> twice.n

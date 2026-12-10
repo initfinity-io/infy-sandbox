@@ -1,0 +1,13 @@
+{
+  "title": "Previews keep the last three per activation and count against the blob budget",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual"
+  },
+  "expect": {
+    "status": "succeeded",
+    "previewsRetained": 3,
+    "previewCount": 6,
+    "blobBudgetCharged": true
+  }
+}

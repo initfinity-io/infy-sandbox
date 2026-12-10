@@ -1,0 +1,17 @@
+{
+  "title": "A cached value whose bytes fail hash verification is a miss",
+  "flow": "flow.json",
+  "host": {
+    "runs": 2,
+    "corruptCacheBetweenRuns": true
+  },
+  "expect": {
+    "status": "succeeded",
+    "executions": {
+      "c": 2
+    },
+    "secondRun": {
+      "cached": []
+    }
+  }
+}

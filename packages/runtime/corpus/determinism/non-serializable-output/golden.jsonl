@@ -1,0 +1,4 @@
+{"planHash":"sha256:2d7e072c574ca58861270e4390f4a3b5a99f0778835a1ed5ec492f399d44a486","seed":1,"type":"RunStarted"}
+{"activation":"x@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"x@0.0","error":{"code":"IF2002","message":"The value at $.out is a function, which cannot cross a node boundary.","slug":"non-serializable-output"},"type":"NodeFailed"}
+{"error":{"code":"IF2002","message":"The value at $.out is a function, which cannot cross a node boundary.","node":"x","slug":"non-serializable-output"},"status":"failed","type":"RunFinished"}

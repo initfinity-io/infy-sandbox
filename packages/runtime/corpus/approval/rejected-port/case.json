@@ -1,0 +1,29 @@
+{
+  "title": "Reject routes to rejected",
+  "flow": "flow.json",
+  "resume": [
+    {
+      "activation": "a@0.0",
+      "answer": "reject",
+      "by": "user:1"
+    }
+  ],
+  "expect": {
+    "status": "suspended",
+    "exit": 11,
+    "awaiting": [
+      "a@0.0"
+    ],
+    "afterResume": {
+      "status": "succeeded",
+      "exit": 0,
+      "outputs": {
+        "no.out": 101
+      },
+      "skipped": [
+        "ok",
+        "to"
+      ]
+    }
+  }
+}

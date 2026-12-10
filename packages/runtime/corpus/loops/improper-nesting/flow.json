@@ -1,0 +1,85 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_improper_nesting",
+  "name": "improper-nesting",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 0
+      }
+    },
+    {
+      "id": "a",
+      "type": "t.inc",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "b",
+      "type": "t.inc",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "c",
+      "type": "t.inc",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "ga",
+      "type": "t.lt",
+      "version": 1,
+      "config": {
+        "n": 3
+      }
+    },
+    {
+      "id": "gc",
+      "type": "t.lt",
+      "version": 1,
+      "config": {
+        "n": 3
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "a.in"
+    },
+    {
+      "from": "a.out",
+      "to": "b.in"
+    },
+    {
+      "from": "b.out",
+      "to": "ga.in"
+    },
+    {
+      "from": "ga.again",
+      "to": "a.in",
+      "kind": "loop"
+    },
+    {
+      "from": "ga.done",
+      "to": "c.in"
+    },
+    {
+      "from": "b.out",
+      "to": "c.in"
+    },
+    {
+      "from": "c.out",
+      "to": "gc.in"
+    },
+    {
+      "from": "gc.again",
+      "to": "b.in",
+      "kind": "loop"
+    }
+  ]
+}

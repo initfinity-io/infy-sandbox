@@ -1,0 +1,14 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_timers_absent",
+  "name": "timers-absent",
+  "nodes": [
+    {
+      "id": "x",
+      "type": "t.timer",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": []
+}

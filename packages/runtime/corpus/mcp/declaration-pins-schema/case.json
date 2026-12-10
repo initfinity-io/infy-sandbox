@@ -1,0 +1,52 @@
+{
+  "title": "The declaration pins each tool by name and schema hash",
+  "flow": "flow.json",
+  "host": {
+    "mcp": {
+      "docs": {
+        "tools": {
+          "search": {
+            "description": "Search",
+            "inputSchema": {
+              "type": "object"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "hit"
+                }
+              ],
+              "isError": false
+            }
+          }
+        }
+      }
+    },
+    "permissions": {
+      "hosts": [
+        "mcp.example.test"
+      ],
+      "mcp": [
+        "docs"
+      ]
+    }
+  },
+  "expect": {
+    "status": "succeeded",
+    "declaration": {
+      "mcp": [
+        {
+          "server": "docs",
+          "endpoint": "https://mcp.example.test/",
+          "tools": [
+            {
+              "name": "search",
+              "schemaHashPresent": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

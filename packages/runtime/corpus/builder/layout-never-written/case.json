@@ -1,0 +1,13 @@
+{
+  "title": "The builder never writes the layout file",
+  "flow": "flow.json",
+  "host": {
+    "command": "build",
+    "layoutFile": true
+  },
+  "expect": {
+    "build": {
+      "layoutFileUnchanged": true
+    }
+  }
+}

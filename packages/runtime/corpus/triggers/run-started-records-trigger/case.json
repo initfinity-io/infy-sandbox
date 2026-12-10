@@ -1,0 +1,25 @@
+{
+  "title": "A fired trigger is recorded in RunStarted and maps its payload onto inputs",
+  "flow": "flow.json",
+  "host": {
+    "fire": [
+      {
+        "trigger": "t1",
+        "payload": {
+          "n": 3
+        }
+      }
+    ]
+  },
+  "expect": {
+    "status": "succeeded",
+    "runStarted": {
+      "trigger": {
+        "id": "t1",
+        "kind": "webhook",
+        "hasFiredAt": true,
+        "hasPayloadHash": true
+      }
+    }
+  }
+}

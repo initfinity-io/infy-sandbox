@@ -1,0 +1,17 @@
+{
+  "title": "Cycle detection gives the same IF1101 whatever the node and edge order",
+  "flow": "flow.json",
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1101",
+        "severity": "error"
+      }
+    ],
+    "invariant": {
+      "permuteNodesAndEdges": true,
+      "sameDiagnostics": true
+    }
+  }
+}

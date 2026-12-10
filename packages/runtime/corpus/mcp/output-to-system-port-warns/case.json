@@ -1,0 +1,44 @@
+{
+  "title": "An mcp.call output wired to an llm system port is a lint warning",
+  "flow": "flow.json",
+  "host": {
+    "mcp": {
+      "docs": {
+        "tools": {
+          "search": {
+            "description": "Search",
+            "inputSchema": {
+              "type": "object"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "hit"
+                }
+              ],
+              "isError": false
+            }
+          }
+        }
+      }
+    },
+    "permissions": {
+      "hosts": [
+        "mcp.example.test"
+      ],
+      "mcp": [
+        "docs"
+      ]
+    }
+  },
+  "expect": {
+    "status": "succeeded",
+    "diagnostics": [
+      {
+        "severity": "warning",
+        "code": "IF1405"
+      }
+    ]
+  }
+}

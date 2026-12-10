@@ -1,0 +1,6 @@
+{"planHash":"sha256:8c9cd9a70493f83e3a86f8f96429d5431d30b6881952c377556ec790a6db9742","seed":1,"type":"RunStarted"}
+{"activation":"seed@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"seed@0.0","outputs":{"out":1},"type":"NodeCompleted"}
+{"activation":"a@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"a@0.0","kind":"approve","prompt":{"body":"token [redacted]","kind":"approve","promptHash":"sha256:9819c52323a9c42de1361dcb3cd9f0f9f2fc86ac5024986481a393dd494d2527","title":"Deploy with [redacted]?"},"type":"NodeSuspended"}
+{"awaiting":["a@0.0"],"status":"suspended","type":"RunFinished"}

@@ -1,0 +1,37 @@
+{
+  "name": "@initfinity/flow-schema",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "Types, JSON Schema and structural validation for the initfinity.flow/1 format. No runtime dependency.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/initfinity-io/infy.git",
+    "directory": "packages/flow-schema"
+  },
+  "homepage": "https://initfinity.io",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "flow.schema.json", "LICENSE", "NOTICE"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./flow.schema.json": "./flow.schema.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ../../scripts/release/strip-comments.mjs dist",
+    "generate": "node scripts/generate.mjs",
+    "test": "vitest run",
+    "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

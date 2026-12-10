@@ -1,0 +1,35 @@
+{
+  "title": "Overflow drop discards fires over the max",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "fire": [
+      {
+        "trigger": "t1",
+        "payload": {
+          "i": 0
+        }
+      },
+      {
+        "trigger": "t1",
+        "payload": {
+          "i": 1
+        }
+      },
+      {
+        "trigger": "t1",
+        "payload": {
+          "i": 2
+        }
+      }
+    ]
+  },
+  "expect": {
+    "decisions": [
+      "started",
+      "dropped",
+      "dropped"
+    ],
+    "runsStarted": 1
+  }
+}

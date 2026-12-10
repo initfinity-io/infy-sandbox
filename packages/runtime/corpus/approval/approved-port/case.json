@@ -1,0 +1,33 @@
+{
+  "title": "Approve routes to approved; the others are skipped",
+  "flow": "flow.json",
+  "resume": [
+    {
+      "activation": "a@0.0",
+      "answer": "approve",
+      "by": "user:1"
+    }
+  ],
+  "expect": {
+    "status": "suspended",
+    "exit": 11,
+    "awaiting": [
+      "a@0.0"
+    ],
+    "prompt": {
+      "kind": "approve",
+      "title": "Ship?"
+    },
+    "afterResume": {
+      "status": "succeeded",
+      "exit": 0,
+      "outputs": {
+        "ok.out": 11
+      },
+      "skipped": [
+        "no",
+        "to"
+      ]
+    }
+  }
+}

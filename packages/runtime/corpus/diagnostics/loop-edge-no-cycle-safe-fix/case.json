@@ -1,0 +1,32 @@
+{
+  "title": "A loop edge that closes no cycle is IF1102 with a safe fix that drops kind",
+  "flow": "flow.json",
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1102",
+        "severity": "error",
+        "fixes": [
+          {
+            "safe": true,
+            "patch": [
+              {
+                "op": "remove",
+                "path": "/edges/0/kind"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checkFix": {
+      "applied": [
+        "IF1102"
+      ],
+      "after": {
+        "status": "succeeded"
+      }
+    }
+  }
+}

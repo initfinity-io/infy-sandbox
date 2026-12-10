@@ -1,0 +1,23 @@
+{
+  "title": "Diamond joins both branches; same order at concurrency 1 and 4",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "order": [
+      "a@0.0 completed",
+      "l@0.0 completed",
+      "r@0.0 completed",
+      "j@0.0 completed"
+    ],
+    "outputs": {
+      "j.out": 32
+    },
+    "invariant": {
+      "concurrency": [
+        1,
+        4
+      ],
+      "sameLog": true
+    }
+  }
+}

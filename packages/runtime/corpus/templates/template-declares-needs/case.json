@@ -1,0 +1,10 @@
+{
+  "title": "A template declares every need it uses",
+  "flow": "flow.json",
+  "host": {
+    "over": "official-templates"
+  },
+  "expect": {
+    "invariant": "declaration.needs equals the union of node needs for each template"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Eight parallel branches give identical logs at concurrency 1 and 4",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "j.out": 36
+    },
+    "invariant": {
+      "concurrency": [
+        1,
+        4
+      ],
+      "sameLog": true
+    }
+  }
+}

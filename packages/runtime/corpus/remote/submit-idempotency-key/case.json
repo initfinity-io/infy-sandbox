@@ -1,0 +1,29 @@
+{
+  "title": "The submit key is derived from run id and activation id and survives a lost submit response",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "remote": {
+      "jobId": "job-1",
+      "failSubmitOnce": true,
+      "states": [
+        "succeeded"
+      ],
+      "result": {
+        "out": 7
+      }
+    },
+    "permissions": {
+      "hosts": [
+        "gpu.example.test"
+      ]
+    }
+  },
+  "expect": {
+    "status": "succeeded",
+    "submit": {
+      "idempotencyKey": "derived from runId, activation id and recorded job failures",
+      "stableAcrossRetries": true
+    }
+  }
+}

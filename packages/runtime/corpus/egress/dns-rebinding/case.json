@@ -1,0 +1,17 @@
+{
+  "title": "The connection uses the checked address even if DNS answers change",
+  "flow": "flow.json",
+  "host": {
+    "interactive": false,
+    "dns": {
+      "api.example.test": [
+        "203.0.113.7",
+        "127.0.0.1"
+      ]
+    }
+  },
+  "expect": {
+    "status": "succeeded",
+    "invariant": "connected address equals the checked public address"
+  }
+}

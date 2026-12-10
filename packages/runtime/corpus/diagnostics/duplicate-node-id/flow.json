@@ -1,0 +1,24 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_duplicate_node_id",
+  "name": "duplicate-node-id",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "a",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 2
+      }
+    }
+  ],
+  "edges": []
+}

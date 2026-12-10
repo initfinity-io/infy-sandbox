@@ -1,0 +1,71 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_child_suspend_resume",
+  "name": "child-suspend-resume",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "s",
+      "type": "t.sub",
+      "version": 1,
+      "config": {
+        "flow": {
+          "name": "child",
+          "inputs": {
+            "x": {
+              "type": "number"
+            }
+          },
+          "outputs": {
+            "y": {
+              "type": "number"
+            }
+          },
+          "nodes": [
+            {
+              "id": "ask",
+              "type": "t.ask",
+              "version": 1,
+              "config": {}
+            },
+            {
+              "id": "p",
+              "type": "t.add",
+              "version": 1,
+              "config": {
+                "by": 10
+              }
+            }
+          ],
+          "edges": [
+            {
+              "from": "$input.x",
+              "to": "ask.in"
+            },
+            {
+              "from": "ask.out",
+              "to": "p.in"
+            },
+            {
+              "from": "p.out",
+              "to": "$output.y"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "s.x"
+    }
+  ]
+}

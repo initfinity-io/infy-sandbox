@@ -1,0 +1,14 @@
+{
+  "title": "A run resumed after a crash continues from the recorded attempt count",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "crashAfterEvent": "NodeRetried 1"
+  },
+  "expect": {
+    "status": "succeeded",
+    "attempts": {
+      "f@0.0": 3
+    }
+  }
+}

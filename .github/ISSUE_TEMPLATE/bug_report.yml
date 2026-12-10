@@ -1,0 +1,42 @@
+name: Bug report
+description: Something in the CLI, SDK, FDL tools, catalog or VS Code extension does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Do not include secrets, tokens (`infy_...`) or personal data. For security problems, use the private reporting link on the issue chooser instead.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `initfinity --version`
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and install method
+      placeholder: macOS 15 arm64, installed with npm
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The exact command, and a minimal `.fdl` file if one is involved.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or error message
+      description: Add `--json` output if it helps.
+      render: shell

@@ -1,0 +1,23 @@
+{
+  "title": "A mock substitutes a node by id and is listed in the report",
+  "flow": "flow.json",
+  "host": {
+    "command": "test",
+    "mocks": [
+      {
+        "node": "add",
+        "output": {
+          "out": 9
+        }
+      }
+    ]
+  },
+  "expect": {
+    "testResult": "pass",
+    "report": {
+      "substitutions": [
+        "add"
+      ]
+    }
+  }
+}

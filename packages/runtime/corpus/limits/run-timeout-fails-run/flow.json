@@ -1,0 +1,16 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_run_timeout_fails_run",
+  "name": "run-timeout-fails-run",
+  "nodes": [
+    {
+      "id": "h",
+      "type": "t.hang",
+      "version": 1,
+      "config": {
+        "ignoreSignal": true
+      }
+    }
+  ],
+  "edges": []
+}

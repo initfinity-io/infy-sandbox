@@ -1,0 +1,7 @@
+#fdl 1
+flow "Approval"
+
+draft(std.const) value="ready to ship"
+gate(std.approve) title="Ship it?"
+
+draft.out -> gate.in

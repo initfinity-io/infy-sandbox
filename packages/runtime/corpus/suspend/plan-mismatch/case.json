@@ -1,0 +1,27 @@
+{
+  "title": "Resuming against a changed plan fails with plan-mismatch",
+  "flow": "flow.json",
+  "resume": [
+    {
+      "activation": "ask@0.0",
+      "answer": 5
+    }
+  ],
+  "host": {
+    "patchBeforeResume": [
+      {
+        "op": "replace",
+        "path": "/nodes/2/config/by",
+        "value": 20
+      }
+    ]
+  },
+  "expect": {
+    "status": "suspended",
+    "exit": 11,
+    "afterResume": {
+      "slug": "plan-mismatch",
+      "code": "IF4201"
+    }
+  }
+}

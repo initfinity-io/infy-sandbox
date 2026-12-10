@@ -1,0 +1,22 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_exponential_backoff",
+  "name": "exponential-backoff",
+  "nodes": [
+    {
+      "id": "f",
+      "type": "t.failn",
+      "version": 1,
+      "config": {
+        "code": "net-error",
+        "times": 2
+      },
+      "retry": {
+        "max": 3,
+        "backoff": "exponential",
+        "delayMs": 100
+      }
+    }
+  ],
+  "edges": []
+}

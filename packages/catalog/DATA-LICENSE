@@ -1,0 +1,113 @@
+Initfinity Catalog Data License, version 1.0
+
+Copyright 2026 Magos Holdings, LLC ("Licensor")
+
+This license covers the catalog data: the generated files in the "data"
+directory of this package and of the initfinity package (for example
+catalog.json and catalog.de.json), the same data embedded in the Initfinity
+binaries, and the same data served by the Initfinity API. It covers node
+names, labels, descriptions, keywords, field and port definitions, examples
+and translations (the "Catalog Data"). It does not cover the source code in
+this package, which is licensed under the Apache License, Version 2.0 (see
+LICENSE). It does not cover the Initfinity hosted service, its engine or its
+node implementations, none of which are part of the Catalog Data.
+
+1. What you may do
+
+You may, free of charge, use, copy, cache, display, quote and redistribute
+the Catalog Data, unmodified or with the changes described below, for any of
+these purposes:
+
+(a) Using it in, or alongside, tools that create, read, validate, format,
+    explain, analyse, document or run Initfinity flows. Examples: command
+    line tools, editors and language servers, linters, CI checks,
+    documentation generators, code generators, test tools, and software that
+    talks to the Initfinity API.
+(b) Letting an AI model or coding agent read the Catalog Data as context or
+    through a tool, so that it can help you or your users write, check or
+    explain Initfinity flows.
+(c) Showing parts of it (a node's name, description or ports, for example) in
+    your own documentation, tutorials, articles, plugins and extensions,
+    where the purpose is to help people use Initfinity.
+(d) Publishing a plugin or catalog extension that refers to Initfinity nodes
+    by their typeKey, and shipping the slice of the Catalog Data it needs in
+    order to work.
+(e) Redistributing a complete, unmodified copy together with a tool covered
+    by (a), if you keep this license file and the notices with it.
+
+You may make changes needed to use the data in the ways above, such as
+converting the format, filtering to the entries you need, or adding your own
+fields. If you redistribute changed data, say that it has been changed.
+
+2. What you may not do
+
+You may not use the Catalog Data, in whole or in a substantial part, to:
+
+(a) build, populate, document or market a product or service that competes
+    with Initfinity, including a workflow, automation or flow-building
+    product that offers the same or substantially the same set of nodes;
+(b) copy, reproduce or imitate the Initfinity node library, its structure or
+    its wording in another product;
+(c) train, fine-tune or evaluate a machine learning model that is offered to
+    others, except that a model may read the data as described in section
+    1(b) without being trained on it;
+(d) publish it as a standalone dataset, mirror, API or search service, other
+    than a complete unmodified copy shipped with a tool as described in
+    section 1(e).
+
+You may not remove or alter copyright, license or attribution notices, or
+suggest that Licensor endorses you or your product.
+
+3. Interoperability
+
+Nothing in this license stops you from writing a program that is compatible
+with Initfinity, from reading and writing flow files in the formats that the
+Apache-2.0 packages define, or from using facts that you are free to use
+under applicable law, such as the existence and the format of a node's
+typeKey. This license applies to the Catalog Data as a work of authorship and
+as a database, and only where the law gives Licensor rights in it.
+
+4. Attribution
+
+Keep this license and the NOTICE file with any copy you redistribute. When
+you quote Catalog Data in documentation or a tool, a line such as "Node data
+from Initfinity (https://initfinity.io), used under the Initfinity Catalog
+Data License" is enough.
+
+5. Trademarks
+
+This license does not grant any right to the names, logos or other marks of
+Initfinity or Licensor. You may use the name "Initfinity" only to say
+truthfully that your tool works with Initfinity.
+
+6. Your use of the hosted service
+
+This license covers the data only. Use of the hosted Initfinity service,
+including the API that serves the Catalog Data, is governed by the Initfinity
+Terms of Service (https://initfinity.io/terms), which also apply to automated
+access.
+
+7. Ending the license
+
+Your rights under this license end automatically if you breach it. They come
+back if you stop the breach within 30 days after you learn of it, unless you
+have breached it before. Licensor may also end the license for a particular
+person who uses the data in a way that section 2 forbids. Sections 5, 8 and 9
+survive the end of the license.
+
+8. No warranty, limited liability
+
+The Catalog Data is provided "as is" without warranty of any kind, express or
+implied, including accuracy, completeness, merchantability, fitness for a
+particular purpose and non-infringement. To the extent the law allows,
+Licensor is not liable for any damages arising out of the use of the Catalog
+Data.
+
+9. General
+
+This license is governed by the laws of the State of Arkansas, United States,
+without regard to conflict-of-law rules. If a provision is unenforceable, the
+rest stays in force. Licensor may publish new versions of this license; a copy
+you already have stays under the version that came with it.
+
+Questions: legal@initfinity.io

@@ -1,0 +1,33 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_activation_limit_not_silent",
+  "name": "activation-limit-not-silent",
+  "nodes": [
+    {
+      "id": "s",
+      "type": "t.stream",
+      "version": 1,
+      "config": {
+        "items": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "p",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "s.out",
+      "to": "p.in"
+    }
+  ]
+}

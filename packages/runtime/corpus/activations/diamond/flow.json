@@ -1,0 +1,55 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_diamond",
+  "name": "diamond",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "l",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 10
+      }
+    },
+    {
+      "id": "r",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 20
+      }
+    },
+    {
+      "id": "j",
+      "type": "t.sum",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "a.out",
+      "to": "l.in"
+    },
+    {
+      "from": "a.out",
+      "to": "r.in"
+    },
+    {
+      "from": "l.out",
+      "to": "j.items"
+    },
+    {
+      "from": "r.out",
+      "to": "j.items"
+    }
+  ]
+}

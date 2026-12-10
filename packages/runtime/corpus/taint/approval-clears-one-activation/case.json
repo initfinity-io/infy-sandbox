@@ -1,0 +1,35 @@
+{
+  "title": "Interactive approval clears taint for that sink activation only",
+  "flow": "flow.json",
+  "resume": [
+    {
+      "activation": "x@0.0",
+      "answer": "approve"
+    }
+  ],
+  "host": {
+    "interactive": true,
+    "permissions": {
+      "exec": true
+    }
+  },
+  "expect": {
+    "status": "suspended",
+    "awaiting": [
+      "x@0.0"
+    ],
+    "prompt": {
+      "kind": "taint",
+      "sink": "exec",
+      "path": [
+        "m",
+        "x"
+      ]
+    },
+    "afterResume": {
+      "status": "succeeded",
+      "exit": 0
+    },
+    "invariant": "the trace records taint.cleared on x@0.0; replay does not re-ask"
+  }
+}

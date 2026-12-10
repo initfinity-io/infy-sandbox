@@ -1,0 +1,17 @@
+{
+  "title": "Bytes held across the run over the cap fail the run with output-limit",
+  "flow": "flow.json",
+  "host": {
+    "limits": {
+      "runBytes": 4000000
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "exit": 10,
+    "error": {
+      "slug": "output-limit",
+      "code": "IF3003"
+    }
+  }
+}

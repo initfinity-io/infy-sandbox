@@ -1,0 +1,14 @@
+{
+  "title": "A node with every input skipped is recorded skipped and skips its outputs",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "order": [
+      "v@0.0 completed",
+      "sel@0.0 completed",
+      "a@0.0 skipped",
+      "b@0.0 skipped"
+    ],
+    "outputs": {}
+  }
+}

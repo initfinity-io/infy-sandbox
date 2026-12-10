@@ -1,0 +1,59 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_wave_join_same_wave",
+  "name": "wave-join-same-wave",
+  "nodes": [
+    {
+      "id": "s",
+      "type": "t.stream",
+      "version": 1,
+      "config": {
+        "items": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "l",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 10
+      }
+    },
+    {
+      "id": "r",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 20
+      }
+    },
+    {
+      "id": "j",
+      "type": "t.sum",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "s.out",
+      "to": "l.in"
+    },
+    {
+      "from": "s.out",
+      "to": "r.in"
+    },
+    {
+      "from": "l.out",
+      "to": "j.items"
+    },
+    {
+      "from": "r.out",
+      "to": "j.items"
+    }
+  ]
+}

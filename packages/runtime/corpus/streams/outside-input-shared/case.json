@@ -1,0 +1,24 @@
+{
+  "title": "A slice node takes outside inputs shared across every wave",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "j.out": 103
+    },
+    "invariant": {
+      "concurrency": [
+        1,
+        4
+      ],
+      "sameLog": true,
+      "deliveries": {
+        "j.out": [
+          101,
+          102,
+          103
+        ]
+      }
+    }
+  }
+}

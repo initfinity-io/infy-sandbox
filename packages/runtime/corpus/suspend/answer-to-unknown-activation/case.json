@@ -1,0 +1,22 @@
+{
+  "title": "An answer for an activation that is not awaiting is rejected with IF4302",
+  "flow": "flow.json",
+  "resume": [
+    {
+      "activation": "seed@0.0",
+      "answer": 5
+    }
+  ],
+  "expect": {
+    "status": "suspended",
+    "exit": 11,
+    "awaiting": [
+      "ask@0.0"
+    ],
+    "afterResume": {
+      "error": {
+        "code": "IF4302"
+      }
+    }
+  }
+}

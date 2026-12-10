@@ -1,0 +1,33 @@
+{
+  "title": "The endpoint host appears in declaration.hosts",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "remote": {
+      "jobId": "job-1",
+      "states": [
+        "running",
+        "succeeded"
+      ],
+      "result": {
+        "out": 7
+      }
+    },
+    "permissions": {
+      "hosts": [
+        "gpu.example.test"
+      ]
+    }
+  },
+  "expect": {
+    "status": "succeeded",
+    "declaration": {
+      "hosts": [
+        "gpu.example.test"
+      ]
+    },
+    "outputs": {
+      "after.out": 7
+    }
+  }
+}

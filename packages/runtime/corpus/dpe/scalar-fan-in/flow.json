@@ -1,0 +1,41 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_fanin",
+  "name": "fanin",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "b",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 2
+      }
+    },
+    {
+      "id": "s",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "a.out",
+      "to": "s.in"
+    },
+    {
+      "from": "b.out",
+      "to": "s.in"
+    }
+  ]
+}

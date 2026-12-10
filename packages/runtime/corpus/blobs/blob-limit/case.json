@@ -1,0 +1,17 @@
+{
+  "title": "Exceeding the per-run blob budget throws blob-limit",
+  "flow": "flow.json",
+  "host": {
+    "limits": {
+      "blobBytes": 1000
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "error": {
+      "node": "a",
+      "slug": "blob-limit",
+      "code": "IF3004"
+    }
+  }
+}

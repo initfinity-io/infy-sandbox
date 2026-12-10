@@ -1,0 +1,18 @@
+{
+  "title": "A builder that generates random or order-dependent ids is refused",
+  "flow": "flow.json",
+  "host": {
+    "command": "build",
+    "source": "auto-ids"
+  },
+  "expect": {
+    "build": {
+      "ok": false
+    },
+    "diagnostics": [
+      {
+        "severity": "error"
+      }
+    ]
+  }
+}

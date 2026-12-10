@@ -1,0 +1,14 @@
+{
+  "title": "No more than maxConcurrentWaves waves run at once; emit waits for admission",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual"
+  },
+  "expect": {
+    "status": "succeeded",
+    "invariant": {
+      "maxActiveWaves": 2,
+      "stalled": false
+    }
+  }
+}

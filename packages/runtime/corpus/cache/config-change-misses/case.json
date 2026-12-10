@@ -1,0 +1,26 @@
+{
+  "title": "Changing node config changes the key and misses",
+  "flow": "flow.json",
+  "host": {
+    "runs": 2,
+    "secondRunPatch": [
+      {
+        "op": "replace",
+        "path": "/nodes/1/config/by",
+        "value": 5
+      }
+    ]
+  },
+  "expect": {
+    "status": "succeeded",
+    "executions": {
+      "c": 2
+    },
+    "secondRun": {
+      "cached": [],
+      "outputs": {
+        "c.out": 6
+      }
+    }
+  }
+}

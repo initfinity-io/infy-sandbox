@@ -1,0 +1,21 @@
+{
+  "title": "A deployed flow keeps its pins until redeployed with a new bundle",
+  "flow": "flow.json",
+  "host": {
+    "command": "upgrade",
+    "confirm": true,
+    "deployed": true,
+    "packs": {
+      "t.add": {
+        "current": "1.0.0",
+        "candidate": "1.2.0"
+      }
+    }
+  },
+  "expect": {
+    "deployedPins": {
+      "t.add": "1.0.0"
+    },
+    "unchangedAfterUpgrade": true
+  }
+}

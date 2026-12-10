@@ -1,0 +1,22 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_resume_mid_attempt",
+  "name": "resume-mid-attempt",
+  "nodes": [
+    {
+      "id": "f",
+      "type": "t.failn",
+      "version": 1,
+      "config": {
+        "code": "net-error",
+        "times": 2
+      },
+      "retry": {
+        "max": 3,
+        "backoff": "fixed",
+        "delayMs": 100
+      }
+    }
+  ],
+  "edges": []
+}

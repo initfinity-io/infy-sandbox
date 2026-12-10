@@ -1,0 +1,39 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_large_payload_is_blob",
+  "name": "large-payload-is-blob",
+  "triggers": [
+    {
+      "id": "t1",
+      "kind": "webhook",
+      "config": {
+        "method": "POST",
+        "path": "/in"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "add",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "add.in"
+    }
+  ]
+}

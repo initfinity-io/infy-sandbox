@@ -1,0 +1,15 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_node_timeout",
+  "name": "node-timeout",
+  "nodes": [
+    {
+      "id": "h",
+      "type": "t.hang",
+      "version": 1,
+      "config": {},
+      "timeoutMs": 1000
+    }
+  ],
+  "edges": []
+}

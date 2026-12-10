@@ -1,0 +1,16 @@
+{
+  "format": "initfinity.flow/99",
+  "id": "c_unknown_format",
+  "name": "unknown-format",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    }
+  ],
+  "edges": []
+}

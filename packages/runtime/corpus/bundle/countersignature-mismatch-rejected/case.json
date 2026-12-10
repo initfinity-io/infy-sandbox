@@ -1,0 +1,14 @@
+{
+  "title": "A pack with a bad countersignature is rejected with IF5301",
+  "flow": "flow.json",
+  "host": {
+    "command": "deploy",
+    "tamper": "countersignature"
+  },
+  "expect": {
+    "deploy": {
+      "accepted": false,
+      "code": "IF5301"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Exceeding the per-node activation limit fails the node with IF3001",
+  "flow": "flow.json",
+  "host": {
+    "limits": {
+      "activationsPerNode": 3
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "error": {
+      "node": "p",
+      "slug": "activation-limit",
+      "code": "IF3001"
+    }
+  }
+}

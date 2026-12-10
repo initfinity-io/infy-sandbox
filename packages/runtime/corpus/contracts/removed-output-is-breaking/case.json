@@ -1,0 +1,39 @@
+{
+  "title": "Removing an output without a major bump is IF1402",
+  "flow": "flow.json",
+  "host": {
+    "command": "check --against",
+    "previous": {
+      "version": "1.0.0",
+      "inputs": {
+        "x": {
+          "type": "number"
+        }
+      },
+      "outputs": {
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "patch": [
+      {
+        "op": "remove",
+        "path": "/outputs/y"
+      }
+    ]
+  },
+  "expect": {
+    "check": {
+      "against": "prev",
+      "breaking": true,
+      "requiresMajor": true
+    },
+    "diagnostics": [
+      {
+        "code": "IF1402",
+        "severity": "error"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "node": "v26.13.0",
+  "platform": "linux-x64",
+  "results": {
+    "schedulerMsPerNode": 0.1581,
+    "quickjsMsPerCall_none": 1.1161,
+    "quickjsMsPerCall_worker": 1.4021,
+    "compile10kMs": 118.2,
+    "coldStartMs": 291
+  }
+}

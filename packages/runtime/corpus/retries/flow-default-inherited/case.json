@@ -1,0 +1,18 @@
+{
+  "title": "A flow default retry is inherited and a node can override it",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual"
+  },
+  "expect": {
+    "status": "failed",
+    "attempts": {
+      "a@0.0": 2,
+      "b@0.0": 1
+    },
+    "order": [
+      "a@0.0 completed",
+      "b@0.0 failed"
+    ]
+  }
+}

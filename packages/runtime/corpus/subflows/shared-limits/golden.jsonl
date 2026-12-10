@@ -1,0 +1,8 @@
+{"planHash":"sha256:d77b253f8bd04027bfd3a17ef3365ddbd3caa4b7a07b159ed0140abf25ecc2db","seed":1,"type":"RunStarted"}
+{"activation":"a@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"s@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"s@0.0/b@0.0","attempt":1,"parent":"s@0.0","type":"NodeStarted"}
+{"activation":"s@0.0/b@0.0","error":{"code":"IF3004","message":"The run's blob budget of 1000 bytes is used up.","slug":"blob-limit"},"type":"NodeFailed"}
+{"activation":"s@0.0","error":{"code":"IF2004","data":{"code":"blob-limit","message":"The run's blob budget of 1000 bytes is used up.","node":"b"},"message":"Subflow s failed at b: The run's blob budget of 1000 bytes is used up.","slug":"subflow-failed"},"type":"NodeFailed"}
+{"activation":"a@0.0","outputs":{"out":{"$blob":"sha256:14cd7fd4d8cd6e881bf19625926391688f1ebc0e56ec32dfaa292e9413fc523f","mime":"text/plain","size":600}},"type":"NodeCompleted"}
+{"error":{"code":"IF2004","message":"Subflow s failed at b: The run's blob budget of 1000 bytes is used up.","node":"s","slug":"subflow-failed"},"status":"failed","type":"RunFinished"}

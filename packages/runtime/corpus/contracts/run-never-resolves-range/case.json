@@ -1,0 +1,16 @@
+{
+  "title": "A run given an unresolved range fails instead of resolving it",
+  "flow": "flow.json",
+  "host": {
+    "command": "run",
+    "unresolvedRange": true
+  },
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "severity": "error"
+      }
+    ]
+  }
+}

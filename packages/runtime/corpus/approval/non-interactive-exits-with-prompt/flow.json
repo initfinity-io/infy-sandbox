@@ -1,0 +1,65 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_non_interactive_exits_with_prompt",
+  "name": "non-interactive-exits-with-prompt",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "a",
+      "type": "t.approve",
+      "version": 1,
+      "config": {
+        "title": "Ship?"
+      }
+    },
+    {
+      "id": "ok",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 10
+      }
+    },
+    {
+      "id": "no",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 100
+      }
+    },
+    {
+      "id": "to",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 1000
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "a.in"
+    },
+    {
+      "from": "a.approved",
+      "to": "ok.in"
+    },
+    {
+      "from": "a.rejected",
+      "to": "no.in"
+    },
+    {
+      "from": "a.timeout",
+      "to": "to.in"
+    }
+  ]
+}

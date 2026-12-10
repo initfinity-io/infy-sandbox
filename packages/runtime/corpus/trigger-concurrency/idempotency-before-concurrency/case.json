@@ -1,0 +1,28 @@
+{
+  "title": "A deduped fire never reaches the queue",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "fire": [
+      {
+        "trigger": "t1",
+        "payload": {
+          "id": "a"
+        }
+      },
+      {
+        "trigger": "t1",
+        "payload": {
+          "id": "a"
+        }
+      }
+    ]
+  },
+  "expect": {
+    "decisions": [
+      "started",
+      "deduped"
+    ],
+    "runsStarted": 1
+  }
+}

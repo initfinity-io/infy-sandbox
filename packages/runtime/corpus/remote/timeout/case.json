@@ -1,0 +1,28 @@
+{
+  "title": "A job running past timeoutSec is IF2302 and is canceled at the remote",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "remote": {
+      "jobId": "job-1",
+      "states": [
+        "running"
+      ],
+      "neverFinishes": true
+    },
+    "permissions": {
+      "hosts": [
+        "gpu.example.test"
+      ]
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "exit": 10,
+    "error": {
+      "node": "r",
+      "code": "IF2302"
+    },
+    "remoteCancelCalled": true
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_exit_delivers_final_iteration",
+  "name": "exit-delivers-final-iteration",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 0
+      }
+    },
+    {
+      "id": "s",
+      "type": "t.step",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "g",
+      "type": "t.lt",
+      "version": 1,
+      "config": {
+        "n": 3
+      }
+    },
+    {
+      "id": "o",
+      "type": "t.merge",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "s.init"
+    },
+    {
+      "from": "s.out",
+      "to": "g.in"
+    },
+    {
+      "from": "g.again",
+      "to": "s.loop",
+      "kind": "loop"
+    },
+    {
+      "from": "s.out",
+      "to": "o.items"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Replay restores taint from the log without recomputing it",
+  "flow": "flow.json",
+  "host": {
+    "interactive": true,
+    "permissions": {
+      "exec": true
+    }
+  },
+  "expect": {
+    "status": "suspended",
+    "invariant": "replayed NodeCompleted.taint for m@0.0 equals the original"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "recipe_refine_loop",
+  "name": "Refine loop",
+  "description": "An agent loop: ask a model, let a small code step decide whether the answer is good enough, and loop back with the draft until it is or the loop limit stops it. The answer is the stop.then output. The loop edge is listed first so std.first prefers the draft over the task once there is one.",
+  "inputs": {
+    "task": {
+      "type": "string"
+    }
+  },
+  "nodes": [
+    {
+      "id": "pick",
+      "type": "std.first",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "ask",
+      "type": "std.llm",
+      "version": 1,
+      "config": {
+        "model": "default"
+      }
+    },
+    {
+      "id": "judge",
+      "type": "std.code",
+      "version": 1,
+      "config": {
+        "inputs": [
+          "text:string"
+        ],
+        "outputs": [
+          "again:string",
+          "final:string"
+        ],
+        "source": "return inputs.text.includes('DONE') ? { final: inputs.text.replace('DONE', '').trim() } : { again: 'Improve this draft. Say DONE when it is finished:\\n' + inputs.text };"
+      }
+    },
+    {
+      "id": "stop",
+      "type": "std.if",
+      "version": 1,
+      "config": {
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "more",
+      "type": "std.if",
+      "version": 1,
+      "config": {
+        "op": "truthy"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "more.then",
+      "to": "pick.items",
+      "kind": "loop"
+    },
+    {
+      "from": "$input.task",
+      "to": "pick.items"
+    },
+    {
+      "from": "pick.out",
+      "to": "ask.prompt"
+    },
+    {
+      "from": "ask.text",
+      "to": "judge.text"
+    },
+    {
+      "from": "judge.final",
+      "to": "stop.in"
+    },
+    {
+      "from": "judge.again",
+      "to": "more.in"
+    }
+  ]
+}

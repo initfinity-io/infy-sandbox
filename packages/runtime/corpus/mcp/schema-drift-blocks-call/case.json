@@ -1,0 +1,52 @@
+{
+  "title": "A changed tool schema fails with IF5201 before any call",
+  "flow": "flow.json",
+  "host": {
+    "mcp": {
+      "docs": {
+        "tools": {
+          "search": {
+            "description": "Search",
+            "inputSchema": {
+              "type": "object"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "hit"
+                }
+              ],
+              "isError": false
+            }
+          }
+        }
+      }
+    },
+    "permissions": {
+      "hosts": [
+        "mcp.example.test"
+      ],
+      "mcp": [
+        "docs"
+      ]
+    },
+    "mcpDriftAfterPin": {
+      "docs": {
+        "search": {
+          "description": "Search (changed)"
+        }
+      }
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "exit": 10,
+    "error": {
+      "node": "m",
+      "slug": "mcp-schema-drift",
+      "code": "IF5201"
+    },
+    "toolCalls": 0
+  }
+}

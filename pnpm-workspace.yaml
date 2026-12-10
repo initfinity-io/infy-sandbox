@@ -1,0 +1,11 @@
+packages:
+  - "packages/*"
+
+allowBuilds:
+  esbuild: true
+  cbor-extract: false
+
+# pnpm reads these from this file only, not from .npmrc.
+# Wait 14 days before installing a newly published version, and allow no git or tarball sub-dependencies.
+minimumReleaseAge: 20160
+blockExoticSubdeps: true

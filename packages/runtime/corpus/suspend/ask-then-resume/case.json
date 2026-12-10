@@ -1,0 +1,24 @@
+{
+  "title": "An approval-style ask suspends the run; the answer resumes it",
+  "flow": "flow.json",
+  "resume": [
+    {
+      "activation": "ask@0.0",
+      "answer": 5
+    }
+  ],
+  "expect": {
+    "status": "suspended",
+    "exit": 11,
+    "awaiting": [
+      "ask@0.0"
+    ],
+    "afterResume": {
+      "status": "succeeded",
+      "exit": 0,
+      "outputs": {
+        "add.out": 15
+      }
+    }
+  }
+}

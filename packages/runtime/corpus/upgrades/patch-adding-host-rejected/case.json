@@ -1,0 +1,22 @@
+{
+  "title": "A patch release that adds a host is rejected with IF5401",
+  "flow": "flow.json",
+  "host": {
+    "command": "publish",
+    "packs": {
+      "t.add": {
+        "current": "1.0.0",
+        "candidate": "1.0.1",
+        "addsHosts": [
+          "api.example.test"
+        ]
+      }
+    }
+  },
+  "expect": {
+    "publish": {
+      "accepted": false,
+      "code": "IF5401"
+    }
+  }
+}

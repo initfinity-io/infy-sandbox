@@ -1,0 +1,37 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_taintblock",
+  "name": "taintblock",
+  "nodes": [
+    {
+      "id": "p",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": "summarize"
+      }
+    },
+    {
+      "id": "m",
+      "type": "t.llm",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "x",
+      "type": "t.exec",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "p.out",
+      "to": "m.prompt"
+    },
+    {
+      "from": "m.text",
+      "to": "x.cmd"
+    }
+  ]
+}

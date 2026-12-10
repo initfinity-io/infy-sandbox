@@ -1,0 +1,33 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_nocycle",
+  "name": "nocycle",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 1
+      }
+    },
+    {
+      "id": "b",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "a.out",
+      "to": "b.in"
+    },
+    {
+      "from": "b.out",
+      "to": "a.in"
+    }
+  ]
+}

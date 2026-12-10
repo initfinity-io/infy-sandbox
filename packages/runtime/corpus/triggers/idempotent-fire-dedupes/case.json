@@ -1,0 +1,34 @@
+{
+  "title": "A repeated idempotency key within the ttl returns the existing run",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "fire": [
+      {
+        "trigger": "t1",
+        "payload": {
+          "id": "a"
+        }
+      },
+      {
+        "trigger": "t1",
+        "payload": {
+          "id": "a"
+        }
+      }
+    ]
+  },
+  "expect": {
+    "status": "succeeded",
+    "fires": [
+      {
+        "started": true
+      },
+      {
+        "deduped": true,
+        "sameRunId": true
+      }
+    ],
+    "runsStarted": 1
+  }
+}

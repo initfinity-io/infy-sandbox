@@ -1,0 +1,59 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_subflow_hash_recorded",
+  "name": "subflow-hash-recorded",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "s",
+      "type": "t.sub",
+      "version": 1,
+      "config": {
+        "flow": {
+          "name": "child",
+          "inputs": {
+            "x": {
+              "type": "number"
+            }
+          },
+          "outputs": {
+            "y": {
+              "type": "number"
+            }
+          },
+          "nodes": [
+            {
+              "id": "p",
+              "type": "t.pass",
+              "version": 1,
+              "config": {}
+            }
+          ],
+          "edges": [
+            {
+              "from": "$input.x",
+              "to": "p.in"
+            },
+            {
+              "from": "p.out",
+              "to": "$output.y"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "s.x"
+    }
+  ]
+}

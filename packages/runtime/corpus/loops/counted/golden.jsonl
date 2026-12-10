@@ -1,0 +1,16 @@
+{"planHash":"sha256:bb10c77611853f83069491baead142033e1f2d804c993108f76198d84d3dd1e8","seed":1,"type":"RunStarted"}
+{"activation":"seed@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"seed@0.0","outputs":{"out":0},"type":"NodeCompleted"}
+{"activation":"step@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"step@0.0","outputs":{"out":1},"type":"NodeCompleted"}
+{"activation":"gate@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"gate@0.0","outputs":{"again":1},"type":"NodeCompleted"}
+{"activation":"step@0.1","attempt":1,"type":"NodeStarted"}
+{"activation":"step@0.1","outputs":{"out":2},"type":"NodeCompleted"}
+{"activation":"gate@0.1","attempt":1,"type":"NodeStarted"}
+{"activation":"gate@0.1","outputs":{"again":2},"type":"NodeCompleted"}
+{"activation":"step@0.2","attempt":1,"type":"NodeStarted"}
+{"activation":"step@0.2","outputs":{"out":3},"type":"NodeCompleted"}
+{"activation":"gate@0.2","attempt":1,"type":"NodeStarted"}
+{"activation":"gate@0.2","outputs":{"done":3},"type":"NodeCompleted"}
+{"status":"succeeded","type":"RunFinished"}

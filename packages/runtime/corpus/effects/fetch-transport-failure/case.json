@@ -1,0 +1,19 @@
+{
+  "title": "A fetch that fails in transport is net-error and is recorded for replay",
+  "flow": "flow.json",
+  "host": {
+    "dns": {
+      "api.example.test": "203.0.113.7"
+    },
+    "netFails": true
+  },
+  "expect": {
+    "status": "failed",
+    "exit": 10,
+    "error": {
+      "node": "f",
+      "slug": "net-error",
+      "code": "IF2005"
+    }
+  }
+}

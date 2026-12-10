@@ -1,0 +1,12 @@
+{
+  "title": "Deploy uploads the bundle without rewriting flow or pack bytes",
+  "flow": "flow.json",
+  "host": {
+    "command": "deploy"
+  },
+  "expect": {
+    "deploy": {
+      "uploadedBytesEqualBundle": true
+    }
+  }
+}

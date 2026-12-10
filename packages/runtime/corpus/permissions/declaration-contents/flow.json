@@ -1,0 +1,28 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_declaration_contents",
+  "name": "declaration-contents",
+  "nodes": [
+    {
+      "id": "x",
+      "type": "t.exec",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "f",
+      "type": "t.secretfetch",
+      "version": 1,
+      "config": {
+        "url": "https://api.example.com/v1",
+        "credential": "api"
+      },
+      "needs": {
+        "net": [
+          "api.example.com"
+        ]
+      }
+    }
+  ],
+  "edges": []
+}

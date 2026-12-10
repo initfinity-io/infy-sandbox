@@ -1,0 +1,22 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_replay_does_not_sleep",
+  "name": "replay-does-not-sleep",
+  "nodes": [
+    {
+      "id": "f",
+      "type": "t.failn",
+      "version": 1,
+      "config": {
+        "code": "net-error",
+        "times": 2
+      },
+      "retry": {
+        "max": 3,
+        "backoff": "fixed",
+        "delayMs": 60000
+      }
+    }
+  ],
+  "edges": []
+}

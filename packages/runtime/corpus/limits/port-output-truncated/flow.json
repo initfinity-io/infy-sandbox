@@ -1,0 +1,27 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_port_output_truncated",
+  "name": "port-output-truncated",
+  "nodes": [
+    {
+      "id": "b",
+      "type": "t.big",
+      "version": 1,
+      "config": {
+        "bytes": 3000000
+      }
+    },
+    {
+      "id": "p",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "b.out",
+      "to": "p.in"
+    }
+  ]
+}

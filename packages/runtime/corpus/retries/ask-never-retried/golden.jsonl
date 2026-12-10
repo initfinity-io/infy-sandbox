@@ -1,0 +1,4 @@
+{"planHash":"sha256:5daa5e412044002e721c748cdba92c59da88439a38e1364d870f9e486ebf7167","seed":1,"type":"RunStarted"}
+{"activation":"ask@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"ask@0.0","kind":"ask","type":"NodeSuspended"}
+{"awaiting":["ask@0.0"],"status":"suspended","type":"RunFinished"}

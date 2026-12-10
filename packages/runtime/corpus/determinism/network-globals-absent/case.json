@@ -1,0 +1,10 @@
+{
+  "title": "fetch and XMLHttpRequest are not available",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "x.out": "unavailable"
+    }
+  }
+}

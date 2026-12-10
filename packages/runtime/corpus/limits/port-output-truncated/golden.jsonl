@@ -1,0 +1,7 @@
+{"planHash":"sha256:bbee3af0e919e0d69b32e4e04a0d035344692dd055b4c3c7fa1a3392fb56ea83","seed":1,"type":"RunStarted"}
+{"activation":"b@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"b@0.0","bytes":3000000,"port":"out","type":"OutputTruncated"}
+{"activation":"b@0.0","outputs":{"out":{"_truncated":true,"bytes":3000000}},"type":"NodeCompleted"}
+{"activation":"p@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"p@0.0","outputs":{"out":{"_truncated":true,"bytes":3000000}},"type":"NodeCompleted"}
+{"status":"succeeded","type":"RunFinished"}

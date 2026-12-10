@@ -1,0 +1,7 @@
+#fdl 1
+flow "Type mismatch"
+
+text(std.code) outputs=`["s:string"]` source="return { s: 'a' };"
+total(std.code) inputs=`["n:number"]` source="return inputs.n;"
+
+text.s -> total.n

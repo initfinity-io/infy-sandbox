@@ -1,0 +1,14 @@
+{
+  "name": "infy-workspace",
+  "private": true,
+  "license": "SEE LICENSE IN README.md",
+  "description": "Command line, flow runtime, and libraries for Initfinity: write, check, run, and ship automation flows from your terminal or your AI agent.",
+  "packageManager": "pnpm@12.10.1",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "pnpm -r run build",
+    "check-types": "pnpm -r run check-types",
+    "test": "pnpm -r run test",
+    "guard:public": "node scripts/guards/public-packages.mjs --tarball"
+  }
+}

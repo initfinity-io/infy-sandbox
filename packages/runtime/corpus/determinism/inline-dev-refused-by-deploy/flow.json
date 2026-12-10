@@ -1,0 +1,14 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_inline_dev_refused_by_deploy",
+  "name": "inline-dev-refused-by-deploy",
+  "nodes": [
+    {
+      "id": "x",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": []
+}

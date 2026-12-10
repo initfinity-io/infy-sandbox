@@ -1,0 +1,19 @@
+{
+  "title": "A tainted value written to run state taints the activation that reads it",
+  "flow": "flow.json",
+  "host": {
+    "interactive": false,
+    "permissions": {
+      "exec": true
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "exit": 13,
+    "error": {
+      "node": "x",
+      "slug": "taint-blocked",
+      "code": "IF3501"
+    }
+  }
+}

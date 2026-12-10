@@ -1,0 +1,54 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_timeout_without_edge_fails",
+  "name": "timeout-without-edge-fails",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "a",
+      "type": "t.approve",
+      "version": 1,
+      "config": {
+        "title": "Ship?",
+        "timeoutSec": 30
+      }
+    },
+    {
+      "id": "ok",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 10
+      }
+    },
+    {
+      "id": "no",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 100
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "a.in"
+    },
+    {
+      "from": "a.approved",
+      "to": "ok.in"
+    },
+    {
+      "from": "a.rejected",
+      "to": "no.in"
+    }
+  ]
+}

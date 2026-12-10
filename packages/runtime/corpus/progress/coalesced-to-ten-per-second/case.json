@@ -1,0 +1,12 @@
+{
+  "title": "Progress is coalesced to at most 10 events per second per activation",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual"
+  },
+  "expect": {
+    "status": "succeeded",
+    "maxProgressEventsPerSecond": 10,
+    "lastValueKept": 0.99
+  }
+}

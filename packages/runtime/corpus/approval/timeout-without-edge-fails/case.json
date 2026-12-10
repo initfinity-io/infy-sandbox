@@ -1,0 +1,17 @@
+{
+  "title": "A timeout with no timeout edge fails with approval-timeout",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "advanceMsAfterSuspend": 31000
+  },
+  "expect": {
+    "status": "failed",
+    "exit": 10,
+    "error": {
+      "node": "a",
+      "slug": "approval-timeout",
+      "code": "IF2003"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "title": "A prompt is redacted and never carries a credential handle",
+  "flow": "flow.json",
+  "host": {
+    "permissions": {
+      "secrets": [
+        "API"
+      ]
+    }
+  },
+  "expect": {
+    "status": "suspended",
+    "exit": 11,
+    "awaiting": [
+      "a@0.0"
+    ],
+    "promptContains": [
+      "promptHash"
+    ],
+    "promptExcludes": [
+      "secret:API"
+    ]
+  }
+}

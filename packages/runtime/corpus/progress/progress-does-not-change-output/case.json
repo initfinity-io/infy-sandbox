@@ -1,0 +1,13 @@
+{
+  "title": "Progress and previews never change status or output",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual"
+  },
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "after.out": 1
+    }
+  }
+}

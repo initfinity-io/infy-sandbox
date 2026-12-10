@@ -1,0 +1,14 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_suspended_cancel_withdraws_prompt",
+  "name": "suspended-cancel-withdraws-prompt",
+  "nodes": [
+    {
+      "id": "ask",
+      "type": "t.ask",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": []
+}

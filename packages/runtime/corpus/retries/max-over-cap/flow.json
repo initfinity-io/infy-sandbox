@@ -1,0 +1,22 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_max_over_cap",
+  "name": "max-over-cap",
+  "nodes": [
+    {
+      "id": "f",
+      "type": "t.failn",
+      "version": 1,
+      "config": {
+        "code": "net-error",
+        "times": 1
+      },
+      "retry": {
+        "max": 11,
+        "backoff": "fixed",
+        "delayMs": 10
+      }
+    }
+  ],
+  "edges": []
+}

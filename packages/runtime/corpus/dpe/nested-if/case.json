@@ -1,0 +1,19 @@
+{
+  "title": "A nested if/else resolves every join exactly once",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "j.out": [
+        7
+      ]
+    },
+    "invariant": {
+      "concurrency": [
+        1,
+        4
+      ],
+      "sameLog": true
+    }
+  }
+}

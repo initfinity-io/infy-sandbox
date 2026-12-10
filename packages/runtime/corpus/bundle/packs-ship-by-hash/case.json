@@ -1,0 +1,18 @@
+{
+  "title": "Pack bytes ship beside the bundle by hash",
+  "flow": "flow.json",
+  "host": {
+    "command": "bundle"
+  },
+  "expect": {
+    "bundle": {
+      "packs": [
+        {
+          "name": "t",
+          "hashPresent": true
+        }
+      ],
+      "packBytesByHash": true
+    }
+  }
+}

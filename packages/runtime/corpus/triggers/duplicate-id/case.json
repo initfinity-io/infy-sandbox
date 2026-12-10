@@ -1,0 +1,13 @@
+{
+  "title": "Two triggers with one id are IF1305",
+  "flow": "flow.json",
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1305",
+        "severity": "error"
+      }
+    ]
+  }
+}

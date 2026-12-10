@@ -1,0 +1,13 @@
+{
+  "title": "Triggers attach only after the declaration is approved",
+  "flow": "flow.json",
+  "host": {
+    "command": "deploy"
+  },
+  "expect": {
+    "deploy": {
+      "triggersAttached": false,
+      "until": "declaration approved"
+    }
+  }
+}

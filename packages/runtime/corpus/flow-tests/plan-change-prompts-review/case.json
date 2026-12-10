@@ -1,0 +1,27 @@
+{
+  "title": "A changed plan prompts a diff review rather than failing opaquely",
+  "flow": "flow.json",
+  "host": {
+    "command": "test",
+    "flowPatch": [
+      {
+        "op": "add",
+        "path": "/nodes/-",
+        "value": {
+          "id": "x",
+          "type": "t.pass",
+          "version": 1,
+          "config": {}
+        }
+      }
+    ]
+  },
+  "expect": {
+    "testResult": "review",
+    "diagnostics": [
+      {
+        "code": "IF4001"
+      }
+    ]
+  }
+}

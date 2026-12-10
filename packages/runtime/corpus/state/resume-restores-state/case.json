@@ -1,0 +1,24 @@
+{
+  "title": "State written before a suspend is restored on resume",
+  "flow": "flow.json",
+  "resume": [
+    {
+      "activation": "ask@0.0",
+      "answer": 0
+    }
+  ],
+  "expect": {
+    "status": "suspended",
+    "exit": 11,
+    "awaiting": [
+      "ask@0.0"
+    ],
+    "afterResume": {
+      "status": "succeeded",
+      "outputs": {
+        "a.out": 1,
+        "b.out": 2
+      }
+    }
+  }
+}

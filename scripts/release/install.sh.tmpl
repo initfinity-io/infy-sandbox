@@ -1,0 +1,83 @@
+#!/bin/sh
+# Installs the Initfinity CLI (a single binary) from the signed GitHub release.
+#   curl -fsSL https://initfinity.io/install.sh | sh
+#
+# Environment:
+#   INITFINITY_VERSION            install this version (for example 0.2.0) instead of the latest
+#   INITFINITY_INSTALL_DIR        where to put it (default: $HOME/.local/bin)
+#   INITFINITY_RELEASE_BASE       release download base (default: the GitHub releases of @@REPO@@)
+#   INITFINITY_REQUIRE_SIGNATURE  set to 1 to refuse to install unless minisign verified the checksums
+#
+# The binary is checked against checksums.txt. When `minisign` is installed, checksums.txt is also verified with
+# the release public key below, which is what proves the release came from us. Without minisign you get the
+# checksum only (it catches a damaged download, not a tampered release), and the script says so.
+set -eu
+
+REPO='@@REPO@@'
+PUBLIC_KEY='@@PUBLIC_KEY@@'
+BASE="${INITFINITY_RELEASE_BASE:-https://github.com/$REPO/releases/download}"
+
+say() { printf '%s\n' "$*" >&2; }
+die() { say "error: $*"; exit 1; }
+have() { command -v "$1" >/dev/null 2>&1; }
+
+have curl || die "curl is required"
+os=$(uname -s)
+case "$os" in
+  Linux) os=linux ;;
+  Darwin) os=darwin ;;
+  *) die "unsupported system $os; on Windows use scoop or winget, or download the .exe from https://github.com/$REPO/releases" ;;
+esac
+case "$(uname -m)" in
+  x86_64 | amd64) arch=x64 ;;
+  aarch64 | arm64) arch=arm64 ;;
+  *) die "unsupported processor $(uname -m)" ;;
+esac
+libc=''
+if [ "$os" = linux ]; then
+  if have ldd && ldd --version 2>&1 | grep -qi musl; then libc='-musl'
+  elif ls /lib/ld-musl-* >/dev/null 2>&1; then libc='-musl'; fi
+fi
+
+version="${INITFINITY_VERSION:-}"
+if [ -z "$version" ]; then
+  url=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "https://github.com/$REPO/releases/latest") || die "could not look up the latest release"
+  version=${url##*/v}
+  case "$version" in [0-9]*) ;; *) die "no release has been published yet (got $url)" ;; esac
+fi
+version=${version#v}
+
+asset="initfinity-$version-$os-$arch$libc"
+dir="$BASE/v$version"
+work=$(mktemp -d) || die "could not make a temporary folder"
+trap 'rm -rf "$work"' EXIT INT TERM
+
+say "Downloading $asset"
+curl -fsSL -o "$work/$asset" "$dir/$asset" || die "could not download $dir/$asset (is there a build for $os-$arch$libc in v$version?)"
+curl -fsSL -o "$work/checksums.txt" "$dir/checksums.txt" || die "could not download checksums.txt"
+
+verified=0
+if have minisign; then
+  curl -fsSL -o "$work/checksums.txt.minisig" "$dir/checksums.txt.minisig" || die "could not download checksums.txt.minisig"
+  printf 'untrusted comment: initfinity release key\n%s\n' "$PUBLIC_KEY" > "$work/key.pub"
+  out=$(minisign -V -p "$work/key.pub" -m "$work/checksums.txt" 2>&1) || die "the release signature is not valid: $out"
+  case "$out" in *"initfinity $version"*) verified=1 ;; *) die "the signed checksums are not for initfinity $version" ;; esac
+elif [ "${INITFINITY_REQUIRE_SIGNATURE:-}" = 1 ]; then
+  die "minisign is required (INITFINITY_REQUIRE_SIGNATURE=1) but is not installed"
+fi
+
+want=$(awk -v f="$asset" '$2 == f || $2 == "*" f { print $1 }' "$work/checksums.txt")
+[ -n "$want" ] || die "the checksums do not list $asset"
+if have sha256sum; then got=$(sha256sum "$work/$asset" | awk '{print $1}')
+elif have shasum; then got=$(shasum -a 256 "$work/$asset" | awk '{print $1}')
+else die "sha256sum or shasum is required"; fi
+[ "$got" = "$want" ] || die "checksum mismatch for $asset; nothing was installed"
+if [ "$verified" = 1 ]; then say "Checksum and signature verified"; else say "Checksum verified. The signature was NOT checked because minisign is not installed (https://jedisct1.github.io/minisign/)."; fi
+
+target="${INITFINITY_INSTALL_DIR:-$HOME/.local/bin}"
+mkdir -p "$target"
+chmod +x "$work/$asset"
+mv -f "$work/$asset" "$target/initfinity"
+ln -sf initfinity "$target/infy"
+say "Installed initfinity $version to $target/initfinity (and the short name infy)"
+case ":$PATH:" in *":$target:"*) ;; *) say "Add $target to your PATH, for example: export PATH=\"$target:\$PATH\"" ;; esac

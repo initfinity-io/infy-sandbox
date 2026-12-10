@@ -1,0 +1,25 @@
+{
+  "title": "A run wall-time breach ends the run failed with run-timeout",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "limits": {
+      "runWallMs": 10000
+    },
+    "cancel": {
+      "graceMs": 5000
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "exit": 10,
+    "error": {
+      "slug": "run-timeout",
+      "code": "IF3006"
+    },
+    "canceled": [
+      "h@0.0"
+    ],
+    "forced": true
+  }
+}

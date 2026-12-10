@@ -1,0 +1,27 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_replay_divergence",
+  "name": "replay-divergence",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "flaky",
+      "type": "t.flaky",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "flaky.in"
+    }
+  ]
+}

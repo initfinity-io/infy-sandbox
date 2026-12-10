@@ -1,0 +1,39 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_failure_and_suspend_precedence",
+  "name": "failure-and-suspend-precedence",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "f",
+      "type": "t.fail",
+      "version": 1,
+      "config": {
+        "code": "boom"
+      }
+    },
+    {
+      "id": "ask",
+      "type": "t.ask",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "f.in"
+    },
+    {
+      "from": "seed.out",
+      "to": "ask.in"
+    }
+  ]
+}

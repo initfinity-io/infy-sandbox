@@ -1,0 +1,16 @@
+{
+  "title": "The inner loop limit restarts on each outer iteration",
+  "flow": "flow.json",
+  "host": {
+    "limits": {
+      "iterationsPerLoopEdge": 2
+    }
+  },
+  "expect": {
+    "status": "succeeded",
+    "note": "Two outer iterations each take the inner loop to its limit of 2 without breaching it",
+    "outputs": {
+      "g2.done": 5
+    }
+  }
+}

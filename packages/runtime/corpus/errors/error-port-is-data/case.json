@@ -1,0 +1,11 @@
+{
+  "title": "A truthy output port named error is data, not a failure",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "w.error": "just data",
+      "p.out": 1
+    }
+  }
+}

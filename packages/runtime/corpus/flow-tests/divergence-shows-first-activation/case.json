@@ -1,0 +1,17 @@
+{
+  "title": "Replay divergence fails with the first differing activation",
+  "flow": "flow.json",
+  "host": {
+    "command": "test",
+    "divergeAt": "add@0.0"
+  },
+  "expect": {
+    "testResult": "fail",
+    "error": {
+      "slug": "replay-divergence"
+    },
+    "firstDifference": {
+      "activation": "add@0.0"
+    }
+  }
+}

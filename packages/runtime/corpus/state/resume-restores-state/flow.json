@@ -1,0 +1,35 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_resume_restores_state",
+  "name": "resume-restores-state",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.tick",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "ask",
+      "type": "t.ask",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "b",
+      "type": "t.tick",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "a.out",
+      "to": "ask.in"
+    },
+    {
+      "from": "ask.out",
+      "to": "b.in"
+    }
+  ]
+}

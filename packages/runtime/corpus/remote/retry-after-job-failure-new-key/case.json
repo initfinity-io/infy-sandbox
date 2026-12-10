@@ -1,0 +1,27 @@
+{
+  "title": "A retry after a failed job submits with a new key",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "remote": {
+      "jobId": "job-1",
+      "states": [
+        "failed",
+        "succeeded"
+      ],
+      "result": {
+        "out": 7
+      }
+    },
+    "permissions": {
+      "hosts": [
+        "gpu.example.test"
+      ]
+    }
+  },
+  "expect": {
+    "status": "succeeded",
+    "submits": 2,
+    "invariant": "the two submits carry different idempotency keys"
+  }
+}

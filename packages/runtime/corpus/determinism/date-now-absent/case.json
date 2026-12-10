@@ -1,0 +1,10 @@
+{
+  "title": "Date.now is not available to untrusted code",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "x.out": "unavailable"
+    }
+  }
+}

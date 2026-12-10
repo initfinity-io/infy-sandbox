@@ -1,0 +1,21 @@
+{
+  "title": "A hit is not used when the current declaration does not cover the node needs",
+  "flow": "flow.json",
+  "host": {
+    "runs": 2,
+    "permissionsRun2": {
+      "hosts": [],
+      "credentials": []
+    }
+  },
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1201",
+        "severity": "error"
+      }
+    ],
+    "invariant": "no cache lookup happens"
+  }
+}

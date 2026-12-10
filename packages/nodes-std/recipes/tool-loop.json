@@ -1,0 +1,209 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "recipe_tool_loop",
+  "name": "Tool loop",
+  "description": "A model that calls MCP tools until it can answer, running every call it makes in a turn. std.llm lists the tool and returns the model's turn; the plan step looks for the first call in that turn with no answer yet; mcp.call runs it with the model's arguments; the fold step adds the result to the conversation and the loop goes round again. The model is asked again only when every call in its last turn has an answer, so a turn with three calls takes three trips round the loop plus the next question. A call to a tool the recipe does not list is answered with an error message the model can read. The answer is the done.then output. The loop limit bounds trips, not turns. The loop edge is listed first so std.first prefers the running conversation over the first prompt. Declared std.code inputs typed array collect one value per wire, so the recipe types its array inputs json.",
+  "inputs": {
+    "task": {
+      "type": "string"
+    }
+  },
+  "mcpServers": {
+    "tools": {
+      "transport": "http",
+      "url": "https://mcp.example.test/"
+    }
+  },
+  "nodes": [
+    {
+      "id": "init",
+      "type": "std.code",
+      "version": 1,
+      "config": {
+        "inputs": [
+          "task:string"
+        ],
+        "outputs": [
+          "messages:array"
+        ],
+        "source": "return { messages: [{ role: 'user', content: inputs.task }] };"
+      }
+    },
+    {
+      "id": "pick",
+      "type": "std.first",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "plan",
+      "type": "std.code",
+      "version": 1,
+      "config": {
+        "inputs": [
+          "messages:json"
+        ],
+        "outputs": [
+          "ask:array",
+          "callId:string",
+          "args:object",
+          "unknown:string"
+        ],
+        "source": "const m = inputs.messages;\nlet at = -1;\nfor (let i = m.length - 1; i >= 0; i--) { if (m[i].role === 'assistant') { at = i; break; } }\nconst calls = at >= 0 && m[at].toolCalls ? m[at].toolCalls : [];\nconst answered = {};\nfor (let i = at + 1; i < m.length; i++) { if (m[i].role === 'tool') answered[m[i].toolCallId] = true; }\nconst next = calls.find((c) => !answered[c.id]);\nif (!next) return { ask: m };\nif (next.name !== 'search') return { callId: next.id, unknown: 'No tool named ' + next.name + ' is available.' };\nreturn { callId: next.id, args: next.args };"
+      }
+    },
+    {
+      "id": "askGate",
+      "type": "std.if",
+      "version": 1,
+      "config": {
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "ask",
+      "type": "std.llm",
+      "version": 1,
+      "config": {
+        "model": "default",
+        "tools": [
+          {
+            "name": "search",
+            "description": "Search the docs.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "q": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "q"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "callGate",
+      "type": "std.if",
+      "version": 1,
+      "config": {
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "tool",
+      "type": "std.mcp.call",
+      "version": 1,
+      "config": {
+        "server": "tools",
+        "tool": "search"
+      }
+    },
+    {
+      "id": "fold",
+      "type": "std.code",
+      "version": 1,
+      "config": {
+        "inputs": [
+          "history:json",
+          "message:object",
+          "calls:json",
+          "callId:string",
+          "result:any",
+          "unknown:string"
+        ],
+        "outputs": [
+          "messages:array",
+          "answer:string"
+        ],
+        "source": "const h = inputs.history;\nif (inputs.message) {\n  if (!inputs.calls || inputs.calls.length === 0) return { answer: inputs.message.content };\n  return { messages: h.concat([inputs.message]) };\n}\nif (inputs.unknown) return { messages: h.concat([{ role: 'tool', toolCallId: inputs.callId, content: inputs.unknown }]) };\nif (inputs.result == null) return {};\nreturn { messages: h.concat([{ role: 'tool', toolCallId: inputs.callId, content: JSON.stringify(inputs.result) }]) };"
+      }
+    },
+    {
+      "id": "done",
+      "type": "std.if",
+      "version": 1,
+      "config": {
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "more",
+      "type": "std.if",
+      "version": 1,
+      "config": {
+        "op": "truthy"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "more.then",
+      "to": "pick.items",
+      "kind": "loop"
+    },
+    {
+      "from": "$input.task",
+      "to": "init.task"
+    },
+    {
+      "from": "init.messages",
+      "to": "pick.items"
+    },
+    {
+      "from": "pick.out",
+      "to": "plan.messages"
+    },
+    {
+      "from": "pick.out",
+      "to": "fold.history"
+    },
+    {
+      "from": "plan.ask",
+      "to": "askGate.in"
+    },
+    {
+      "from": "askGate.then",
+      "to": "ask.messages"
+    },
+    {
+      "from": "ask.message",
+      "to": "fold.message"
+    },
+    {
+      "from": "ask.toolCalls",
+      "to": "fold.calls"
+    },
+    {
+      "from": "plan.args",
+      "to": "callGate.in"
+    },
+    {
+      "from": "callGate.then",
+      "to": "tool.args"
+    },
+    {
+      "from": "plan.callId",
+      "to": "fold.callId"
+    },
+    {
+      "from": "plan.unknown",
+      "to": "fold.unknown"
+    },
+    {
+      "from": "tool.out",
+      "to": "fold.result"
+    },
+    {
+      "from": "fold.answer",
+      "to": "done.in"
+    },
+    {
+      "from": "fold.messages",
+      "to": "more.in"
+    }
+  ]
+}

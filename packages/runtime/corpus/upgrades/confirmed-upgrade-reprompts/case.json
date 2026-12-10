@@ -1,0 +1,21 @@
+{
+  "title": "A confirmed upgrade that changes the declaration re-prompts",
+  "flow": "flow.json",
+  "host": {
+    "command": "upgrade",
+    "confirm": true,
+    "packs": {
+      "t.add": {
+        "current": "1.0.0",
+        "candidate": "2.0.0",
+        "addsNeeds": [
+          "net"
+        ]
+      }
+    }
+  },
+  "expect": {
+    "pinsUpdated": true,
+    "reprompt": true
+  }
+}

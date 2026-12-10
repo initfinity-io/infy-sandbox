@@ -1,0 +1,17 @@
+{
+  "title": "A scheduler exception ends the run failed, never succeeded",
+  "flow": "flow.json",
+  "host": {
+    "injectFault": {
+      "in": "reducer",
+      "onEvent": "NodeCompleted a@0.0"
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "error": {
+      "slug": "scheduler-fault",
+      "code": "IF9002"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_widened_output_is_breaking",
+  "name": "widened-output-is-breaking",
+  "version": "1.1.0",
+  "outputs": {
+    "y": {
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    }
+  ],
+  "edges": []
+}

@@ -1,0 +1,5 @@
+{"planHash":"sha256:a2af45f81392587d3a974ec33720ce4b33efe48ed46cec6bcec96c5e8db9fc87","seed":1,"type":"RunStarted"}
+{"activation":"f@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"f@0.0","attempt":1,"index":0,"kind":"fetch","type":"EffectRecorded","value":{"error":{"message":"Network request failed: connection refused","slug":"net-error"}}}
+{"activation":"f@0.0","error":{"code":"IF2005","message":"Network request failed: connection refused","slug":"net-error"},"type":"NodeFailed"}
+{"error":{"code":"IF2005","message":"Network request failed: connection refused","node":"f","slug":"net-error"},"status":"failed","type":"RunFinished"}

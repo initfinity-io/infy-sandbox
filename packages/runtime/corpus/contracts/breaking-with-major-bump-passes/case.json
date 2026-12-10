@@ -1,0 +1,33 @@
+{
+  "title": "A breaking change with a major bump passes",
+  "flow": "flow.json",
+  "host": {
+    "command": "check --against",
+    "previous": {
+      "version": "1.0.0",
+      "inputs": {
+        "x": {
+          "type": "number"
+        }
+      },
+      "outputs": {
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "patch": [
+      {
+        "op": "remove",
+        "path": "/outputs/y"
+      }
+    ]
+  },
+  "expect": {
+    "check": {
+      "breaking": true,
+      "requiresMajor": true
+    },
+    "diagnostics": []
+  }
+}

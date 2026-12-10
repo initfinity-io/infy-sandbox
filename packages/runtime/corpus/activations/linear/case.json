@@ -1,0 +1,15 @@
+{
+  "title": "Linear chain runs in order",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "order": [
+      "a@0.0 completed",
+      "b@0.0 completed",
+      "c@0.0 completed"
+    ],
+    "outputs": {
+      "c.out": 3
+    }
+  }
+}

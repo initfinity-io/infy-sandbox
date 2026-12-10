@@ -1,0 +1,18 @@
+{
+  "title": "A node whose needs the host denies is IF1201 at compile time",
+  "flow": "flow.json",
+  "host": {
+    "permissions": {
+      "net": []
+    }
+  },
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1201",
+        "severity": "error"
+      }
+    ]
+  }
+}

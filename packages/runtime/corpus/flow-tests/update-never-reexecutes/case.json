@@ -1,0 +1,11 @@
+{
+  "title": "Tests never use reexecute",
+  "flow": "flow.json",
+  "host": {
+    "command": "test",
+    "reexecuteRequested": true
+  },
+  "expect": {
+    "reexecuteUsed": false
+  }
+}

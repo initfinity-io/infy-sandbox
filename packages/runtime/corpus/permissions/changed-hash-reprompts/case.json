@@ -1,0 +1,26 @@
+{
+  "title": "A changed flow hash invalidates the approval; non-interactive runs exit 13",
+  "flow": "flow.json",
+  "host": {
+    "interactive": false,
+    "approval": {
+      "pinnedFlowHash": "sha256:stale"
+    },
+    "permissions": {
+      "net": [
+        "api.example.com"
+      ]
+    },
+    "dns": {
+      "api.example.com": "93.184.216.34"
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "error": {
+      "slug": "permission-denied",
+      "code": "IF3101"
+    },
+    "exit": 13
+  }
+}

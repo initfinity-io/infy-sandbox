@@ -1,0 +1,14 @@
+{
+  "title": "A fetch is recorded with redacted headers and body as a blob, and replays offline",
+  "flow": "flow.json",
+  "host": {
+    "dns": {
+      "api.example.test": "203.0.113.7"
+    },
+    "replayNetwork": false
+  },
+  "expect": {
+    "status": "succeeded",
+    "invariant": "replay performs no network call and returns the recorded body"
+  }
+}

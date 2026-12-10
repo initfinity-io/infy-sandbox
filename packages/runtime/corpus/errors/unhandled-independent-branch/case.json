@@ -1,0 +1,15 @@
+{
+  "title": "Without an error edge the run is failed but independent branches finish and partial outputs return",
+  "flow": "flow.json",
+  "expect": {
+    "status": "failed",
+    "order": [
+      "a@0.0 completed",
+      "boom@0.0 failed",
+      "side@0.0 completed"
+    ],
+    "outputs": {
+      "side.out": 2
+    }
+  }
+}

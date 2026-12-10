@@ -1,0 +1,14 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_random_recorded_for_replay",
+  "name": "random-recorded-for-replay",
+  "nodes": [
+    {
+      "id": "r",
+      "type": "t.random",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": []
+}

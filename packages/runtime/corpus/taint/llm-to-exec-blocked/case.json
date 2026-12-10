@@ -1,0 +1,29 @@
+{
+  "title": "llm output reaching exec is blocked in a non-interactive run (IF3501, exit 13)",
+  "flow": "flow.json",
+  "host": {
+    "interactive": false,
+    "permissions": {
+      "exec": true
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "error": {
+      "node": "x",
+      "slug": "taint-blocked",
+      "code": "IF3501"
+    },
+    "exit": 13,
+    "diagnostics": [
+      {
+        "code": "IF1403",
+        "severity": "warning",
+        "path": [
+          "m",
+          "x"
+        ]
+      }
+    ]
+  }
+}

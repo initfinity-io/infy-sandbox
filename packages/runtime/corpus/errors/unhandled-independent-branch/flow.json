@@ -1,0 +1,42 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_unhandled",
+  "name": "unhandled",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "boom",
+      "type": "t.fail",
+      "version": 1,
+      "config": {
+        "code": "node-error",
+        "message": "x"
+      }
+    },
+    {
+      "id": "side",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "a.out",
+      "to": "boom.in"
+    },
+    {
+      "from": "a.out",
+      "to": "side.in"
+    }
+  ]
+}

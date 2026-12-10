@@ -1,0 +1,13 @@
+{
+  "title": "A text blob wired to an image port is IF1005",
+  "flow": "flow.json",
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1005",
+        "severity": "error"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "A major release may add needs",
+  "flow": "flow.json",
+  "host": {
+    "command": "publish",
+    "packs": {
+      "t.add": {
+        "current": "1.0.0",
+        "candidate": "2.0.0",
+        "addsNeeds": [
+          "net"
+        ]
+      }
+    }
+  },
+  "expect": {
+    "publish": {
+      "accepted": true
+    }
+  }
+}

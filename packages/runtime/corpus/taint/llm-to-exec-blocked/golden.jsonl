@@ -1,0 +1,8 @@
+{"planHash":"sha256:8afc188d86f76f8a1c056b355e2885ef77cb5a332417eb3dd1784d3ae7f20c52","seed":1,"type":"RunStarted"}
+{"activation":"p@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"p@0.0","outputs":{"out":"summarize"},"type":"NodeCompleted"}
+{"activation":"m@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"m@0.0","attempt":1,"index":0,"kind":"llm","type":"EffectRecorded","value":{"text":"echo: summarize"}}
+{"activation":"m@0.0","effects":["llm"],"outputs":{"text":"echo: summarize"},"type":"NodeCompleted"}
+{"activation":"x@0.0","error":{"code":"IF3501","message":"Node x takes tainted input and was not approved.","slug":"taint-blocked"},"type":"NodeFailed"}
+{"error":{"code":"IF3501","message":"Node x takes tainted input and was not approved.","node":"x","slug":"taint-blocked"},"status":"failed","type":"RunFinished"}

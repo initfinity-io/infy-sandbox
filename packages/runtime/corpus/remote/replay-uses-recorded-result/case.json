@@ -1,0 +1,35 @@
+{
+  "title": "Replay of a finished job reads the recorded result",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "remote": {
+      "jobId": "job-1",
+      "states": [
+        "running",
+        "succeeded"
+      ],
+      "result": {
+        "out": 7
+      }
+    },
+    "permissions": {
+      "hosts": [
+        "gpu.example.test"
+      ]
+    },
+    "replayServerReachable": false
+  },
+  "expect": {
+    "status": "succeeded",
+    "effects": [
+      {
+        "kind": "remote"
+      },
+      {
+        "kind": "remote"
+      }
+    ],
+    "invariant": "replay with the endpoint unreachable gives the same events"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Exponential backoff on a retryable code; delays are recorded and replay does not sleep",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual"
+  },
+  "expect": {
+    "status": "succeeded",
+    "attempts": {
+      "f@0.0": 3
+    },
+    "retryDelaysMs": [
+      100,
+      200
+    ],
+    "invariant": {
+      "replaySleeps": false
+    }
+  }
+}

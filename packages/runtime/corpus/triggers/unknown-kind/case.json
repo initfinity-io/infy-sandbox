@@ -1,0 +1,13 @@
+{
+  "title": "An unknown trigger kind is IF1304",
+  "flow": "flow.json",
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1304",
+        "severity": "error"
+      }
+    ]
+  }
+}

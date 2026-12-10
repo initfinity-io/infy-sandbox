@@ -1,0 +1,40 @@
+{
+  "title": "A cache hit carries its current input taint: run 1 caches from a literal, run 2 hits from llm and stays tainted",
+  "flow": "flow.json",
+  "host": {
+    "runs": 2,
+    "interactive": false,
+    "permissions": {
+      "exec": true
+    },
+    "firstRunPatch": [
+      {
+        "op": "replace",
+        "path": "/edges/1",
+        "value": {
+          "from": "p.out",
+          "to": "c.in"
+        }
+      }
+    ]
+  },
+  "expect": {
+    "status": "failed",
+    "exit": 13,
+    "secondRun": {
+      "cached": [
+        "c@0.0"
+      ],
+      "taint": {
+        "c.out": [
+          "llm"
+        ]
+      }
+    },
+    "error": {
+      "node": "x",
+      "slug": "taint-blocked",
+      "code": "IF3501"
+    }
+  }
+}

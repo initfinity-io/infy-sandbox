@@ -1,0 +1,35 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "double",
+  "name": "Double",
+  "nodes": [
+    {
+      "id": "n",
+      "type": "std.const",
+      "version": 1,
+      "config": {
+        "value": 21
+      }
+    },
+    {
+      "id": "twice",
+      "type": "std.code",
+      "version": 1,
+      "config": {
+        "inputs": [
+          "n:number"
+        ],
+        "outputs": [
+          "result:number"
+        ],
+        "source": "return { result: inputs.n * 2 };"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "n.out",
+      "to": "twice.n"
+    }
+  ]
+}

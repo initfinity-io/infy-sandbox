@@ -1,0 +1,39 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_plan_mismatch",
+  "name": "plan-mismatch",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "ask",
+      "type": "t.ask",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "add",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 10
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "ask.in"
+    },
+    {
+      "from": "ask.out",
+      "to": "add.in"
+    }
+  ]
+}

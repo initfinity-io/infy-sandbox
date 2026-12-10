@@ -1,0 +1,19 @@
+{
+  "title": "Cancel reaches activations inside a subflow",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "cancel": {
+      "after": "sub@0.0/h@0.0 started",
+      "graceMs": 5000
+    }
+  },
+  "expect": {
+    "status": "canceled",
+    "exit": 12,
+    "canceled": [
+      "sub@0.0/h@0.0",
+      "sub@0.0"
+    ]
+  }
+}

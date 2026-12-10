@@ -1,0 +1,17 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_executor_unavailable",
+  "name": "executor-unavailable",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      },
+      "executor": "python"
+    }
+  ],
+  "edges": []
+}

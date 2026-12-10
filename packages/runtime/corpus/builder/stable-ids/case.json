@@ -1,0 +1,15 @@
+{
+  "title": "The builder uses author-given ids and the output is canonical JSON",
+  "flow": "flow.json",
+  "host": {
+    "command": "build",
+    "runs": 2
+  },
+  "expect": {
+    "build": {
+      "idsAuthorGiven": true,
+      "canonicalJson": true
+    },
+    "invariant": "two builds of the same source produce identical JSON"
+  }
+}

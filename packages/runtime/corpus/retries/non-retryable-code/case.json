@@ -1,0 +1,14 @@
+{
+  "title": "A code that is not retryable fails on the first attempt",
+  "flow": "flow.json",
+  "expect": {
+    "status": "failed",
+    "attempts": {
+      "f@0.0": 1
+    },
+    "error": {
+      "node": "f",
+      "slug": "bad-input"
+    }
+  }
+}

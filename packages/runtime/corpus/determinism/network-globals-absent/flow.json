@@ -1,0 +1,14 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_network_globals_absent",
+  "name": "network-globals-absent",
+  "nodes": [
+    {
+      "id": "x",
+      "type": "t.globals",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": []
+}

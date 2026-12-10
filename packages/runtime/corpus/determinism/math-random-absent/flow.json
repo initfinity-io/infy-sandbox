@@ -1,0 +1,14 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_math_random_absent",
+  "name": "math-random-absent",
+  "nodes": [
+    {
+      "id": "x",
+      "type": "t.rand",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": []
+}

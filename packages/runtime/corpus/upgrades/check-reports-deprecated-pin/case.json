@@ -1,0 +1,22 @@
+{
+  "title": "check reports a deprecated pin and an available upgrade",
+  "flow": "flow.json",
+  "host": {
+    "command": "check",
+    "packs": {
+      "t.add": {
+        "current": "1.0.0",
+        "candidate": "1.2.0",
+        "deprecated": true
+      }
+    }
+  },
+  "expect": {
+    "diagnostics": [
+      {
+        "severity": "warning"
+      }
+    ],
+    "upgradeAvailableReported": true
+  }
+}

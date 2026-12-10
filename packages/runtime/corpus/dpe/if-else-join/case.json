@@ -1,0 +1,19 @@
+{
+  "title": "Join after if/else runs; skipped item is omitted from the array port",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "order": [
+      "v@0.0 completed",
+      "sel@0.0 completed",
+      "hi@0.0 completed",
+      "lo@0.0 skipped",
+      "j@0.0 completed"
+    ],
+    "outputs": {
+      "j.out": [
+        105
+      ]
+    }
+  }
+}

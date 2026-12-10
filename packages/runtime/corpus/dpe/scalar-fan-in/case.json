@@ -1,0 +1,14 @@
+{
+  "title": "Two edges into a scalar port is IF1004",
+  "flow": "flow.json",
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1004",
+        "severity": "error",
+        "location": "s.in"
+      }
+    ]
+  }
+}

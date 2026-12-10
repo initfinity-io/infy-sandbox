@@ -1,0 +1,45 @@
+{
+  "title": "A stdio server is rejected on the browser host",
+  "flow": "flow.json",
+  "host": {
+    "mcp": {
+      "docs": {
+        "tools": {
+          "search": {
+            "description": "Search",
+            "inputSchema": {
+              "type": "object"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "hit"
+                }
+              ],
+              "isError": false
+            }
+          }
+        }
+      }
+    },
+    "permissions": {
+      "hosts": [
+        "mcp.example.test"
+      ],
+      "mcp": [
+        "docs"
+      ]
+    },
+    "hostKind": "browser"
+  },
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "severity": "error",
+        "code": "IF1203"
+      }
+    ]
+  }
+}

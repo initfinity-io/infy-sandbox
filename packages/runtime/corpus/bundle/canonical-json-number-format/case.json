@@ -1,0 +1,7 @@
+{
+  "title": "Hashes use RFC 8785: 1.0 and 1 hash the same, key order does not matter",
+  "flow": "flow.json",
+  "expect": {
+    "invariant": "flowHash equals that of the same flow with value 1 and keys reordered"
+  }
+}

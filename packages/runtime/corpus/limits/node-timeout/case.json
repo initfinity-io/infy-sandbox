@@ -1,0 +1,16 @@
+{
+  "title": "A node over its timeout is aborted and fails timeout",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual"
+  },
+  "expect": {
+    "status": "failed",
+    "exit": 10,
+    "error": {
+      "node": "h",
+      "slug": "timeout",
+      "code": "IF3005"
+    }
+  }
+}

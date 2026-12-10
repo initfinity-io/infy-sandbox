@@ -1,0 +1,5 @@
+#fdl 1
+flow "Fetch"
+
+get(std.http) url=https://api.example.test/status method=GET $needs=`{"net":["api.example.test"]}`
+

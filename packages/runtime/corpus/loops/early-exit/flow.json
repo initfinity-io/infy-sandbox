@@ -1,0 +1,44 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_early_exit",
+  "name": "early-exit",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 5
+      }
+    },
+    {
+      "id": "step",
+      "type": "t.inc",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "gate",
+      "type": "t.lt",
+      "version": 1,
+      "config": {
+        "n": 3
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "step.in"
+    },
+    {
+      "from": "step.out",
+      "to": "gate.in"
+    },
+    {
+      "from": "gate.again",
+      "to": "step.in",
+      "kind": "loop"
+    }
+  ]
+}

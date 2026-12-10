@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/initfinity-io/infy/security/advisories/new
+    about: Report privately. Do not open a public issue for security problems.
+  - name: Account, billing or hosted-service help
+    url: https://initfinity.io/docs
+    about: For problems with your account or the hosted service, use the in-app help or the documentation.

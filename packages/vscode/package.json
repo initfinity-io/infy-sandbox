@@ -1,0 +1,131 @@
+{
+  "name": "initfinity-vscode",
+  "displayName": "Initfinity",
+  "description": "FDL flow files: syntax highlighting, diagnostics, completion, hover, outline, formatting, quick-fixes, references and rename, CodeLens, a graph view and a read-only .flob viewer, powered by `initfinity lsp`.",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "publisher": "initfinity",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Formatters"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:fdl"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "fdl",
+        "aliases": [
+          "Initfinity Flow",
+          "FDL"
+        ],
+        "extensions": [
+          ".fdl"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "jsonValidation": [
+      {
+        "fileMatch": [
+          "*.flow"
+        ],
+        "url": "https://initfinity.io/schemas/flow.json"
+      },
+      {
+        "fileMatch": [
+          "initfinity.json"
+        ],
+        "url": "https://initfinity.io/schemas/initfinity.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "fdl",
+        "scopeName": "source.fdl",
+        "path": "./syntaxes/fdl.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Initfinity",
+      "properties": {
+        "initfinity.path": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Path to the `initfinity` executable. Leave empty to use `node_modules/.bin/initfinity` from the workspace, then `initfinity` from your PATH."
+        },
+        "initfinity.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show \"Open in Initfinity\", a plan summary and reference counts above flows and nodes."
+        },
+        "initfinity.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Log the traffic between VS Code and the language server."
+        }
+      }
+    },
+    "customEditors": [
+      {
+        "viewType": "initfinity.flob",
+        "displayName": "Initfinity FLOB (read only)",
+        "selector": [
+          {
+            "filenamePattern": "*.flob"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "initfinity.showGraph",
+        "title": "Initfinity: Show Graph"
+      },
+      {
+        "command": "initfinity.restartServer",
+        "title": "Initfinity: Restart Language Server"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/bundle.mjs && node ../../scripts/release/notices.mjs \"The Initfinity extension\"",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "pnpm build && node test/e2e/run.mjs",
+    "package": "pnpm build && npx --yes --ignore-scripts @vscode/vsce@4.1.0 package --no-dependencies --out initfinity.vsix"
+  },
+  "files": [
+    "dist/extension.js",
+    "dist/THIRDPARTY-NOTICES.txt",
+    "language-configuration.json",
+    "syntaxes",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "devDependencies": {
+    "@types/vscode": "1.90.0",
+    "@vscode/test-electron": "^3.1.0",
+    "esbuild": "0.28.2",
+    "vscode-languageclient": "^9.0.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/initfinity-io/infy.git",
+    "directory": "packages/vscode"
+  },
+  "homepage": "https://initfinity.io"
+}

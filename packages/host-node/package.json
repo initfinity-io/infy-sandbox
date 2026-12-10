@@ -1,0 +1,58 @@
+{
+  "name": "@initfinity/host-node",
+  "version": "0.1.0",
+  "license": "FSL-1.1-ALv2",
+  "description": "Node host for the Initfinity flow runtime.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/initfinity-io/infy.git",
+    "directory": "packages/host-node"
+  },
+  "homepage": "https://initfinity.io",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/portable.d.ts",
+      "default": "./dist/portable.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ../../scripts/release/strip-comments.mjs dist",
+    "pretest": "pnpm run build",
+    "test": "vitest run --passWithNoTests",
+    "check-types": "tsc --noEmit",
+    "bench": "node bench/bench.mjs",
+    "bench:check": "node bench/bench.mjs --check"
+  },
+  "dependencies": {
+    "@initfinity/flow-schema": "workspace:*",
+    "@initfinity/node-api": "workspace:*",
+    "@initfinity/runtime": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "quickjs-emscripten": "0.32.0",
+    "undici": "7.29.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

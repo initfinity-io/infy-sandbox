@@ -1,0 +1,8 @@
+#fdl 1
+flow "Hello"
+a(std.cnst) value=10
+b(std.const) value=5
+cmp(std.compare) operator=">"
+
+a.out -> cmp.a
+b.out -> cmp.b

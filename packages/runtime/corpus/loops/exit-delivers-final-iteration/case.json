@@ -1,0 +1,13 @@
+{
+  "title": "A body node edge to an outside node delivers only the final iteration",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "o.out": [
+        3
+      ]
+    },
+    "invariant": "o runs once, at iteration 0"
+  }
+}

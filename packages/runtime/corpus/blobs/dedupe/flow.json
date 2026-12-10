@@ -1,0 +1,28 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_dedupe",
+  "name": "dedupe",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.blob",
+      "version": 1,
+      "config": {
+        "bytes": 100,
+        "fill": 7,
+        "mime": "text/plain"
+      }
+    },
+    {
+      "id": "b",
+      "type": "t.blob",
+      "version": 1,
+      "config": {
+        "bytes": 100,
+        "fill": 7,
+        "mime": "text/plain"
+      }
+    }
+  ],
+  "edges": []
+}

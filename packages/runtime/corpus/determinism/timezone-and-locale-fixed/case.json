@@ -1,0 +1,11 @@
+{
+  "title": "Local-time Date methods and locale formatting match on every host",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "d.out": 0
+    },
+    "invariant": "same output with host TZ=Asia/Tokyo and LANG=de_DE"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "A server the host has not approved fails with IF3201",
+  "flow": "flow.json",
+  "host": {
+    "mcp": {
+      "docs": {
+        "tools": {
+          "search": {
+            "description": "Search",
+            "inputSchema": {
+              "type": "object"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "hit"
+                }
+              ],
+              "isError": false
+            }
+          }
+        }
+      }
+    },
+    "permissions": {
+      "hosts": [
+        "mcp.example.test"
+      ],
+      "mcp": []
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "exit": 13,
+    "error": {
+      "node": "m",
+      "code": "IF3201"
+    }
+  }
+}

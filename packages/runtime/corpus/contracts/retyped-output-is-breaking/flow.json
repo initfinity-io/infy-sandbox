@@ -1,0 +1,40 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_retyped_output_is_breaking",
+  "name": "retyped-output-is-breaking",
+  "version": "1.1.0",
+  "inputs": {
+    "x": {
+      "type": "number"
+    }
+  },
+  "outputs": {
+    "y": {
+      "type": "number"
+    }
+  },
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "add",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "add.in"
+    }
+  ]
+}

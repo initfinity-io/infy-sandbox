@@ -1,0 +1,53 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_erredge",
+  "name": "erredge",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "boom",
+      "type": "t.fail",
+      "version": 1,
+      "config": {
+        "code": "bad-input",
+        "message": "nope"
+      }
+    },
+    {
+      "id": "ok",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 1
+      }
+    },
+    {
+      "id": "handler",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "a.out",
+      "to": "boom.in"
+    },
+    {
+      "from": "boom.out",
+      "to": "ok.in"
+    },
+    {
+      "from": "boom.error",
+      "to": "handler.in",
+      "kind": "error"
+    }
+  ]
+}

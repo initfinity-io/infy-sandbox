@@ -1,0 +1,15 @@
+{
+  "title": "Child activations appear under the parent node in the trace",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "p.out": 11
+    },
+    "invariant": {
+      "traceParent": {
+        "s@0.0/inner@0.0": "s@0.0"
+      }
+    }
+  }
+}

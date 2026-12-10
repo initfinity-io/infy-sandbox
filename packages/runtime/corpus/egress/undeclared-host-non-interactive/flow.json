@@ -1,0 +1,21 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_undeclared_host_non_interactive",
+  "name": "undeclared-host-non-interactive",
+  "nodes": [
+    {
+      "id": "f",
+      "type": "t.fetch",
+      "version": 1,
+      "config": {
+        "url": "https://other.example.test/"
+      },
+      "needs": {
+        "net": [
+          "api.example.test"
+        ]
+      }
+    }
+  ],
+  "edges": []
+}

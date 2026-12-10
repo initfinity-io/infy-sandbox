@@ -1,0 +1,40 @@
+{
+  "title": "Narrowing an input schema without a major bump is IF1402",
+  "flow": "flow.json",
+  "host": {
+    "command": "check --against",
+    "previous": {
+      "version": "1.0.0",
+      "inputs": {
+        "x": {
+          "type": "number"
+        }
+      },
+      "outputs": {
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "patch": [
+      {
+        "op": "add",
+        "path": "/inputs/x/minimum",
+        "value": 0
+      }
+    ]
+  },
+  "expect": {
+    "check": {
+      "against": "prev",
+      "breaking": true,
+      "requiresMajor": true
+    },
+    "diagnostics": [
+      {
+        "code": "IF1402",
+        "severity": "error"
+      }
+    ]
+  }
+}

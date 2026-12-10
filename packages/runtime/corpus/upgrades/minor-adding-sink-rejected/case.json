@@ -1,0 +1,25 @@
+{
+  "title": "A minor release that adds a sink is rejected",
+  "flow": "flow.json",
+  "host": {
+    "command": "pack publish",
+    "packs": {
+      "current": {
+        "version": "1.2.0",
+        "sinks": []
+      },
+      "next": {
+        "version": "1.3.0",
+        "sinks": [
+          "exec"
+        ]
+      }
+    }
+  },
+  "expect": {
+    "publish": {
+      "rejected": true,
+      "code": "IF5401"
+    }
+  }
+}

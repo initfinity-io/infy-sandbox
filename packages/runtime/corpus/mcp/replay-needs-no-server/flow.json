@@ -1,0 +1,49 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_replay_needs_no_server",
+  "name": "replay-needs-no-server",
+  "mcpServers": {
+    "docs": {
+      "transport": "http",
+      "url": "https://mcp.example.test/"
+    }
+  },
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "m",
+      "type": "t.mcpcall",
+      "version": 1,
+      "config": {
+        "server": "docs",
+        "tool": "search",
+        "args": {
+          "q": "x"
+        }
+      }
+    },
+    {
+      "id": "after",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "m.in"
+    },
+    {
+      "from": "m.out",
+      "to": "after.in"
+    }
+  ]
+}

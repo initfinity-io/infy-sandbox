@@ -1,0 +1,4 @@
+{"planHash":"sha256:5f47695d2804195252cf7b154e450254d328c4650742d714b6242d9f70620c8d","seed":1,"type":"RunStarted"}
+{"activation":"f@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"f@0.0","error":{"code":"IF2001","message":"failed","slug":"bad-input"},"type":"NodeFailed"}
+{"error":{"code":"IF2001","message":"failed","node":"f","slug":"bad-input"},"status":"failed","type":"RunFinished"}

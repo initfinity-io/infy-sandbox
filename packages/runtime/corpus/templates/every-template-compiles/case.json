@@ -1,0 +1,10 @@
+{
+  "title": "Every official template compiles clean and runs on the fixture host",
+  "flow": "flow.json",
+  "host": {
+    "over": "official-templates"
+  },
+  "expect": {
+    "invariant": "for each template: compile has no error diagnostics; run with its sample inputs succeeds; fdl, json and flob round-trip equal"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_shared_run_state",
+  "name": "shared-run-state",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.tick",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "b",
+      "type": "t.tick",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "a.out",
+      "to": "b.in"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_mime_mismatch",
+  "name": "mime-mismatch",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.blob",
+      "version": 1,
+      "config": {
+        "bytes": 10,
+        "fill": 1,
+        "mime": "text/plain"
+      }
+    },
+    {
+      "id": "u",
+      "type": "t.blobuse",
+      "version": 1,
+      "config": {
+        "accepts": "image/*"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "a.out",
+      "to": "u.in"
+    }
+  ]
+}

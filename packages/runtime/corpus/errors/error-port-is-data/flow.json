@@ -1,0 +1,25 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_error_port_is_data",
+  "name": "error-port-is-data",
+  "nodes": [
+    {
+      "id": "w",
+      "type": "t.warn",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "p",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "w.out",
+      "to": "p.in"
+    }
+  ]
+}

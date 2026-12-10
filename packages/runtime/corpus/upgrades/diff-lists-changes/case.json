@@ -1,0 +1,30 @@
+{
+  "title": "upgrade reports node version changes, needs diff and a compile re-check",
+  "flow": "flow.json",
+  "host": {
+    "command": "upgrade",
+    "packs": {
+      "t.add": {
+        "current": "1.0.0",
+        "candidate": "2.0.0",
+        "addsNeeds": [
+          "net"
+        ]
+      }
+    }
+  },
+  "expect": {
+    "upgrade": {
+      "changedNodes": [
+        "t.add@1->2"
+      ],
+      "needsDiff": {
+        "added": [
+          "net"
+        ]
+      },
+      "recheck": "ok"
+    },
+    "pinsUpdated": false
+  }
+}

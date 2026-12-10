@@ -1,0 +1,13 @@
+{
+  "title": "A pack opted into inline with --inline is refused by deploy",
+  "flow": "flow.json",
+  "host": {
+    "command": "deploy",
+    "packInlineDev": true
+  },
+  "expect": {
+    "deploy": {
+      "accepted": false
+    }
+  }
+}

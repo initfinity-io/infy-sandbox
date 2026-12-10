@@ -1,0 +1,16 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_depth_limit",
+  "name": "depth-limit",
+  "nodes": [
+    {
+      "id": "s",
+      "type": "t.sub",
+      "version": 1,
+      "config": {
+        "ref": "self"
+      }
+    }
+  ],
+  "edges": []
+}

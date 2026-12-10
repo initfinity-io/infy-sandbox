@@ -1,0 +1,25 @@
+{
+  "title": "Bundling twice yields the same bundle hash and no timestamps",
+  "flow": "flow.json",
+  "host": {
+    "command": "bundle",
+    "host": {
+      "runs": 2
+    }
+  },
+  "expect": {
+    "bundle": {
+      "format": "initfinity.bundle/1",
+      "hasTimestamps": false,
+      "hashStable": true,
+      "fields": [
+        "flow",
+        "flowHash",
+        "packs",
+        "subflows",
+        "declaration",
+        "triggers"
+      ]
+    }
+  }
+}

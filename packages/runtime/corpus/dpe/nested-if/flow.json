@@ -1,0 +1,97 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_nested_if",
+  "name": "nested-if",
+  "nodes": [
+    {
+      "id": "c",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 5
+      }
+    },
+    {
+      "id": "if1",
+      "type": "t.if",
+      "version": 1,
+      "config": {
+        "test": "gt",
+        "than": 3
+      }
+    },
+    {
+      "id": "if2",
+      "type": "t.if",
+      "version": 1,
+      "config": {
+        "test": "gt",
+        "than": 10
+      }
+    },
+    {
+      "id": "a",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 1
+      }
+    },
+    {
+      "id": "b",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 2
+      }
+    },
+    {
+      "id": "d",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 3
+      }
+    },
+    {
+      "id": "j",
+      "type": "t.merge",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "c.out",
+      "to": "if1.in"
+    },
+    {
+      "from": "if1.then",
+      "to": "if2.in"
+    },
+    {
+      "from": "if1.else",
+      "to": "d.in"
+    },
+    {
+      "from": "if2.then",
+      "to": "a.in"
+    },
+    {
+      "from": "if2.else",
+      "to": "b.in"
+    },
+    {
+      "from": "a.out",
+      "to": "j.items"
+    },
+    {
+      "from": "b.out",
+      "to": "j.items"
+    },
+    {
+      "from": "d.out",
+      "to": "j.items"
+    }
+  ]
+}

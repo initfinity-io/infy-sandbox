@@ -1,0 +1,40 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_cancel_oldest",
+  "name": "cancel-oldest",
+  "triggers": [
+    {
+      "id": "t1",
+      "kind": "event",
+      "config": {
+        "source": "host:tick"
+      },
+      "concurrency": {
+        "max": 1,
+        "overflow": "cancel-oldest"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "h",
+      "type": "t.hang",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "h.in"
+    }
+  ]
+}

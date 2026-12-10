@@ -1,0 +1,60 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_subflow_propagation",
+  "name": "subflow-propagation",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "sub",
+      "type": "t.sub",
+      "version": 1,
+      "config": {
+        "flow": {
+          "format": "initfinity.flow/1",
+          "id": "c_child",
+          "inputs": {
+            "x": {
+              "type": "number"
+            }
+          },
+          "outputs": {
+            "y": {
+              "type": "number"
+            }
+          },
+          "nodes": [
+            {
+              "id": "h",
+              "type": "t.hang",
+              "version": 1,
+              "config": {}
+            }
+          ],
+          "edges": [
+            {
+              "from": "$input.x",
+              "to": "h.in"
+            },
+            {
+              "from": "h.out",
+              "to": "$output.y"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "sub.x"
+    }
+  ]
+}

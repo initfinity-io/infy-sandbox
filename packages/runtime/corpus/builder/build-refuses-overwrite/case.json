@@ -1,0 +1,14 @@
+{
+  "title": "build refuses to overwrite hand-edited JSON",
+  "flow": "flow.json",
+  "host": {
+    "command": "build",
+    "edit": "json"
+  },
+  "expect": {
+    "build": {
+      "ok": false,
+      "overwritten": false
+    }
+  }
+}

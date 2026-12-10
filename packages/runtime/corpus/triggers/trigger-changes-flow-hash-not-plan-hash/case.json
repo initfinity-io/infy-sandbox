@@ -1,0 +1,32 @@
+{
+  "title": "Adding a trigger changes the flow hash and declaration but not the plan hash",
+  "flow": "flow.json",
+  "host": {
+    "runs": 2,
+    "secondRunPatch": [
+      {
+        "op": "add",
+        "path": "/triggers",
+        "value": [
+          {
+            "id": "t1",
+            "kind": "webhook",
+            "config": {
+              "method": "POST",
+              "path": "/in"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "status": "succeeded",
+    "invariant": "planHash equal across runs; flowHash differs; declaration.triggers = [webhook]",
+    "declaration": {
+      "triggers": [
+        "webhook"
+      ]
+    }
+  }
+}

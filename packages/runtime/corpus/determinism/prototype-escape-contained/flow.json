@@ -1,0 +1,14 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_prototype_escape_contained",
+  "name": "prototype-escape-contained",
+  "nodes": [
+    {
+      "id": "x",
+      "type": "t.escape",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": []
+}

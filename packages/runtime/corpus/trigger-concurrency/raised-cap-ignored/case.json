@@ -1,0 +1,39 @@
+{
+  "title": "A policy above the host cap is clamped with a diagnostic",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "fire": [
+      {
+        "trigger": "t1",
+        "payload": {
+          "i": 0
+        }
+      },
+      {
+        "trigger": "t1",
+        "payload": {
+          "i": 1
+        }
+      },
+      {
+        "trigger": "t1",
+        "payload": {
+          "i": 2
+        }
+      }
+    ],
+    "limits": {
+      "hostRunCap": 2
+    }
+  },
+  "expect": {
+    "diagnostics": [
+      {
+        "severity": "warning",
+        "code": "IF1312"
+      }
+    ],
+    "effectiveMax": "host cap"
+  }
+}

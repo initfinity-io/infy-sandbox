@@ -1,0 +1,41 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_full_queue_drops",
+  "name": "full-queue-drops",
+  "triggers": [
+    {
+      "id": "t1",
+      "kind": "event",
+      "config": {
+        "source": "host:tick"
+      },
+      "concurrency": {
+        "max": 1,
+        "overflow": "queue",
+        "queueDepth": 1
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "h",
+      "type": "t.hang",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "h.in"
+    }
+  ]
+}

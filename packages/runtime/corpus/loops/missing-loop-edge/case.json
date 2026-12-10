@@ -1,0 +1,13 @@
+{
+  "title": "A cycle without a loop edge is IF1101",
+  "flow": "flow.json",
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1101",
+        "severity": "error"
+      }
+    ]
+  }
+}

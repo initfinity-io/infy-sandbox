@@ -1,0 +1,35 @@
+{
+  "title": "IF1002 carries ranked fixes; the rename is not safe, so check --fix leaves the file unchanged",
+  "flow": "flow.json",
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1002",
+        "severity": "error",
+        "path": "/edges/0/from",
+        "expected": [
+          "out"
+        ],
+        "found": "ot",
+        "fixes": [
+          {
+            "title": "Rename port to out",
+            "safe": false,
+            "patch": [
+              {
+                "op": "replace",
+                "path": "/edges/0/from",
+                "value": "a.out"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checkFix": {
+      "applied": [],
+      "fileUnchanged": true
+    }
+  }
+}

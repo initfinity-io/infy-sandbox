@@ -1,0 +1,17 @@
+{
+  "title": "Module-level mutable state in an inline-eligible node is a lint error",
+  "flow": "flow.json",
+  "host": {
+    "command": "pack test"
+  },
+  "expect": {
+    "packTest": {
+      "diagnostics": [
+        {
+          "severity": "error",
+          "code": "IF1404"
+        }
+      ]
+    }
+  }
+}

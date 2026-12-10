@@ -1,0 +1,22 @@
+{
+  "title": "A redirect from a public host into a link-local address is blocked on the hop",
+  "flow": "flow.json",
+  "host": {
+    "interactive": false,
+    "dns": {
+      "api.example.test": "93.184.216.34"
+    },
+    "redirects": {
+      "https://api.example.test/r": "http://169.254.169.254/latest"
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "error": {
+      "node": "f",
+      "slug": "egress-blocked",
+      "code": "IF3102"
+    },
+    "exit": 13
+  }
+}

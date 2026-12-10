@@ -1,0 +1,28 @@
+{
+  "title": "An answer fed after the deadline loses to the timer and is IF4302",
+  "flow": "flow.json",
+  "resume": [
+    {
+      "activation": "ap@0.0",
+      "answer": "approve"
+    }
+  ],
+  "host": {
+    "clock": "virtual",
+    "processExitsAfterSuspend": true,
+    "advanceMsAfterSuspend": 120000
+  },
+  "expect": {
+    "status": "suspended",
+    "exit": 11,
+    "afterResume": {
+      "status": "succeeded",
+      "resumeError": {
+        "code": "IF4302"
+      },
+      "outputs": {
+        "to.out": 1
+      }
+    }
+  }
+}

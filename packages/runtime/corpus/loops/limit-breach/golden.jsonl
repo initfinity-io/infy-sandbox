@@ -1,0 +1,17 @@
+{"planHash":"sha256:dfb9fd8d5be0a55d9e9da8ed95e946fa6be031fe3597986944e992cac5861229","seed":1,"type":"RunStarted"}
+{"activation":"seed@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"seed@0.0","outputs":{"out":0},"type":"NodeCompleted"}
+{"activation":"step@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"step@0.0","outputs":{"out":1},"type":"NodeCompleted"}
+{"activation":"gate@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"gate@0.0","outputs":{"again":1},"type":"NodeCompleted"}
+{"activation":"step@0.1","attempt":1,"type":"NodeStarted"}
+{"activation":"step@0.1","outputs":{"out":2},"type":"NodeCompleted"}
+{"activation":"gate@0.1","attempt":1,"type":"NodeStarted"}
+{"activation":"gate@0.1","outputs":{"again":2},"type":"NodeCompleted"}
+{"activation":"step@0.2","attempt":1,"type":"NodeStarted"}
+{"activation":"step@0.2","outputs":{"out":3},"type":"NodeCompleted"}
+{"activation":"gate@0.2","attempt":1,"type":"NodeStarted"}
+{"activation":"gate@0.2","outputs":{"again":3},"type":"NodeCompleted"}
+{"activation":"gate@0.2","error":{"code":"IF3002","message":"Loop at gate reached 3 iterations.","slug":"loop-limit"},"supersedes":true,"type":"NodeFailed"}
+{"error":{"code":"IF3002","message":"Loop at gate reached 3 iterations.","node":"gate","slug":"loop-limit"},"status":"failed","type":"RunFinished"}

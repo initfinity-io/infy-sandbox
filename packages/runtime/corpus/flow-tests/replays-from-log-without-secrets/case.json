@@ -1,0 +1,12 @@
+{
+  "title": "A test replays from its log with no network or secrets",
+  "flow": "flow.json",
+  "host": {
+    "command": "test"
+  },
+  "expect": {
+    "status": "succeeded",
+    "testResult": "pass",
+    "liveEffects": 0
+  }
+}

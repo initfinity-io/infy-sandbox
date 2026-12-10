@@ -1,0 +1,37 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_output_schema_in_pin",
+  "name": "output-schema-in-pin",
+  "mcpServers": {
+    "docs": {
+      "transport": "http",
+      "url": "https://mcp.example.test/"
+    }
+  },
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "m",
+      "type": "t.mcpcall",
+      "version": 1,
+      "config": {
+        "server": "docs",
+        "tool": "search",
+        "args": {}
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "m.in"
+    }
+  ]
+}

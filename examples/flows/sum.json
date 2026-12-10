@@ -1,0 +1,41 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "sum",
+  "name": "Sum",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "std.const",
+      "version": 1,
+      "config": {
+        "value": 2
+      }
+    },
+    {
+      "id": "b",
+      "type": "std.const",
+      "version": 1,
+      "config": {
+        "value": 3
+      }
+    },
+    {
+      "id": "total",
+      "type": "std.math",
+      "version": 1,
+      "config": {
+        "op": "add"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "a.out",
+      "to": "total.a"
+    },
+    {
+      "from": "b.out",
+      "to": "total.b"
+    }
+  ]
+}

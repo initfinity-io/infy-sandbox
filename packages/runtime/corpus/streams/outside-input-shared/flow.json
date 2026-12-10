@@ -1,0 +1,53 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_outside_input_shared",
+  "name": "outside-input-shared",
+  "nodes": [
+    {
+      "id": "s",
+      "type": "t.stream",
+      "version": 1,
+      "config": {
+        "items": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "p",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "k",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 100
+      }
+    },
+    {
+      "id": "j",
+      "type": "t.sum",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "s.out",
+      "to": "p.in"
+    },
+    {
+      "from": "p.out",
+      "to": "j.items"
+    },
+    {
+      "from": "k.out",
+      "to": "j.items"
+    }
+  ]
+}

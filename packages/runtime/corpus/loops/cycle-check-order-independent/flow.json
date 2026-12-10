@@ -1,0 +1,33 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_cycle_check_order_independent",
+  "name": "cycle-check-order-independent",
+  "nodes": [
+    {
+      "id": "b",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 1
+      }
+    },
+    {
+      "id": "a",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "b.out",
+      "to": "a.in"
+    },
+    {
+      "from": "a.out",
+      "to": "b.in"
+    }
+  ]
+}

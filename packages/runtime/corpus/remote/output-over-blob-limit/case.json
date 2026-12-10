@@ -1,0 +1,27 @@
+{
+  "title": "Remote output counts against the blob budget",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "remote": {
+      "jobId": "job-1",
+      "states": [
+        "succeeded"
+      ],
+      "resultBlobBytes": 600000000
+    },
+    "permissions": {
+      "hosts": [
+        "gpu.example.test"
+      ]
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "exit": 10,
+    "error": {
+      "node": "r",
+      "slug": "blob-limit"
+    }
+  }
+}

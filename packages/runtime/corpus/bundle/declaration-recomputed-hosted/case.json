@@ -1,0 +1,14 @@
+{
+  "title": "The hosted side recomputes the declaration and rejects a forged one",
+  "flow": "flow.json",
+  "host": {
+    "command": "deploy",
+    "tamper": "declaration"
+  },
+  "expect": {
+    "deploy": {
+      "accepted": false,
+      "code": "IF5301"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "@initfinity/client",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "Typed client for the Initfinity CLI API (/api/cli/v1), generated from its OpenAPI document. No engine dependency.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/initfinity-io/infy.git",
+    "directory": "packages/client"
+  },
+  "homepage": "https://initfinity.io",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "openapi.json",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./openapi.json": "./openapi.json"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "tsc -p tsconfig.build.json && node ../../scripts/release/strip-comments.mjs dist",
+    "test": "vitest run",
+    "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "openapi-typescript": "7.13.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

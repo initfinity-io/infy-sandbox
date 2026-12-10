@@ -1,0 +1,17 @@
+{
+  "title": "A flow with no declared inputs and outputs cannot be served as an MCP tool",
+  "flow": "flow.json",
+  "host": {
+    "command": "mcp serve"
+  },
+  "expect": {
+    "mcpServe": {
+      "exposed": false,
+      "diagnostics": [
+        {
+          "severity": "error"
+        }
+      ]
+    }
+  }
+}

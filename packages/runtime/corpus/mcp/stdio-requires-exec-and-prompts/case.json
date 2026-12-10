@@ -1,0 +1,44 @@
+{
+  "title": "A stdio server needs the exec need and always prompts",
+  "flow": "flow.json",
+  "host": {
+    "mcp": {
+      "docs": {
+        "tools": {
+          "search": {
+            "description": "Search",
+            "inputSchema": {
+              "type": "object"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "hit"
+                }
+              ],
+              "isError": false
+            }
+          }
+        }
+      }
+    },
+    "permissions": {
+      "exec": [
+        "node"
+      ],
+      "mcp": [
+        "docs"
+      ]
+    }
+  },
+  "expect": {
+    "status": "succeeded",
+    "declaration": {
+      "needs": [
+        "exec"
+      ]
+    },
+    "promptedAlways": true
+  }
+}

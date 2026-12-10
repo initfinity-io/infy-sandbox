@@ -1,0 +1,10 @@
+{
+  "title": "Math.random is not available",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "x.out": "unavailable"
+    }
+  }
+}

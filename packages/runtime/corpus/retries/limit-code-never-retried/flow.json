@@ -1,0 +1,25 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_limit_code_never_retried",
+  "name": "limit-code-never-retried",
+  "nodes": [
+    {
+      "id": "f",
+      "type": "t.failn",
+      "version": 1,
+      "config": {
+        "code": "output-limit",
+        "times": 1
+      },
+      "retry": {
+        "max": 3,
+        "backoff": "fixed",
+        "delayMs": 10,
+        "on": [
+          "output-limit"
+        ]
+      }
+    }
+  ],
+  "edges": []
+}

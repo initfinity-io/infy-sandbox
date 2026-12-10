@@ -1,0 +1,61 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_state_carries_taint",
+  "name": "state-carries-taint",
+  "nodes": [
+    {
+      "id": "p",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": "x"
+      }
+    },
+    {
+      "id": "m",
+      "type": "t.llm",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "w",
+      "type": "t.setstate",
+      "version": 1,
+      "config": {
+        "key": "k"
+      }
+    },
+    {
+      "id": "r",
+      "type": "t.getstate",
+      "version": 1,
+      "config": {
+        "key": "k"
+      }
+    },
+    {
+      "id": "x",
+      "type": "t.exec",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "p.out",
+      "to": "m.prompt"
+    },
+    {
+      "from": "m.text",
+      "to": "w.in"
+    },
+    {
+      "from": "w.out",
+      "to": "r.after"
+    },
+    {
+      "from": "r.out",
+      "to": "x.cmd"
+    }
+  ]
+}

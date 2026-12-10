@@ -1,0 +1,14 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_object_order_caught_by_replay",
+  "name": "object-order-caught-by-replay",
+  "nodes": [
+    {
+      "id": "x",
+      "type": "t.flaky",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": []
+}

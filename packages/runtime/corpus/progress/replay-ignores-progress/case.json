@@ -1,0 +1,12 @@
+{
+  "title": "Replay equivalence ignores progress and preview events",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "replayProgressDiffers": true
+  },
+  "expect": {
+    "status": "succeeded",
+    "invariant": "a replay that emits different progress events still matches"
+  }
+}

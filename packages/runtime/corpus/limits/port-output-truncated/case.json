@@ -1,0 +1,20 @@
+{
+  "title": "An oversize non-blob output is truncated with IF3007, not failed",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "p.out": {
+        "_truncated": true,
+        "bytes": 3000000
+      }
+    },
+    "diagnostics": [
+      {
+        "code": "IF3007",
+        "severity": "warning",
+        "location": "b.out"
+      }
+    ]
+  }
+}

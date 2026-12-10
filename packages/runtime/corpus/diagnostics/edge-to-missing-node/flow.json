@@ -1,0 +1,21 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_edge_to_missing_node",
+  "name": "edge-to-missing-node",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "ghost.in"
+    }
+  ]
+}

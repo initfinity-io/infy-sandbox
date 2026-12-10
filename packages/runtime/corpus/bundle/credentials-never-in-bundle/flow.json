@@ -1,0 +1,17 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_credentials_never_in_bundle",
+  "name": "credentials-never-in-bundle",
+  "nodes": [
+    {
+      "id": "f",
+      "type": "t.secretfetch",
+      "version": 1,
+      "config": {
+        "url": "https://api.example.test/",
+        "credential": "API"
+      }
+    }
+  ],
+  "edges": []
+}

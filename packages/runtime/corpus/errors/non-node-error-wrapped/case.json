@@ -1,0 +1,13 @@
+{
+  "title": "A thrown value that is not a NodeError is wrapped as node-error",
+  "flow": "flow.json",
+  "expect": {
+    "status": "failed",
+    "exit": 10,
+    "error": {
+      "node": "f",
+      "slug": "node-error",
+      "code": "IF2001"
+    }
+  }
+}

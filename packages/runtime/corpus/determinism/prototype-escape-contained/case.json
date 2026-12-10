@@ -1,0 +1,13 @@
+{
+  "title": "Constructor-chain escape from an untrusted node reaches no host global",
+  "flow": "flow.json",
+  "host": {
+    "executor": "quickjs"
+  },
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "x.out": "contained"
+    }
+  }
+}

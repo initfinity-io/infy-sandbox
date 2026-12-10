@@ -1,0 +1,17 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_timezone_and_locale_fixed",
+  "name": "timezone-and-locale-fixed",
+  "nodes": [
+    {
+      "id": "d",
+      "type": "t.date",
+      "version": 1,
+      "config": {
+        "ms": 0,
+        "method": "getHours"
+      }
+    }
+  ],
+  "edges": []
+}

@@ -1,0 +1,14 @@
+{
+  "title": "An edge to a missing node is IF1302",
+  "flow": "flow.json",
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1302",
+        "severity": "error",
+        "path": "/edges/0/to"
+      }
+    ]
+  }
+}

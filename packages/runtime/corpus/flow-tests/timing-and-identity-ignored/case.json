@@ -1,0 +1,18 @@
+{
+  "title": "Timings, usage, by, at, progress and previews are ignored",
+  "flow": "flow.json",
+  "host": {
+    "command": "test",
+    "logDiffers": [
+      "durationMs",
+      "usage",
+      "by",
+      "at",
+      "progress",
+      "preview"
+    ]
+  },
+  "expect": {
+    "testResult": "pass"
+  }
+}

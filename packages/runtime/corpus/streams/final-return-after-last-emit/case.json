@@ -1,0 +1,8 @@
+{
+  "title": "A stream final return is an ordinary result delivered after the last emit",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "invariant": "p receives 1, 2 in waves 1 and 2, then the final value 9 in wave 0; none after the stream closes"
+  }
+}

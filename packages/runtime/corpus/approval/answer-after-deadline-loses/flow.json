@@ -1,0 +1,40 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_answer_after_deadline_loses",
+  "name": "answer-after-deadline-loses",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "ap",
+      "type": "t.approve",
+      "version": 1,
+      "config": {
+        "title": "Ship?",
+        "timeoutSec": 60
+      }
+    },
+    {
+      "id": "to",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "ap.in"
+    },
+    {
+      "from": "ap.timeout",
+      "to": "to.in"
+    }
+  ]
+}

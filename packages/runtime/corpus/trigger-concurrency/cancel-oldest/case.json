@@ -1,0 +1,31 @@
+{
+  "title": "Overflow cancel-oldest cancels the oldest active run then starts",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "fire": [
+      {
+        "trigger": "t1",
+        "payload": {
+          "i": 0
+        }
+      },
+      {
+        "trigger": "t1",
+        "payload": {
+          "i": 1
+        }
+      }
+    ]
+  },
+  "expect": {
+    "decisions": [
+      "started",
+      "canceledOldest"
+    ],
+    "runsCanceled": [
+      0
+    ],
+    "runsStarted": 2
+  }
+}

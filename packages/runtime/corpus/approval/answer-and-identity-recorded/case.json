@@ -1,0 +1,27 @@
+{
+  "title": "The answer and the answering identity are recorded for replay",
+  "flow": "flow.json",
+  "resume": [
+    {
+      "activation": "a@0.0",
+      "answer": "approve",
+      "by": "user:1"
+    }
+  ],
+  "expect": {
+    "status": "suspended",
+    "exit": 11,
+    "awaiting": [
+      "a@0.0"
+    ],
+    "afterResume": {
+      "status": "succeeded",
+      "exit": 0,
+      "nodeResumed": {
+        "answer": "approve",
+        "by": "user:1"
+      },
+      "invariant": "replay never re-asks"
+    }
+  }
+}

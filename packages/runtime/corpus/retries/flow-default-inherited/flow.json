@@ -1,0 +1,34 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_flow_default_inherited",
+  "name": "flow-default-inherited",
+  "retry": {
+    "max": 2,
+    "backoff": "fixed",
+    "delayMs": 10
+  },
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.failn",
+      "version": 1,
+      "config": {
+        "code": "net-error",
+        "times": 1
+      }
+    },
+    {
+      "id": "b",
+      "type": "t.failn",
+      "version": 1,
+      "config": {
+        "code": "net-error",
+        "times": 1
+      },
+      "retry": {
+        "max": 0
+      }
+    }
+  ],
+  "edges": []
+}

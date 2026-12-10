@@ -1,0 +1,12 @@
+{
+  "title": "An eval task is a test with a scoring function and model effects enabled",
+  "flow": "flow.json",
+  "host": {
+    "command": "eval",
+    "scorer": "exact"
+  },
+  "expect": {
+    "evalScore": true,
+    "modelEffectsEnabled": true
+  }
+}

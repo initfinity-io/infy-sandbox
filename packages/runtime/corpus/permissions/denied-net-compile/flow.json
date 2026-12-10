@@ -1,0 +1,16 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_denied_net_compile",
+  "name": "denied-net-compile",
+  "nodes": [
+    {
+      "id": "f",
+      "type": "t.fetch",
+      "version": 1,
+      "config": {
+        "url": "https://api.example.com/v1"
+      }
+    }
+  ],
+  "edges": []
+}

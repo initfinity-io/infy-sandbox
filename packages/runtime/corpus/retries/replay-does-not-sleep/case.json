@@ -1,0 +1,13 @@
+{
+  "title": "Replay of a retried run follows recorded attempts with no wall-clock delay",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual"
+  },
+  "expect": {
+    "status": "succeeded",
+    "invariant": {
+      "replayWallMsUnder": 1000
+    }
+  }
+}

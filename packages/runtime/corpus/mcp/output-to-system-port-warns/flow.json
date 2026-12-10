@@ -1,0 +1,59 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_output_to_system_port_warns",
+  "name": "output-to-system-port-warns",
+  "mcpServers": {
+    "docs": {
+      "transport": "http",
+      "url": "https://mcp.example.test/"
+    }
+  },
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "m",
+      "type": "t.mcpcall",
+      "version": 1,
+      "config": {
+        "server": "docs",
+        "tool": "search",
+        "args": {
+          "q": "x"
+        }
+      }
+    },
+    {
+      "id": "after",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "l",
+      "type": "t.llm",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "m.in"
+    },
+    {
+      "from": "m.out",
+      "to": "after.in"
+    },
+    {
+      "from": "m.out",
+      "to": "l.system"
+    }
+  ]
+}

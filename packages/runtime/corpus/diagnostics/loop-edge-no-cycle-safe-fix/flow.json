@@ -1,0 +1,30 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_loop_edge_no_cycle_safe_fix",
+  "name": "loop-edge-no-cycle-safe-fix",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "a",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "a.in",
+      "kind": "loop"
+    }
+  ]
+}

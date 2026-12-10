@@ -1,0 +1,16 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_non_serializable_output",
+  "name": "non-serializable-output",
+  "nodes": [
+    {
+      "id": "x",
+      "type": "t.leak",
+      "version": 1,
+      "config": {
+        "kind": "function"
+      }
+    }
+  ],
+  "edges": []
+}

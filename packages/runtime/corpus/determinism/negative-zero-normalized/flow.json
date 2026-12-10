@@ -1,0 +1,16 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_negative_zero_normalized",
+  "name": "negative-zero-normalized",
+  "nodes": [
+    {
+      "id": "l",
+      "type": "t.leak",
+      "version": 1,
+      "config": {
+        "kind": "negzero-undefined"
+      }
+    }
+  ],
+  "edges": []
+}

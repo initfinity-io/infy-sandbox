@@ -1,0 +1,12 @@
+{
+  "title": "A skipped item is omitted from an array port and the node still runs",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "m.out": [
+        10
+      ]
+    }
+  }
+}

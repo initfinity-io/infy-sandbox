@@ -1,0 +1,19 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_ask_never_retried",
+  "name": "ask-never-retried",
+  "nodes": [
+    {
+      "id": "ask",
+      "type": "t.ask",
+      "version": 1,
+      "config": {},
+      "retry": {
+        "max": 3,
+        "backoff": "exponential",
+        "delayMs": 100
+      }
+    }
+  ],
+  "edges": []
+}

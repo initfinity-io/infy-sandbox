@@ -1,0 +1,20 @@
+{
+  "title": "A payload over 64 KB is stored as a blob",
+  "flow": "flow.json",
+  "host": {
+    "fire": [
+      {
+        "trigger": "t1",
+        "payloadBytes": 70000
+      }
+    ]
+  },
+  "expect": {
+    "status": "succeeded",
+    "runStarted": {
+      "trigger": {
+        "payloadIsBlob": true
+      }
+    }
+  }
+}

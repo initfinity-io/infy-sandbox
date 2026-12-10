@@ -1,0 +1,21 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_allow_private_local_only",
+  "name": "allow-private-local-only",
+  "nodes": [
+    {
+      "id": "f",
+      "type": "t.fetch",
+      "version": 1,
+      "config": {
+        "url": "https://api.example.test/data"
+      },
+      "needs": {
+        "net": [
+          "api.example.test"
+        ]
+      }
+    }
+  ],
+  "edges": []
+}

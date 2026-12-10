@@ -1,0 +1,14 @@
+{
+  "title": "A hosted-side hash mismatch is IF5301",
+  "flow": "flow.json",
+  "host": {
+    "command": "deploy",
+    "tamper": "flow"
+  },
+  "expect": {
+    "deploy": {
+      "accepted": false,
+      "code": "IF5301"
+    }
+  }
+}

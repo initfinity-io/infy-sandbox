@@ -1,0 +1,13 @@
+{
+  "title": "cache on a node whose manifest is not cacheable is IF1310",
+  "flow": "flow.json",
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1310",
+        "severity": "error"
+      }
+    ]
+  }
+}

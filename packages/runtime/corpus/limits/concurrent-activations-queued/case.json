@@ -1,0 +1,13 @@
+{
+  "title": "Activations over the host concurrency cap queue; the log matches an uncapped run",
+  "flow": "flow.json",
+  "host": {
+    "limits": {
+      "concurrentActivations": 1
+    }
+  },
+  "expect": {
+    "status": "succeeded",
+    "invariant": "event log identical with concurrency 1 and 4"
+  }
+}

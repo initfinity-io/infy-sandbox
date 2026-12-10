@@ -1,0 +1,49 @@
+{
+  "name": "@initfinity/catalog",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "Generated node catalog (metadata only) and its schema. No engine code.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/initfinity-io/infy.git",
+    "directory": "packages/catalog"
+  },
+  "homepage": "https://initfinity.io",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "data",
+    "LICENSE",
+    "NOTICE",
+    "DATA-LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./data/*": "./data/*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ../../scripts/release/strip-comments.mjs dist",
+    "test": "vitest run",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

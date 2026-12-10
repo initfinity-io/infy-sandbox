@@ -1,0 +1,18 @@
+{
+  "title": "After timeoutSec the timeout port fires",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "advanceMsAfterSuspend": 31000
+  },
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "to.out": 1001
+    },
+    "skipped": [
+      "ok",
+      "no"
+    ]
+  }
+}

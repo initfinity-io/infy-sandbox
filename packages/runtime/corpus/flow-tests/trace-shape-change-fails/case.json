@@ -1,0 +1,16 @@
+{
+  "title": "A changed activation order or status fails the test",
+  "flow": "flow.json",
+  "host": {
+    "command": "test",
+    "logDiffers": [
+      "order"
+    ]
+  },
+  "expect": {
+    "testResult": "fail",
+    "firstDifference": {
+      "kind": "trace-shape"
+    }
+  }
+}

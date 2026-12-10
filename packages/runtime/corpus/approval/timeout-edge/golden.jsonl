@@ -1,0 +1,12 @@
+{"planHash":"sha256:81b584a532b8268e695214acf0e2342a60a5bf19d9b8aa0a0dcc8d9212e28582","seed":1,"type":"RunStarted"}
+{"activation":"seed@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"seed@0.0","outputs":{"out":1},"type":"NodeCompleted"}
+{"activation":"a@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"a@0.0","kind":"approve","prompt":{"kind":"approve","promptHash":"sha256:95e19db564829e165f60538e51203926e2232671ef600115037ba32fcaf3a712","title":"Ship?"},"timeout":{"ms":30000,"outputs":{"timeout":1}},"type":"NodeSuspended"}
+{"awaiting":["a@0.0"],"status":"suspended","type":"RunFinished"}
+{"activation":"a@0.0","type":"TimerFired"}
+{"activation":"no@0.0","type":"NodeSkipped"}
+{"activation":"ok@0.0","type":"NodeSkipped"}
+{"activation":"to@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"to@0.0","outputs":{"out":1001},"type":"NodeCompleted"}
+{"status":"succeeded","type":"RunFinished"}

@@ -1,0 +1,24 @@
+{
+  "title": "A flow-declared sanitize node clears taint; the declaration lists it",
+  "flow": "flow.json",
+  "host": {
+    "interactive": false,
+    "permissions": {
+      "exec": true
+    }
+  },
+  "expect": {
+    "status": "succeeded",
+    "order": [
+      "p@0.0 completed",
+      "m@0.0 completed",
+      "s@0.0 completed",
+      "x@0.0 completed"
+    ],
+    "declaration": {
+      "sanitize": [
+        "s"
+      ]
+    }
+  }
+}

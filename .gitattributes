@@ -1,0 +1,5 @@
+# LF everywhere, so generated files compare byte for byte on Windows too.
+* text=auto eol=lf
+*.flob binary
+*.wasm binary
+*.png binary

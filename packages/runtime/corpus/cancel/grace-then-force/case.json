@@ -1,0 +1,19 @@
+{
+  "title": "A node that ignores the signal is force-stopped after the grace period",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "cancel": {
+      "after": "h@0.0 started",
+      "graceMs": 5000
+    }
+  },
+  "expect": {
+    "status": "canceled",
+    "exit": 12,
+    "canceled": [
+      "h@0.0"
+    ],
+    "forced": true
+  }
+}

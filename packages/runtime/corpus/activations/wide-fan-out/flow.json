@@ -1,0 +1,151 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_wide_fan_out",
+  "name": "wide-fan-out",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 0
+      }
+    },
+    {
+      "id": "b1",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 1
+      }
+    },
+    {
+      "id": "b2",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 2
+      }
+    },
+    {
+      "id": "b3",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 3
+      }
+    },
+    {
+      "id": "b4",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 4
+      }
+    },
+    {
+      "id": "b5",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 5
+      }
+    },
+    {
+      "id": "b6",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 6
+      }
+    },
+    {
+      "id": "b7",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 7
+      }
+    },
+    {
+      "id": "b8",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 8
+      }
+    },
+    {
+      "id": "j",
+      "type": "t.sum",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "a.out",
+      "to": "b1.in"
+    },
+    {
+      "from": "a.out",
+      "to": "b2.in"
+    },
+    {
+      "from": "a.out",
+      "to": "b3.in"
+    },
+    {
+      "from": "a.out",
+      "to": "b4.in"
+    },
+    {
+      "from": "a.out",
+      "to": "b5.in"
+    },
+    {
+      "from": "a.out",
+      "to": "b6.in"
+    },
+    {
+      "from": "a.out",
+      "to": "b7.in"
+    },
+    {
+      "from": "a.out",
+      "to": "b8.in"
+    },
+    {
+      "from": "b1.out",
+      "to": "j.items"
+    },
+    {
+      "from": "b2.out",
+      "to": "j.items"
+    },
+    {
+      "from": "b3.out",
+      "to": "j.items"
+    },
+    {
+      "from": "b4.out",
+      "to": "j.items"
+    },
+    {
+      "from": "b5.out",
+      "to": "j.items"
+    },
+    {
+      "from": "b6.out",
+      "to": "j.items"
+    },
+    {
+      "from": "b7.out",
+      "to": "j.items"
+    },
+    {
+      "from": "b8.out",
+      "to": "j.items"
+    }
+  ]
+}

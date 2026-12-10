@@ -1,0 +1,19 @@
+{
+  "title": "A declared host that resolves to a private address is blocked after DNS (IF3102)",
+  "flow": "flow.json",
+  "host": {
+    "interactive": false,
+    "dns": {
+      "api.example.test": "10.0.0.5"
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "error": {
+      "node": "f",
+      "slug": "egress-blocked",
+      "code": "IF3102"
+    },
+    "exit": 13
+  }
+}

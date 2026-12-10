@@ -1,0 +1,16 @@
+{
+  "title": "A trigger run replays from its log with no scheduler present",
+  "flow": "flow.json",
+  "host": {
+    "fire": [
+      {
+        "trigger": "t1",
+        "at": "2026-11-26T09:00:00Z"
+      }
+    ]
+  },
+  "expect": {
+    "status": "succeeded",
+    "invariant": "replay of the log with no scheduler matches the original events"
+  }
+}

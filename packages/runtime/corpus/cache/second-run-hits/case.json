@@ -1,0 +1,24 @@
+{
+  "title": "A second run with the same inputs hits the cache and performs no effects",
+  "flow": "flow.json",
+  "host": {
+    "runs": 2
+  },
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "c.out": 2
+    },
+    "executions": {
+      "c": 1
+    },
+    "secondRun": {
+      "cached": [
+        "c@0.0"
+      ],
+      "outputs": {
+        "c.out": 2
+      }
+    }
+  }
+}

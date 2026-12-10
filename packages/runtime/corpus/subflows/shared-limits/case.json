@@ -1,0 +1,17 @@
+{
+  "title": "Parent and child share one blob budget",
+  "flow": "flow.json",
+  "host": {
+    "limits": {
+      "blobBytes": 1000
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "error": {
+      "node": "s",
+      "slug": "subflow-failed",
+      "code": "IF2004"
+    }
+  }
+}

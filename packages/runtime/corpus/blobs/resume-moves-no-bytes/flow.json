@@ -1,0 +1,41 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_resume_moves_no_bytes",
+  "name": "resume-moves-no-bytes",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "t.blob",
+      "version": 1,
+      "config": {
+        "bytes": 500,
+        "fill": 2,
+        "mime": "text/plain"
+      }
+    },
+    {
+      "id": "ask",
+      "type": "t.ask",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "u",
+      "type": "t.blobuse",
+      "version": 1,
+      "config": {
+        "accepts": "text/*"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "a.out",
+      "to": "ask.in"
+    },
+    {
+      "from": "ask.out",
+      "to": "u.in"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_cron_five_fields",
+  "name": "cron-five-fields",
+  "triggers": [
+    {
+      "id": "t1",
+      "kind": "cron",
+      "config": {
+        "expression": "0 0 9 * * *",
+        "timezone": "America/Chicago"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "add",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "add.in"
+    }
+  ]
+}

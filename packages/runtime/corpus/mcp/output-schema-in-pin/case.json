@@ -1,0 +1,49 @@
+{
+  "title": "A change to a tool output schema is drift",
+  "flow": "flow.json",
+  "host": {
+    "mcp": {
+      "docs": {
+        "tools": {
+          "search": {
+            "description": "Search",
+            "inputSchema": {
+              "type": "object"
+            },
+            "outputSchema": {
+              "type": "object"
+            },
+            "result": {
+              "content": [],
+              "isError": false
+            }
+          }
+        }
+      }
+    },
+    "mcpDriftAfterPin": {
+      "search": {
+        "outputSchema": {
+          "type": "array"
+        }
+      }
+    },
+    "permissions": {
+      "hosts": [
+        "mcp.example.test"
+      ],
+      "mcp": [
+        "docs"
+      ]
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "exit": 10,
+    "error": {
+      "node": "m",
+      "slug": "mcp-schema-drift",
+      "code": "IF5201"
+    }
+  }
+}

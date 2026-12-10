@@ -1,0 +1,17 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_fetch_requires_ttl",
+  "name": "fetch-requires-ttl",
+  "nodes": [
+    {
+      "id": "f",
+      "type": "t.fetch",
+      "version": 1,
+      "config": {
+        "url": "https://example.com/x"
+      },
+      "cache": true
+    }
+  ],
+  "edges": []
+}

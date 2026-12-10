@@ -1,0 +1,73 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_child_failure_error_edge",
+  "name": "child-failure-error-edge",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "s",
+      "type": "t.sub",
+      "version": 1,
+      "config": {
+        "flow": {
+          "name": "child",
+          "inputs": {
+            "x": {
+              "type": "number"
+            }
+          },
+          "outputs": {
+            "y": {
+              "type": "number"
+            }
+          },
+          "nodes": [
+            {
+              "id": "boom",
+              "type": "t.fail",
+              "version": 1,
+              "config": {
+                "code": "bad-input",
+                "message": "no"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "from": "$input.x",
+              "to": "boom.in"
+            },
+            {
+              "from": "boom.out",
+              "to": "$output.y"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "h",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "s.x"
+    },
+    {
+      "from": "s.error",
+      "kind": "error",
+      "to": "h.in"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_hit_keeps_current_input_taint",
+  "name": "hit-keeps-current-input-taint",
+  "nodes": [
+    {
+      "id": "p",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": "x"
+      }
+    },
+    {
+      "id": "m",
+      "type": "t.llm",
+      "version": 1,
+      "config": {
+        "text": "x"
+      }
+    },
+    {
+      "id": "c",
+      "type": "t.cacheable",
+      "version": 1,
+      "config": {},
+      "cache": true
+    },
+    {
+      "id": "x",
+      "type": "t.exec",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "p.out",
+      "to": "m.prompt"
+    },
+    {
+      "from": "m.text",
+      "to": "c.in"
+    },
+    {
+      "from": "c.out",
+      "to": "x.cmd"
+    }
+  ]
+}

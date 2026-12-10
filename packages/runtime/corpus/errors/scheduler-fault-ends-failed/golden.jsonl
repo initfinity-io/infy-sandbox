@@ -1,0 +1,4 @@
+{"planHash":"sha256:d03b3513084cbc016156955e70dc13329f5497003523ea14388042e9f20621f5","seed":1,"type":"RunStarted"}
+{"activation":"a@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"a@0.0","outputs":{"out":1},"type":"NodeCompleted"}
+{"error":{"code":"IF9002","message":"Injected scheduler fault.","node":"","slug":"scheduler-fault"},"status":"failed","type":"RunFinished"}

@@ -1,0 +1,23 @@
+{
+  "title": "Resume carries blob handles, not blob bytes",
+  "flow": "flow.json",
+  "resume": [
+    {
+      "activation": "ask@0.0",
+      "answer": 1
+    }
+  ],
+  "expect": {
+    "status": "suspended",
+    "exit": 11,
+    "awaiting": [
+      "ask@0.0"
+    ],
+    "afterResume": {
+      "status": "succeeded",
+      "invariant": {
+        "blobBytesCopiedOnResume": 0
+      }
+    }
+  }
+}

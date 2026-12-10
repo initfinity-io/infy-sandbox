@@ -1,0 +1,9 @@
+#fdl 1
+flow "Sum"
+
+a(std.const) value=2
+b(std.const) value=3
+total(std.math) op=add
+
+a.out -> total.a
+b.out -> total.b

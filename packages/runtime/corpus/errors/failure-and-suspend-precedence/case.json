@@ -1,0 +1,18 @@
+{
+  "title": "A run with an unhandled failure and a pending suspend ends suspended, then failed",
+  "flow": "flow.json",
+  "resume": [
+    {
+      "activation": "ask@0.0",
+      "answer": 1
+    }
+  ],
+  "expect": {
+    "status": "suspended",
+    "exit": 11,
+    "afterResume": {
+      "status": "failed",
+      "exit": 10
+    }
+  }
+}

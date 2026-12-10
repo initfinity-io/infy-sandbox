@@ -1,0 +1,92 @@
+name: Initfinity check
+description: Validate Initfinity flows, annotate pull requests, and optionally post a semantic diff comment.
+author: Magos Holdings, LLC
+branding:
+  icon: check-circle
+  color: purple
+
+inputs:
+  paths:
+    description: Files or directories to check (space separated). Empty means the project default.
+    default: ''
+  version:
+    description: Version of the initfinity npm package to install.
+    default: latest
+  fail-on:
+    description: error or warning. Warnings fail the step only with "warning".
+    default: error
+  sarif:
+    description: Write a SARIF file (output sarif-file) for code scanning upload.
+    default: 'false'
+  comment:
+    description: On pull requests, post one sticky comment with the semantic diff of changed flows. Needs pull-requests write permission.
+    default: 'false'
+  working-directory:
+    description: Directory to run in.
+    default: .
+
+outputs:
+  errors:
+    description: Number of errors found.
+    value: ${{ steps.check.outputs.errors }}
+  warnings:
+    description: Number of warnings found.
+    value: ${{ steps.check.outputs.warnings }}
+  changed-flows:
+    description: Flow files changed by the pull request (newline separated).
+    value: ${{ steps.diff.outputs.changed }}
+  sarif-file:
+    description: Path of the SARIF file, when sarif is enabled.
+    value: ${{ steps.check.outputs.sarif_file }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install initfinity
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: npm install --global "initfinity@${VERSION}"
+
+    - name: Check flows
+      id: check
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        PATHS: ${{ inputs.paths }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        SARIF: ${{ inputs.sarif }}
+        OUT_DIR: ${{ runner.temp }}
+      run: |
+        set -uo pipefail
+        # Word splitting of PATHS is intended: it is a space separated list.
+        # shellcheck disable=SC2086
+        initfinity check $PATHS --format github --text || true
+        # shellcheck disable=SC2086
+        result=$(initfinity check $PATHS --json) || true
+        errors=$(printf '%s' "$result" | jq -r '.data.summary.errors // 0')
+        warnings=$(printf '%s' "$result" | jq -r '.data.summary.warnings // 0')
+        echo "errors=$errors" >> "$GITHUB_OUTPUT"
+        echo "warnings=$warnings" >> "$GITHUB_OUTPUT"
+        if [ "$SARIF" = "true" ]; then
+          # shellcheck disable=SC2086
+          initfinity check $PATHS --format sarif --json | jq -r '.data.text' > "$OUT_DIR/initfinity.sarif"
+          echo "sarif_file=$OUT_DIR/initfinity.sarif" >> "$GITHUB_OUTPUT"
+        fi
+        if [ "$errors" -gt 0 ] || { [ "$FAIL_ON" = "warning" ] && [ "$warnings" -gt 0 ]; }; then
+          exit 1
+        fi
+
+    - name: Semantic diff comment
+      id: diff
+      if: ${{ github.event_name == 'pull_request' }}
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        COMMENT: ${{ inputs.comment }}
+        GH_TOKEN: ${{ github.token }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        REPO: ${{ github.repository }}
+        WORK: ${{ runner.temp }}
+      run: bash "${GITHUB_ACTION_PATH}/comment.sh"

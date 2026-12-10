@@ -1,0 +1,25 @@
+{
+  "title": "Inner counter restarts on each outer iteration; iterations are vectors",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "order": [
+      "seed@0.0 completed",
+      "m@0.0 completed",
+      "i1@0.0.0 completed",
+      "g1@0.0.0 completed",
+      "i1@0.0.1 completed",
+      "g1@0.0.1 completed",
+      "o@0.0 completed",
+      "g2@0.0 completed",
+      "m@0.1 completed",
+      "i1@0.1.0 completed",
+      "g1@0.1.0 completed",
+      "o@0.1 completed",
+      "g2@0.1 completed"
+    ],
+    "outputs": {
+      "g2.done": 5
+    }
+  }
+}

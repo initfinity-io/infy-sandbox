@@ -1,0 +1,13 @@
+{"planHash":"sha256:26c78bbb818ada4a26c097e3a47d729453413ed3ab0a7fde61af7ec531149282","seed":1,"type":"RunStarted"}
+{"activation":"p@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"p@0.0","outputs":{"out":"x"},"type":"NodeCompleted"}
+{"activation":"m@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"m@0.0","attempt":1,"index":0,"kind":"llm","type":"EffectRecorded","value":{"text":"echo: x"}}
+{"activation":"m@0.0","effects":["llm"],"outputs":{"text":"echo: x"},"type":"NodeCompleted"}
+{"activation":"w@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"w@0.0","key":"k","labels":["llm"],"scope":"","type":"StateWritten","value":"echo: x"}
+{"activation":"w@0.0","outputs":{"out":1},"type":"NodeCompleted"}
+{"activation":"r@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"r@0.0","effects":["llm"],"outputs":{"out":"echo: x"},"type":"NodeCompleted"}
+{"activation":"x@0.0","error":{"code":"IF3501","message":"Node x takes tainted input and was not approved.","slug":"taint-blocked"},"type":"NodeFailed"}
+{"error":{"code":"IF3501","message":"Node x takes tainted input and was not approved.","node":"x","slug":"taint-blocked"},"status":"failed","type":"RunFinished"}

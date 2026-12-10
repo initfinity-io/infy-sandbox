@@ -1,0 +1,52 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_stdio_refused_on_browser_host",
+  "name": "stdio-refused-on-browser-host",
+  "mcpServers": {
+    "docs": {
+      "transport": "stdio",
+      "command": "node",
+      "args": [
+        "srv.js"
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "m",
+      "type": "t.mcpcall",
+      "version": 1,
+      "config": {
+        "server": "docs",
+        "tool": "search",
+        "args": {
+          "q": "x"
+        }
+      }
+    },
+    {
+      "id": "after",
+      "type": "t.pass",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "m.in"
+    },
+    {
+      "from": "m.out",
+      "to": "after.in"
+    }
+  ]
+}

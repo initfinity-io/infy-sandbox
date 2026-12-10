@@ -1,0 +1,18 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_timeout_late_result_discarded",
+  "name": "timeout-late-result-discarded",
+  "nodes": [
+    {
+      "id": "h",
+      "type": "t.hang",
+      "version": 1,
+      "config": {
+        "ignoreSignal": true,
+        "completeAfterMs": 2000
+      },
+      "timeoutMs": 1000
+    }
+  ],
+  "edges": []
+}

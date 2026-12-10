@@ -1,0 +1,28 @@
+{
+  "title": "An ungranted endpoint host fails with IF3301",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "remote": {
+      "jobId": "job-1",
+      "states": [
+        "running",
+        "succeeded"
+      ],
+      "result": {
+        "out": 7
+      }
+    },
+    "permissions": {
+      "hosts": []
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "exit": 13,
+    "error": {
+      "node": "r",
+      "code": "IF3301"
+    }
+  }
+}

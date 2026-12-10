@@ -1,0 +1,10 @@
+{"planHash":"sha256:29ae819af01b18434e303ab136fb1b10ba206fb7b7a3d01469d5ee88ac42b2be","seed":1,"type":"RunStarted"}
+{"activation":"s@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"s@0.0","outputs":{"out":1},"type":"NodeEmitted"}
+{"activation":"p@1.0","attempt":1,"type":"NodeStarted"}
+{"activation":"s@0.0","outputs":{"out":2},"type":"NodeEmitted"}
+{"activation":"p@2.0","attempt":1,"type":"NodeStarted"}
+{"activation":"p@1.0","outputs":{"out":1},"type":"NodeCompleted"}
+{"activation":"p@2.0","outputs":{"out":2},"type":"NodeCompleted"}
+{"activation":"s@0.0","error":{"code":"IF2001","message":"stream failed","slug":"node-error"},"type":"NodeFailed"}
+{"error":{"code":"IF2001","message":"stream failed","node":"s","slug":"node-error"},"status":"failed","type":"RunFinished"}

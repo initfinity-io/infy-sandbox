@@ -1,0 +1,14 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_no_arg_date_absent",
+  "name": "no-arg-date-absent",
+  "nodes": [
+    {
+      "id": "x",
+      "type": "t.date",
+      "version": 1,
+      "config": {}
+    }
+  ],
+  "edges": []
+}

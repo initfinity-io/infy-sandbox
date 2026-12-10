@@ -1,0 +1,12 @@
+{
+  "title": "-0 becomes 0 and undefined properties are dropped at a node boundary",
+  "flow": "flow.json",
+  "expect": {
+    "status": "succeeded",
+    "outputs": {
+      "l.out": {
+        "z": 0
+      }
+    }
+  }
+}

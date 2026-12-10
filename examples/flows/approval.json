@@ -1,0 +1,29 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "approval",
+  "name": "Approval",
+  "nodes": [
+    {
+      "id": "draft",
+      "type": "std.const",
+      "version": 1,
+      "config": {
+        "value": "ready to ship"
+      }
+    },
+    {
+      "id": "gate",
+      "type": "std.approve",
+      "version": 1,
+      "config": {
+        "title": "Ship it?"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "draft.out",
+      "to": "gate.in"
+    }
+  ]
+}

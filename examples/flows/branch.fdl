@@ -1,0 +1,11 @@
+#fdl 1
+flow "Branch"
+
+score(std.const) value=72
+passing(std.if) op=gte than=60
+high(std.math) op=add
+low(std.math) op=sub
+
+passing.else -> low.a
+passing.then -> high.a
+score.out -> passing.in

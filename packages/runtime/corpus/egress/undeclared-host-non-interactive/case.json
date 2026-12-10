@@ -1,0 +1,19 @@
+{
+  "title": "A call to an undeclared host fails non-interactively with IF3101 and exit 13",
+  "flow": "flow.json",
+  "host": {
+    "interactive": false,
+    "dns": {
+      "other.example.test": "203.0.113.8"
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "exit": 13,
+    "error": {
+      "node": "f",
+      "slug": "permission-denied",
+      "code": "IF3101"
+    }
+  }
+}

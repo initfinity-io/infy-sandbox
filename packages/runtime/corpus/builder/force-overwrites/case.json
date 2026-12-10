@@ -1,0 +1,15 @@
+{
+  "title": "build --force overwrites JSON that differs from the lock",
+  "flow": "flow.json",
+  "host": {
+    "command": "build",
+    "edit": "json",
+    "force": true
+  },
+  "expect": {
+    "build": {
+      "ok": true,
+      "overwritten": true
+    }
+  }
+}

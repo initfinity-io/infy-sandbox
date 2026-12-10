@@ -1,0 +1,19 @@
+{
+  "title": "Cancel aborts every active stream, not only the last",
+  "flow": "flow.json",
+  "host": {
+    "cancel": {
+      "after": "s2@0.0 emitted",
+      "graceMs": 5000
+    }
+  },
+  "expect": {
+    "status": "canceled",
+    "exit": 12,
+    "canceled": [
+      "s1@0.0",
+      "s2@0.0"
+    ],
+    "forced": false
+  }
+}

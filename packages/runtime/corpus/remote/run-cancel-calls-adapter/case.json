@@ -1,0 +1,29 @@
+{
+  "title": "Canceling the run calls cancel(jobId) and logs the outcome",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual",
+    "remote": {
+      "jobId": "job-1",
+      "states": [
+        "running"
+      ],
+      "neverFinishes": true
+    },
+    "permissions": {
+      "hosts": [
+        "gpu.example.test"
+      ]
+    },
+    "cancel": {
+      "after": "r@0.0 started",
+      "graceMs": 5000
+    }
+  },
+  "expect": {
+    "status": "canceled",
+    "exit": 12,
+    "remoteCancelCalled": true,
+    "cancelOutcomeLogged": true
+  }
+}

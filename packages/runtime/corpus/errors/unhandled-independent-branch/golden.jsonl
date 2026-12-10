@@ -1,0 +1,8 @@
+{"planHash":"sha256:a85c4a541fa41da92f0ac21413ba6f483a8babd5d52b2d104c830e156217cdb0","seed":1,"type":"RunStarted"}
+{"activation":"a@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"a@0.0","outputs":{"out":1},"type":"NodeCompleted"}
+{"activation":"boom@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"side@0.0","attempt":1,"type":"NodeStarted"}
+{"activation":"boom@0.0","error":{"code":"IF2001","message":"x","slug":"node-error"},"type":"NodeFailed"}
+{"activation":"side@0.0","outputs":{"out":2},"type":"NodeCompleted"}
+{"error":{"code":"IF2001","message":"x","node":"boom","slug":"node-error"},"status":"failed","type":"RunFinished"}

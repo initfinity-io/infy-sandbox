@@ -1,0 +1,25 @@
+{
+  "title": "Canceling a suspended run withdraws the prompt; a later answer fails IF4302",
+  "flow": "flow.json",
+  "host": {
+    "cancelAfterSuspend": true
+  },
+  "resume": [
+    {
+      "activation": "ask@0.0",
+      "answer": 1
+    }
+  ],
+  "expect": {
+    "status": "suspended",
+    "exit": 11,
+    "awaiting": [
+      "ask@0.0"
+    ],
+    "afterResume": {
+      "error": {
+        "code": "IF4302"
+      }
+    }
+  }
+}

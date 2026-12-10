@@ -1,0 +1,19 @@
+{
+  "title": "The cloud metadata address is blocked",
+  "flow": "flow.json",
+  "host": {
+    "interactive": false,
+    "dns": {
+      "api.example.test": "169.254.169.254"
+    }
+  },
+  "expect": {
+    "status": "failed",
+    "exit": 13,
+    "error": {
+      "node": "f",
+      "slug": "egress-blocked",
+      "code": "IF3102"
+    }
+  }
+}

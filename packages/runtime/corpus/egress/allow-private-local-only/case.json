@@ -1,0 +1,15 @@
+{
+  "title": "allowPrivate permits a private address on host-node and is refused by the hosted host",
+  "flow": "flow.json",
+  "host": {
+    "interactive": false,
+    "allowPrivate": true,
+    "dns": {
+      "api.example.test": "10.0.0.5"
+    }
+  },
+  "expect": {
+    "status": "succeeded",
+    "invariant": "same flow on hostKind hosted with allowPrivate fails egress-blocked IF3102"
+  }
+}

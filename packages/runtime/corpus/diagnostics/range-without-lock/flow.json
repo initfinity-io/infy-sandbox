@@ -1,0 +1,32 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_range_without_lock",
+  "name": "range-without-lock",
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    },
+    {
+      "id": "sub",
+      "type": "t.sub",
+      "version": 1,
+      "config": {
+        "ref": {
+          "name": "summarize",
+          "range": "^1.0.0"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "seed.out",
+      "to": "sub.x"
+    }
+  ]
+}

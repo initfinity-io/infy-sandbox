@@ -1,0 +1,13 @@
+{
+  "title": "A function output fails with non-serializable-output",
+  "flow": "flow.json",
+  "expect": {
+    "status": "failed",
+    "exit": 10,
+    "error": {
+      "node": "x",
+      "slug": "non-serializable-output",
+      "code": "IF2002"
+    }
+  }
+}

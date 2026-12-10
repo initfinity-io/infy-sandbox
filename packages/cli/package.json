@@ -1,0 +1,51 @@
+{
+  "name": "@initfinity/cli",
+  "version": "0.1.0-rc.1",
+  "license": "Apache-2.0",
+  "private": true,
+  "description": "Initfinity command line: command registry, argv layer and handlers. No engine dependency.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "initfinity": "./bin/initfinity.js",
+    "infy": "./bin/initfinity.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "LICENSE",
+    "README.md",
+    "NOTICE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ../../scripts/release/strip-comments.mjs dist && node scripts/bundle.mjs && node ../../scripts/release/notices.mjs \"The initfinity command line\"",
+    "test": "vitest run",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@initfinity/catalog": "workspace:*",
+    "@initfinity/fdl": "workspace:*",
+    "@initfinity/flow-schema": "workspace:*",
+    "@initfinity/host-node": "workspace:*",
+    "@initfinity/node-api": "workspace:*",
+    "@initfinity/nodes-std": "workspace:*",
+    "@initfinity/plugin-sdk": "workspace:*",
+    "@initfinity/runtime": "workspace:*",
+    "@initfinity/client": "workspace:*",
+    "@initfinity/toolchain": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "esbuild": "0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

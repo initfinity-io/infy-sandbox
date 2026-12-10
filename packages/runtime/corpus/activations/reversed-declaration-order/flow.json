@@ -1,0 +1,55 @@
+{
+  "format": "initfinity.flow/1",
+  "id": "c_reversed_declaration_order",
+  "name": "reversed-declaration-order",
+  "nodes": [
+    {
+      "id": "j",
+      "type": "t.sum",
+      "version": 1,
+      "config": {}
+    },
+    {
+      "id": "r",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 20
+      }
+    },
+    {
+      "id": "l",
+      "type": "t.add",
+      "version": 1,
+      "config": {
+        "by": 10
+      }
+    },
+    {
+      "id": "a",
+      "type": "t.const",
+      "version": 1,
+      "config": {
+        "value": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "r.out",
+      "to": "j.items"
+    },
+    {
+      "from": "l.out",
+      "to": "j.items"
+    },
+    {
+      "from": "a.out",
+      "to": "r.in"
+    },
+    {
+      "from": "a.out",
+      "to": "l.in"
+    }
+  ]
+}

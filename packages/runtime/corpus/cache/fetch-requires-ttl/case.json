@@ -1,0 +1,21 @@
+{
+  "title": "A fetch-effect node must declare ttlSec to be cached (compile error)",
+  "flow": "flow.json",
+  "host": {
+    "permissions": {
+      "net": [
+        "example.com"
+      ]
+    }
+  },
+  "expect": {
+    "status": "not-runnable",
+    "diagnostics": [
+      {
+        "code": "IF1310",
+        "severity": "error",
+        "path": "/nodes/0/cache"
+      }
+    ]
+  }
+}

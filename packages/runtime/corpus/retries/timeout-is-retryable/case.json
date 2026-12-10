@@ -1,0 +1,13 @@
+{
+  "title": "Node timeout is retried by default",
+  "flow": "flow.json",
+  "host": {
+    "clock": "virtual"
+  },
+  "expect": {
+    "status": "succeeded",
+    "attempts": {
+      "h@0.0": 2
+    }
+  }
+}

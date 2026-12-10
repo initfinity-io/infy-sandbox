@@ -1,0 +1,23 @@
+{
+  "title": "A suspended child is listed by its full id and resumes from the log",
+  "flow": "flow.json",
+  "resume": [
+    {
+      "activation": "s@0.0/ask@0.0",
+      "answer": 5
+    }
+  ],
+  "expect": {
+    "status": "suspended",
+    "exit": 11,
+    "awaiting": [
+      "s@0.0/ask@0.0"
+    ],
+    "afterResume": {
+      "status": "succeeded",
+      "outputs": {
+        "s.y": 15
+      }
+    }
+  }
+}
