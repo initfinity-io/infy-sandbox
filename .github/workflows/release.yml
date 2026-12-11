@@ -232,7 +232,7 @@ jobs:
           VERSION: ${{ needs.verify.outputs.version }}
         run: |
           tag=latest; case "$VERSION" in *-*) tag=next;; esac
-          npm publish "pack/initfinity-$VERSION.tgz" --access public --provenance --tag "$tag"
+          npm publish "pack/initfinity-$VERSION.tgz" --access public --tag "$tag" --dry-run
 
   npm-libs:
     # The scoped libraries, in dependency order. A version already on npm is skipped, so re-running is safe.
@@ -256,4 +256,4 @@ jobs:
           name: npm-libs
           path: libs
       - name: Publish
-        run: node scripts/release/publish-libs.mjs libs
+        run: node scripts/release/publish-libs.mjs libs --dry-run

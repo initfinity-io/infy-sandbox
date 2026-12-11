@@ -10,5 +10,5 @@
  * release that rotates the key. While this list is empty, `upgrade` refuses to replace a binary.
  */
 export const RELEASE_PUBLIC_KEYS: readonly string[] = [
-  'RWQoQo9/EDMGMU8ABuCG6S7lh3Pm+q3NmJAacGEtrAKZcbg3cDkc9Rky', // 2026-11-06 release key
+  'RWQ3t95vcnHxnisvyhZfs49FgEDRfCK/rLlrldwG4IyFePiwZn1KY0I7', // throwaway rehearsal key
 ];
