@@ -1,6 +1,6 @@
 {
   "name": "@initfinity/cli",
-  "version": "0.1.0-rc.1",
+  "version": "0.1.0-rehearsal.1",
   "license": "Apache-2.0",
   "private": true,
   "description": "Initfinity command line: command registry, argv layer and handlers. No engine dependency.",
