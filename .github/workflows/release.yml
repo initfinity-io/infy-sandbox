@@ -258,7 +258,7 @@ jobs:
           VERSION: ${{ needs.verify.outputs.version }}
         run: |
           tag=latest; case "$VERSION" in *-*) tag=next;; esac
-          npm publish "./pack/initfinity-$VERSION.tgz" --access public --provenance --tag "$tag"
+          npm publish "./pack/initfinity-$VERSION.tgz" --access public --tag "$tag" --dry-run
 
   npm-libs:
     # The scoped libraries, in dependency order. A version already on npm is skipped, so re-running is safe.
@@ -282,8 +282,7 @@ jobs:
           name: npm-libs
           path: libs
       - name: Publish
-        run: node scripts/release/publish-libs.mjs libs
-
+        run: node scripts/release/publish-libs.mjs libs --dry-run
   vscode:
     # Publishes the VSIX that `verify` packaged and `release` attached to the GitHub release, to the Visual Studio
     # Marketplace and Open VSX. Tokens VSCE_PAT and OVSX_PAT live in the `release` environment; a registry without a
@@ -308,4 +307,4 @@ jobs:
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
-        run: node scripts/release/publish-vscode.mjs vsix/initfinity.vsix
+        run: node scripts/release/publish-vscode.mjs vsix/initfinity.vsix --dry-run
