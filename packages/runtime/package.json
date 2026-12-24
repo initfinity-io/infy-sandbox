@@ -22,5 +22,5 @@
   "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
   "scripts": { "build": "tsc -p tsconfig.build.json && node ../../scripts/release/strip-comments.mjs dist", "test": "vitest run --passWithNoTests", "check-types": "tsc --noEmit" },
   "dependencies": { "@initfinity/flow-schema": "workspace:*", "@initfinity/node-api": "workspace:*" },
-  "devDependencies": { "@types/node": "^22.20.7", "typescript": "^5.9.3", "vitest": "^5.1.2" }
+  "devDependencies": { "@types/node": "^22.20.8", "typescript": "^5.9.3", "vitest": "^5.1.2" }
 }
